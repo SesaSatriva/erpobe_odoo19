@@ -1,11 +1,16 @@
 import re
 import unicodedata
+import logging
+import time
 from pathlib import Path
 
 from odoo import Command, api, models
 from odoo.exceptions import UserError, ValidationError
 
 from .weight_validation import _distribute_percent
+
+
+_logger = logging.getLogger(__name__)
 
 
 PROGRAMS = (
@@ -167,7 +172,7 @@ SOURCE_KIND = {
     "dummy": "dummy",
     "derived": "derived",
 }
-FIXTURE_SEED_VERSION = "5"
+FIXTURE_SEED_VERSION = "7"
 FIXTURE_SEED_VERSION_PARAM = "erpobe.fixture.2022_cohort_seed_version"
 FIXTURE_COMPONENTS = (
     ("komponen_partisipatif", "Kehadiran", "attendance", 10.0),
@@ -198,16 +203,66 @@ class ErpObeFixtureSeeder(models.AbstractModel):
 
     @api.model
     def load_2022_cohort_if_enabled(self):
-        """Muatan utama fixture akademik angkatan 2022."""
+        """Initialize demo history once on install, when explicitly enabled."""
+        params = self.env["ir.config_parameter"].sudo()
+        enabled = params.get_param("erpobe.fixture.seed_enabled", "False")
+        if str(enabled).strip().lower() not in {"1", "true", "yes", "on"}:
+            _logger.info("[Academic Fixture] Initial academic demo seed is disabled.")
+            return False
+        if params.get_param("erpobe.fixture.academic_history_initialized") == "True":
+            _logger.info("[Academic Fixture] Initial academic demo seed already completed.")
+            return True
+
+        total_started = time.monotonic()
         affected_student_ids = set()
-        deferred_seeder = self.with_context(defer_khs_refresh=True)
-        deferred_seeder._load_2022_cohort(affected_student_ids)
-        importer = self.env["erpobe.official.curriculum"].sudo().with_context(
-            defer_khs_refresh=True
+        deferred_seeder = self.with_context(
+            defer_khs_refresh=True,
+            disable_audit=True,
         )
+        _logger.info("[Academic Fixture] Starting demo cohort bootstrap.")
+        phase_started = time.monotonic()
+        deferred_seeder._load_2022_cohort()
+        _logger.info(
+            "[Academic Fixture] Demo cohort bootstrap completed in %.1fs.",
+            time.monotonic() - phase_started,
+        )
+        importer = self.env["erpobe.official.curriculum"].sudo().with_context(
+            defer_khs_refresh=True,
+            disable_audit=True,
+        )
+        _logger.info("[Academic Fixture] Starting curriculum import.")
+        phase_started = time.monotonic()
         importer._load_all(affected_student_ids)
-        importer._sync_khs_batch(affected_student_ids)
-        return True
+        _logger.info(
+            "[Academic Fixture] Curriculum import completed in %.1fs.",
+            time.monotonic() - phase_started,
+        )
+        deferred_seeder._assign_fixture_students_to_official_curricula()
+        _logger.info(
+            "[Academic Fixture] Starting academic history and grade generation."
+        )
+        phase_started = time.monotonic()
+        history = importer.sync_academic_history(
+            mode="fill_missing",
+            seed=params.get_param("erpobe.fixture.academic_history_seed", "2022"),
+        )
+        _logger.info(
+            "[Academic Fixture] Academic history and grade generation completed in %.1fs.",
+            time.monotonic() - phase_started,
+        )
+        if history["warnings"]:
+            raise ValidationError(
+                "Inisialisasi riwayat akademik tidak lengkap: %s"
+                % "; ".join(history["warnings"])
+            )
+        params.set_param("erpobe.fixture.academic_history_initialized", "True")
+        _logger.info(
+            "[Academic Fixture] Initial academic demo seed complete for "
+            "%s cohort students in %.1fs.",
+            history["students"],
+            time.monotonic() - total_started,
+        )
+        return history
 
     @api.model
     def _fixture_cohort_is_complete(self):
@@ -239,19 +294,11 @@ class ErpObeFixtureSeeder(models.AbstractModel):
 
     @api.model
     def load_2022_cohort(self):
-        """Defer hook-level KHS refreshes until the final student batch."""
-        affected_student_ids = set()
-        result = self.with_context(defer_khs_refresh=True)._load_2022_cohort(
-            affected_student_ids
-        )
-        if affected_student_ids:
-            self.env["erpobe.report.khs"].sudo().action_generate_khs(
-                sorted(affected_student_ids)
-            )
-        return result
+        """Create cohort identities without inventing academic offerings."""
+        return self.with_context(defer_khs_refresh=True)._load_2022_cohort()
 
     @api.model
-    def _load_2022_cohort(self, affected_student_ids):
+    def _load_2022_cohort(self):
         params = self.env["ir.config_parameter"].sudo()
         force_seed = self.env.context.get("force_fixture_seed")
         if not force_seed:
@@ -297,30 +344,15 @@ class ErpObeFixtureSeeder(models.AbstractModel):
                     self._ensure_fixture_admin_accounts()
                     return True
 
-        source_text = self._read_program_document()
-        program_data = self._prepare_program_data(source_text)
-        component_ids = self._ensure_components()
-        methods = self._ensure_methods()
-        grades = self._ensure_grades()
+        self._ensure_components()
+        self._ensure_methods()
+        self._ensure_grades()
         teacher_map = self._ensure_teachers()
 
-        programs = {}
-        all_students = []
         for config in PROGRAMS:
-            program = self._ensure_program(
-                config,
-                program_data[config["slug"]],
-                teacher_map,
-                component_ids,
-                methods,
-                grades,
-            )
-            programs[config["slug"]] = program
-            all_students.extend(program["students"])
+            self._ensure_program(config, teacher_map)
 
         self._ensure_fixture_admin_accounts()
-        self._create_cpl_results(programs)
-        affected_student_ids.update(student.id for student in all_students)
         params.set_param(FIXTURE_SEED_VERSION_PARAM, FIXTURE_SEED_VERSION)
         return True
 
@@ -386,24 +418,26 @@ class ErpObeFixtureSeeder(models.AbstractModel):
                 "Sumber:",
             )
         )
-        for semester in range(6, 9):
-            for index, name in enumerate(
-                (
-                    "Pemodelan dan Analisis Infrastruktur",
-                    "Perancangan Infrastruktur Lanjut",
-                    "Manajemen Proyek Konstruksi",
-                    "Proyek Terpadu Teknik Sipil",
-                ),
-                start=1,
-            ):
-                civil_courses.append(
-                    {
-                        "semester": semester,
-                        "name": f"{name} {index:02d}",
-                        "group": None,
-                        "source_type": "dummy",
-                    }
-                )
+        missing_civil_semesters = sorted(
+            {6, 7, 8}
+            - {course["semester"] for course in civil_courses}
+        )
+        if 6 in missing_civil_semesters:
+            _logger.warning(
+                "[Academic History] Placeholder Teknik Sipil semester 6 tidak "
+                "dibuat karena tidak memiliki identitas dan penawaran resmi: "
+                "Pemodelan dan Analisis Infrastruktur, Perancangan Infrastruktur "
+                "Lanjut, Manajemen Proyek Konstruksi, Proyek Terpadu Teknik Sipil. "
+                "KRS semester 6 menggunakan mata kuliah dari importer kurikulum resmi."
+            )
+        later_gaps = [semester for semester in missing_civil_semesters if semester > 6]
+        if later_gaps:
+            _logger.warning(
+                "[Academic History] Data mata kuliah/penawaran Teknik Sipil "
+                "semester %s belum tersedia; fixture tidak membuat penawaran "
+                "simulasi untuk semester tersebut.",
+                ", ".join(map(str, later_gaps)),
+            )
 
         self._add_industrial_electives(ti_courses)
         self._add_electrical_electives(el_courses)
@@ -420,9 +454,16 @@ class ErpObeFixtureSeeder(models.AbstractModel):
             ("Teknik Sipil", civil_courses),
         ):
             semesters = {course["semester"] for course in courses}
-            if not set(range(1, 9)).issubset(semesters):
+            expected_semesters = (
+                set(range(1, 6))
+                if program_name == "Teknik Sipil"
+                else set(range(1, 9))
+            )
+            if not expected_semesters.issubset(semesters):
                 raise ValidationError(
-                    f"Daftar mata kuliah {program_name} tidak mencakup semester 1–8."
+                    f"Daftar mata kuliah {program_name} tidak mencakup semester "
+                    f"{min(expected_semesters)}–{max(expected_semesters)} yang "
+                    "tersedia pada sumber fixture."
                 )
         return {
             "ti": {"cpls": [(item, None) for item in ti_cpl], "courses": ti_courses},
@@ -590,8 +631,13 @@ class ErpObeFixtureSeeder(models.AbstractModel):
         )
         data_by_key = {record.name: record for record in existing_data}
         model_context = {"install_mode": True}
-        if model_name == "erpobe.akademik.krs.line":
+        if model_name in (
+            "erpobe.akademik.krs",
+            "erpobe.akademik.krs.line",
+        ):
             model_context["defer_offer_student_sync"] = True
+            model_context["defer_khs_refresh"] = True
+            model_context["skip_khs_refresh"] = True
         model = self.env[model_name].sudo().with_context(**model_context)
         records = {}
         new_items = []
@@ -876,9 +922,7 @@ class ErpObeFixtureSeeder(models.AbstractModel):
         return result
 
     @api.model
-    def _ensure_program(
-        self, config, data, teacher_map, component_ids, methods, grades
-    ):
+    def _ensure_program(self, config, teacher_map):
         prodi = self.env.ref(f"erpobe.{config['xmlid']}")
         self._mark_source(
             prodi,
@@ -892,119 +936,307 @@ class ErpObeFixtureSeeder(models.AbstractModel):
             )
             for letter in ("a", "b")
         ]
-        curriculum_key = f"fixture_curriculum_{config['slug']}_2022"
-        curriculum = self._upsert(
-            "erpobe.akademik.kurikulum",
-            curriculum_key,
-            {
-                "name": f"Kurikulum Fixture {config['name']} Angkatan 2022",
-                "kode": f"SIM-{config['code']}-2022",
-                "prodi_id": prodi.id,
-                "angkatan_mulai": 2022,
-                "source_type": "dummy" if config["slug"] == "si" else "mixed",
-                "source_note": (
-                    "Kurikulum simulasi. Daftar semester 6–8 dan kode/SKS tidak tersedia "
-                    "pada sumber yang dibaca."
-                    if config["slug"] == "si"
-                    else "Nama mata kuliah dirujuk dari docs/data_prodi.md; penetapan "
-                    "kurikulum untuk angkatan 2022, kode, dan seluruh nilai SKS per mata kuliah merupakan simulasi."
-                ),
-                "source_url": config["source_url"],
-            },
+        curriculum = self.env["erpobe.akademik.kurikulum"].sudo().search(
+            [
+                ("prodi_id", "=", prodi.id),
+                ("kode", "=", "KUR-2025"),
+            ],
+            limit=1,
         )
-        self._mark_source(
-            curriculum,
-            "dummy" if config["slug"] == "si" else "mixed",
-            curriculum.source_note,
-            config["source_url"],
-        )
-
-        cpls = self._ensure_cpls(config, data["cpls"], prodi)
+        cpls = self.env["erpobe.akademik.cpl"]
         students = self._ensure_students(config, curriculum, rombels, teacher_map)
-        reference = self._upsert(
-            "erpobe.akademik.referensi",
-            f"fixture_reference_{config['slug']}_program",
-            {
-                "kode": f"REF-{config['code']}-SIM",
-                "judul": f"Sumber Program Studi {config['name']} (rujukan fixture)",
-                "penulis": "Program Studi terkait; dirangkum dalam docs/data_prodi.md",
-                "tahun": "2026",
-                "link": config["source_url"],
-                "jenis": "utama",
-                "prodi_id": prodi.id,
-            },
-        )
-        self._mark_source(
-            reference,
-            "dummy" if config["slug"] == "si" else "mixed",
-            "Referensi ini menunjuk ke halaman sumber yang tercatat dalam docs/data_prodi.md; bukan pustaka mata kuliah yang tervalidasi.",
-            config["source_url"],
-        )
-        courses = self._ensure_courses(
-            config, data["courses"], prodi, curriculum, cpls, teacher_map
-        )
-        for course in courses:
-            course["reference"] = reference
-        offers = self._ensure_offers(config, prodi, rombels, courses)
-        for course in courses:
-            course["offer_line"] = offers[course["code"]]["line"]
-            course["input_nilai"] = offers[course["code"]]["input"]
-            if course["spec"]["semester"] == 6:
-                course["rps"] = self._ensure_rps(
-                    config,
-                    course,
-                    component_ids,
-                    methods,
-                    grades,
-                )
-            else:
-                course["rps"] = False
         return {
             "config": config,
             "prodi": prodi,
             "curriculum": curriculum,
             "cpls": cpls,
             "students": students,
-            "courses": courses,
+            "courses": [],
             "rombels": rombels,
         }
 
     @api.model
-    def _ensure_cpls(self, config, cpl_specs, prodi):
-        items = []
-        for index, (description, category) in enumerate(cpl_specs, start=1):
-            items.append(
+    def _assign_fixture_students_to_official_curricula(self):
+        data_model = self.env["ir.model.data"].sudo()
+        student_model = self.env["erpobe.master.mahasiswa"].sudo()
+        curriculum_model = self.env["erpobe.akademik.kurikulum"].sudo()
+        for config in PROGRAMS:
+            prodi = self.env.ref(f"erpobe.{config['xmlid']}")
+            curriculum = curriculum_model.search(
+                [
+                    ("prodi_id", "=", prodi.id),
+                    ("kode", "=", "KUR-2025"),
+                ],
+                limit=1,
+            )
+            if not curriculum:
+                raise ValidationError(
+                    "Kurikulum resmi KUR-2025 tidak ditemukan untuk %s."
+                    % prodi.display_name
+                )
+            fixture_ids = data_model.search(
+                [
+                    ("module", "=", "erpobe"),
+                    ("model", "=", "erpobe.master.mahasiswa"),
+                    ("name", "=like", "fixture_student_%s_2022_%%" % config["slug"]),
+                ]
+            )
+            students = student_model.browse(fixture_ids.mapped("res_id")).exists()
+            if len(students) != 60:
+                raise ValidationError(
+                    "Jumlah mahasiswa fixture %s tidak sesuai: ditemukan %s, "
+                    "diharapkan 60."
+                    % (prodi.display_name, len(students))
+                )
+            invalid_students = students.filtered(
+                lambda student: student.prodi_id != prodi
+            )
+            if invalid_students:
+                raise ValidationError(
+                    "Mahasiswa fixture %s memiliki program studi yang tidak sesuai."
+                    % ", ".join(invalid_students.mapped("nim"))
+                )
+            students.write({"kurikulum_id": curriculum.id})
+
+    @api.model
+    def _ensure_academic_history(self, config, prodi, students, courses):
+        """Create deterministic simulated KRS history 1-8 from real offer lines."""
+        krs_items = []
+        history = []
+        student_offer_semesters = {}
+        student_ids = [student.id for student in students]
+
+        for student_index, student in enumerate(students, start=1):
+            for semester in range(1, 9):
+                offered = [
+                    course for course in courses
+                    if course["spec"]["semester"] == semester
+                ]
+                if not offered:
+                    continue
+                try:
+                    selected = self._select_courses(
+                        offered,
+                        student_index,
+                        student=student,
+                        program_name=prodi.name,
+                    )
+                except ValidationError as error:
+                    _logger.warning(
+                        "[Academic History] %s semester %s tidak dibuat: %s",
+                        student.nim,
+                        semester,
+                        error,
+                    )
+                    continue
+                if not selected:
+                    continue
+                year = selected[0]["offer_line"].tahun_ajaran_id
+                offer_id = selected[0]["offer_line"].penawaran_id.id
+                student_offer_key = (student.id, offer_id)
+                previous_semester = student_offer_semesters.get(
+                    student_offer_key
+                )
+                if previous_semester:
+                    raise ValidationError(
+                        "KRS mahasiswa %s untuk penawaran %s mencakup semester "
+                        "%s dan %s. Satu penawaran/periode tidak boleh "
+                        "menggabungkan riwayat semester."
+                        % (
+                            student.nim,
+                            offer_id,
+                            previous_semester,
+                            semester,
+                        )
+                    )
+                student_offer_semesters[student_offer_key] = semester
+                key = (
+                    f"fixture_krs_{config['slug']}_2022_"
+                    f"{student_index:03d}_semester_{semester}"
+                )
+                krs_items.append(
+                    (
+                        key,
+                        {
+                            "mahasiswa_id": student.id,
+                            "penawaran_id": offer_id,
+                            "state": "approved",
+                            "max_sks_allowed": 24,
+                            "advisor_note": (
+                                "Riwayat KRS simulasi semester %s; mata kuliah "
+                                "mengacu pada penawaran fixture."
+                            ) % semester,
+                        },
+                    )
+                )
+                history.append(
+                    (
+                        student_index,
+                        student,
+                        semester,
+                        year,
+                        selected,
+                        key,
+                    )
+                )
+
+        existing_krs = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", student_ids),
+            (
+                "penawaran_id",
+                "in",
+                list({
+                    course["offer_line"].penawaran_id.id
+                    for course in courses
+                }),
+            ),
+        ])
+        krs_by_student_offer = {
+            (krs.mahasiswa_id.id, krs.penawaran_id.id): krs
+            for krs in existing_krs
+        }
+
+        new_krs_items = []
+        imd_model = self.env["ir.model.data"].sudo()
+        stable_krs_data = imd_model.search([
+            ("module", "=", "erpobe"),
+            ("name", "in", [key for key, _values in krs_items]),
+        ])
+        stable_krs_by_key = {record.name: record for record in stable_krs_data}
+        for key, values in krs_items:
+            student_id = values["mahasiswa_id"]
+            offer = self.env["erpobe.akademik.penawaran"].sudo().browse(
+                values["penawaran_id"]
+            )
+            existing = krs_by_student_offer.get((student_id, offer.id))
+            stable = stable_krs_by_key.get(key)
+            if stable:
+                existing = (
+                    self.env["erpobe.akademik.krs"].sudo()
+                    .browse(stable.res_id)
+                    .exists()
+                    or existing
+                )
+            if existing:
+                krs_by_student_offer[(student_id, offer.id)] = existing
+                continue
+            new_krs_items.append((key, values))
+
+        if new_krs_items:
+            created_krs = self._upsert_many(
+                "erpobe.akademik.krs",
+                new_krs_items,
+            )
+            for key, values in new_krs_items:
+                krs = created_krs[key]
+                offer = krs.penawaran_id
+                krs_by_student_offer[
+                    (values["mahasiswa_id"], offer.id)
+                ] = krs
+
+        line_items = []
+        source_items = []
+        for student_index, student, semester, year, selected, krs_key in history:
+            offer_id = selected[0]["offer_line"].penawaran_id.id
+            krs = krs_by_student_offer.get((student.id, offer_id))
+            if not krs:
+                continue
+            if krs.state != "approved":
+                _logger.warning(
+                    "[Academic History] KRS %s (%s, semester %s) tidak diubah "
+                    "karena statusnya %s, bukan approved.",
+                    krs.id,
+                    student.nim,
+                    semester,
+                    krs.state,
+                )
+                continue
+            source_items.append(
                 (
-                    "fixture_cpl_%s_%02d" % (config["slug"], index),
-                    {
-                        "prodi_id": prodi.id,
-                        "kode_cpl": "%s-CPL-%02d" % (config["code"], index),
-                        "nama_cpl": "Capaian Pembelajaran %02d" % index,
-                        "name": description,
-                        "indikator_capaian": category
-                        or "Indikator simulasi untuk CPL-%02d." % index,
-                    },
+                    krs,
+                    "dummy",
+                    "Riwayat KRS simulasi mengikuti penawaran dan kurikulum fixture.",
+                    None,
                 )
             )
-        self._preserve_existing_fixture_values(
-            "erpobe.akademik.cpl", items
-        )
-        records = self._upsert_many("erpobe.akademik.cpl", items)
-        if not records:
-            raise ValidationError(
-                "Data CPL simulasi kosong untuk prodi %s." % prodi.display_name
+            existing_course_ids = set(
+                krs.line_ids.mapped("matakuliah_id").ids
             )
-        result = list(records.values())
-        self._mark_sources([
-            (
-                cpl,
-                "dummy",
-                "CPL dibuat untuk data simulasi; bukan rumusan resmi prodi.",
-                None,
+            missing_selected = [
+                course for course in selected
+                if course["course"].id not in existing_course_ids
+            ]
+            projected_sks = sum(krs.line_ids.mapped("sks")) + sum(
+                course["course"].sks for course in missing_selected
             )
-            for cpl in result
+            if projected_sks > 24:
+                _logger.warning(
+                    "[Academic History] KRS mahasiswa %s semester %s "
+                    "tidak dilengkapi: proyek %s SKS melebihi batas 24.",
+                    student.nim,
+                    semester,
+                    projected_sks,
+                )
+                continue
+            for course in selected:
+                line_key = (
+                    f"fixture_krsline_{config['slug']}_2022_"
+                    f"{student_index:03d}_semester_{semester}_"
+                    f"{course['spec']['key']}"
+                )
+                line_items.append(
+                    (
+                        line_key,
+                        {
+                            "krs_id": krs.id,
+                            "penawaran_line_id": course["offer_line"].id,
+                            "status_pengambilan": "baru",
+                        },
+                    )
+                )
+
+        krs_ids = list({
+            values["krs_id"]
+            for _key, values in line_items
+        })
+        existing_lines = self.env["erpobe.akademik.krs.line"].sudo().search([
+            ("krs_id", "in", krs_ids),
         ])
-        return result
+        existing_line_pairs = set(
+            (line.krs_id.id, line.penawaran_line_id.id)
+            for line in existing_lines
+        )
+        missing_line_items = [
+            (key, values)
+            for key, values in line_items
+            if (
+                values["krs_id"],
+                values["penawaran_line_id"],
+            ) not in existing_line_pairs
+        ]
+        created_lines = self._upsert_many(
+            "erpobe.akademik.krs.line",
+            missing_line_items,
+        )
+        for line in created_lines.values():
+            source_items.append(
+                (
+                    line,
+                    "dummy",
+                    "Baris KRS simulasi mengacu pada penawaran mata kuliah fixture.",
+                    None,
+                )
+            )
+        for line in existing_lines:
+            source_items.append(
+                (
+                    line,
+                    "dummy",
+                    "Baris riwayat akademik mengikuti penawaran fixture.",
+                    None,
+                )
+            )
+        self._mark_sources(source_items)
 
     @api.model
     def _ensure_students(self, config, curriculum, rombels, teacher_map):
@@ -1029,8 +1261,8 @@ class ErpObeFixtureSeeder(models.AbstractModel):
                         "email": f"mhs.{config['slug']}.2022.{index:03d}@example.test",
                         "rombel_id": rombel.id,
                         "dosen_wali_id": advisors[(index - 1) % len(advisors)].id,
-                        "kurikulum_id": curriculum.id,
-                        "semester_saat_ini": 6,
+                        "kurikulum_id": curriculum.id if curriculum else False,
+                        "semester_saat_ini": 8,
                         "status_akademik": "aktif",
                     },
                 )
@@ -1582,13 +1814,6 @@ class ErpObeFixtureSeeder(models.AbstractModel):
 
     @api.model
     def _year_for_semester(self, semester):
-        if semester == 6:
-            period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
-                ("tahun_ajaran", "=", "2025/2026"),
-                ("semester", "=", "genap"),
-            ], limit=1)
-            if period:
-                return period
         year_start = 2022 + (semester - 1) // 2
         term = "ganjil" if semester % 2 else "genap"
         xmlid = f"ta_{year_start}_{year_start + 1}_{term}"

@@ -61,7 +61,10 @@ class ErpObeReportKhs(models.Model):
         tracking=True,
     )
 
-    _uniq_mahasiswa_khs_constraint = models.Constraint('unique(mahasiswa_id)', 'Mahasiswa ini sudah memiliki dokumen Transkrip.')
+    _uniq_mahasiswa_khs_constraint = models.Constraint(
+        'unique(mahasiswa_id, tahun_ajaran_id)',
+        'Mahasiswa sudah memiliki KHS untuk tahun akademik ini.',
+    )
 
     # === CORE METHODS ===
 
@@ -91,26 +94,53 @@ class ErpObeReportKhs(models.Model):
             return
 
         mahasiswa_ids = list(dict.fromkeys(mahasiswa_ids))
-        existing_reports = self.search([("mahasiswa_id", "in", mahasiswa_ids)])
-        existing_mhs_ids = existing_reports.mapped("mahasiswa_id.id")
-        existing_mhs_set = set(existing_mhs_ids)
-        new_mhs_ids = [
-            mahasiswa_id
-            for mahasiswa_id in mahasiswa_ids
-            if mahasiswa_id not in existing_mhs_set
-        ]
-        new_reports = self.browse()
-        if new_mhs_ids:
-            _logger.info(f"[KHS] Creating reports for {len(new_mhs_ids)} students.")
-            new_reports = self.with_context(defer_khs_sync=True).create(
-                [{"mahasiswa_id": mahasiswa_id} for mahasiswa_id in new_mhs_ids]
-            )
+        approved_krs = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", mahasiswa_ids),
+            ("state", "=", "approved"),
+        ])
+        period_ids_by_student = {}
+        for krs in approved_krs:
+            period_ids_by_student.setdefault(
+                krs.mahasiswa_id.id, set()
+            ).add(krs.penawaran_id.tahun_ajaran.id)
 
-        if existing_reports:
+        active_period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("aktif", "=", True)
+        ], limit=1)
+        for student_id in mahasiswa_ids:
+            period_ids_by_student.setdefault(student_id, set())
+            if not period_ids_by_student[student_id] and active_period:
+                period_ids_by_student[student_id].add(active_period.id)
+
+        existing_reports = self.search([("mahasiswa_id", "in", mahasiswa_ids)])
+        report_key = {
+            (report.mahasiswa_id.id, report.tahun_ajaran_id.id): report
+            for report in existing_reports
+            if report.tahun_ajaran_id
+        }
+
+        missing = []
+        for student_id in mahasiswa_ids:
+            for period_id in sorted(period_ids_by_student[student_id]):
+                if (student_id, period_id) not in report_key:
+                    missing.append({
+                        "mahasiswa_id": student_id,
+                        "tahun_ajaran_id": period_id,
+                    })
+
+        new_reports = self.browse()
+        if missing:
             _logger.info(
-                f"[KHS] Updating reports for {len(existing_reports)} students."
+                f"[KHS] Creating reports for {len(set(item['mahasiswa_id'] for item in missing))} students."
             )
-        (existing_reports | new_reports)._sync_from_grades()
+            new_reports = self.with_context(defer_khs_sync=True).create(missing)
+
+        all_reports = existing_reports | new_reports
+        if all_reports:
+            _logger.info(
+                f"[KHS] Updating reports for {len(all_reports)} student-period records."
+            )
+        all_reports._sync_from_grades()
 
         return True
 
@@ -126,120 +156,152 @@ class ErpObeReportKhs(models.Model):
         reports = self.exists()
         if not reports:
             return False
-        reports_by_student = {
-            report.mahasiswa_id.id: report
-            for report in reports
-        }
-        student_ids = list(reports_by_student)
+        today = fields.Date.context_today(self)
+        reports_by_period = {}
+        for report in reports:
+            period_id = report.tahun_ajaran_id.id or False
+            reports_by_period.setdefault(period_id, self.browse())
+            reports_by_period[period_id] |= report
 
-        GradeMk = self.env["erpobe.grade.mk"].sudo()
-        source_mk = GradeMk.search(
-            [("mahasiswa_id", "in", student_ids)],
-            order="semester asc, kode_mk asc",
-        )
-        source_mk = source_mk.filtered(
-            lambda grade: (
-                not grade.krs_line_id
-                or grade.krs_line_id.krs_id.state == "approved"
+        for period_id, period_reports in reports_by_period.items():
+            student_ids = period_reports.mapped("mahasiswa_id").ids
+
+            GradeMk = self.env["erpobe.grade.mk"].sudo()
+            source_mk = GradeMk.search(
+                [("mahasiswa_id", "in", student_ids)],
+                order="semester asc, kode_mk asc",
             )
-        )
-        best_mk = {}
-        for grade in source_mk:
-            key = (grade.mahasiswa_id.id, grade.mk_id.id)
-            current = best_mk.get(key)
-            if (
-                not current
-                or (grade.is_available and not current.is_available)
-                or (
-                    grade.is_available
-                    and current.is_available
-                    and grade.nilai_mk > current.nilai_mk
+            source_mk = source_mk.filtered(
+                lambda grade: (
+                    (
+                        not grade.krs_line_id
+                        or (
+                            grade.krs_line_id.krs_id.state == "approved"
+                            and (
+                                not period_id
+                                or grade.krs_line_id.krs_id.penawaran_id.tahun_ajaran.id
+                                == period_id
+                            )
+                        )
+                    )
                 )
-            ):
-                best_mk[key] = grade
-        source_mk_by_student = {}
-        mk_ids_by_student = {}
-        for (student_id, _mk_id), grade in best_mk.items():
-            source_mk_by_student.setdefault(student_id, []).append(grade)
-            mk_ids_by_student.setdefault(student_id, set()).add(grade.mk_id.id)
-        for student_id, grades in source_mk_by_student.items():
-            source_mk_by_student[student_id] = sorted(
-                grades,
-                key=lambda grade: (grade.semester, grade.kode_mk or ""),
             )
+            best_mk = {}
+            for grade in source_mk:
+                key = (grade.mahasiswa_id.id, grade.mk_id.id)
+                current = best_mk.get(key)
+                if (
+                    not current
+                    or (grade.is_available and not current.is_available)
+                    or (
+                        grade.is_available
+                        and current.is_available
+                        and grade.nilai_mk > current.nilai_mk
+                    )
+                ):
+                    best_mk[key] = grade
+            source_mk_by_student = {}
+            mk_ids_by_student = {}
+            for (student_id, _mk_id), grade in best_mk.items():
+                source_mk_by_student.setdefault(student_id, []).append(grade)
+                mk_ids_by_student.setdefault(student_id, set()).add(
+                    grade.mk_id.id
+                )
+            for grades in source_mk_by_student.values():
+                grades.sort(
+                    key=lambda grade: (grade.semester, grade.kode_mk or "")
+                )
 
-        # Match the previous per-student course filter while searching in one batch.
-        mk_ids_taken = set().union(*mk_ids_by_student.values()) if mk_ids_by_student else set()
-        GradeCpmk = self.env["erpobe.grade.cpmk"].sudo()
-        source_cpmk = GradeCpmk.search(
-            [
+            all_mk_ids = set().union(*mk_ids_by_student.values()) if (
+                mk_ids_by_student
+            ) else set()
+            GradeCpmk = self.env["erpobe.grade.cpmk"].sudo()
+            source_cpmk = GradeCpmk.search([
                 ("mahasiswa_id", "in", student_ids),
-                ("mk_id", "in", list(mk_ids_taken)),
-            ]
-        )
-        source_cpmk = source_cpmk.filtered(
-            lambda grade: (
-                not grade.krs_line_id
-                or grade.krs_line_id.krs_id.state == "approved"
-            )
-        )
-        best_cpmk = {}
-        for grade in source_cpmk:
-            student_id = grade.mahasiswa_id.id
-            if grade.mk_id.id not in mk_ids_by_student.get(student_id, set()):
-                continue
-            key = (student_id, grade.cpmk_id.id)
-            current = best_cpmk.get(key)
-            if (
-                not current
-                or (grade.is_available and not current.is_available)
-                or (
-                    grade.is_available
-                    and current.is_available
-                    and grade.nilai_cpmk > current.nilai_cpmk
+                ("mk_id", "in", list(all_mk_ids)),
+            ]) if all_mk_ids else GradeCpmk.browse()
+            source_cpmk = source_cpmk.filtered(
+                lambda grade: (
+                    grade.mk_id.id
+                    in mk_ids_by_student.get(grade.mahasiswa_id.id, set())
+                    and (
+                        not grade.krs_line_id
+                        or (
+                            grade.krs_line_id.krs_id.state == "approved"
+                            and (
+                                not period_id
+                                or grade.krs_line_id.krs_id.penawaran_id.tahun_ajaran.id
+                                == period_id
+                            )
+                        )
+                    )
                 )
-            ):
-                best_cpmk[key] = grade
-        source_cpmk_by_student = {}
-        for (student_id, _cpmk_id), grade in best_cpmk.items():
-            source_cpmk_by_student.setdefault(student_id, []).append(grade)
+            )
+            best_cpmk = {}
+            for grade in source_cpmk:
+                key = (grade.mahasiswa_id.id, grade.cpmk_id.id)
+                current = best_cpmk.get(key)
+                if (
+                    not current
+                    or (grade.is_available and not current.is_available)
+                    or (
+                        grade.is_available
+                        and current.is_available
+                        and grade.nilai_cpmk > current.nilai_cpmk
+                    )
+                ):
+                    best_cpmk[key] = grade
+            source_cpmk_by_student = {}
+            for (student_id, _cpmk_id), grade in best_cpmk.items():
+                source_cpmk_by_student.setdefault(student_id, []).append(grade)
 
-        GradeCpl = self.env["erpobe.grade.cpl"].sudo()
-        source_cpl = GradeCpl.search([("mahasiswa_id", "in", student_ids)])
-        source_cpl_by_student = {}
-        for grade in source_cpl:
-            source_cpl_by_student.setdefault(grade.mahasiswa_id.id, []).append(grade)
+            source_cpl_by_student = {}
+            source_cpl = self.env["erpobe.grade.cpl"].sudo().search([
+                ("mahasiswa_id", "in", student_ids)
+            ])
+            for grade in source_cpl:
+                source_cpl_by_student.setdefault(
+                    grade.mahasiswa_id.id, []
+                ).append(grade)
 
-        GradeKomponen = self.env["erpobe.grade.komponen"].sudo()
-        source_komponen = GradeKomponen.search(
-            [
+            GradeKomponen = self.env["erpobe.grade.komponen"].sudo()
+            component_domain = [
                 ("mahasiswa_id", "in", student_ids),
                 ("is_graded", "=", True),
                 ("krs_line_id.krs_id.state", "=", "approved"),
                 ("rps_id.status", "=", "final"),
-            ],
-            order="id asc",
-        )
-        source_komponen_by_student = {}
-        for grade in source_komponen:
-            source_komponen_by_student.setdefault(
-                grade.mahasiswa_id.id, []
-            ).append(grade)
+            ]
+            if period_id:
+                component_domain.append(
+                    (
+                        "krs_line_id.krs_id.penawaran_id.tahun_ajaran",
+                        "=",
+                        period_id,
+                    )
+                )
+            source_komponen = GradeKomponen.search(
+                component_domain, order="id asc"
+            )
+            source_komponen_by_student = {}
+            for grade in source_komponen:
+                source_komponen_by_student.setdefault(
+                    grade.mahasiswa_id.id, []
+                ).append(grade)
 
-        self._sync_detail_lines(
-            "erpobe.report.khs.mk", source_mk_by_student
-        )
-        self._sync_detail_lines(
-            "erpobe.report.khs.cpmk", source_cpmk_by_student
-        )
-        self._sync_detail_lines(
-            "erpobe.report.khs.cpl", source_cpl_by_student
-        )
-        self._sync_detail_lines(
-            "erpobe.report.khs.komponen", source_komponen_by_student
-        )
+            period_reports._sync_detail_lines(
+                "erpobe.report.khs.mk", source_mk_by_student
+            )
+            period_reports._sync_detail_lines(
+                "erpobe.report.khs.cpmk", source_cpmk_by_student
+            )
+            period_reports._sync_detail_lines(
+                "erpobe.report.khs.cpl", source_cpl_by_student
+            )
+            period_reports._sync_detail_lines(
+                "erpobe.report.khs.komponen",
+                source_komponen_by_student,
+            )
 
-        today = fields.Date.context_today(self)
         reports_to_stamp = reports.filtered(
             lambda report: report.tanggal_cetak != today
         )

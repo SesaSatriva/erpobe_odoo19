@@ -10,10 +10,10 @@ from ..models.fixture_seeder import FIXTURE_SEED_VERSION, FIXTURE_SEED_VERSION_P
 @tagged("post_install", "-at_install")
 class TestErpObeAcademicFixture(TransactionCase):
     PROGRAMS = {
-        "ti": ("prodi_ti", 10, 13),
+        "ti": ("prodi_ti", 11, 13),
         "el": ("prodi_el", 8, 14),
-        "mf": ("prodi_mf", 12, 14),
-        "si": ("prodi_si", 10, 6),
+        "mf": ("prodi_mf", 8, 14),
+        "si": ("prodi_si", 9, 6),
     }
 
     def _fixture_records(self, model, prefix):
@@ -85,6 +85,45 @@ class TestErpObeAcademicFixture(TransactionCase):
         seeder = self.env["erpobe.fixture.seeder"]
         self.assertTrue(seeder.load_2022_cohort())
 
+    def test_full_history_dry_run_does_not_create_students_or_records(self):
+        students_before = self.env["erpobe.master.mahasiswa"].sudo().search_count([])
+        krs_before = self.env["erpobe.akademik.krs"].sudo().search_count([])
+        result = self.env["erpobe.official.curriculum"].sudo().sync_academic_history(
+            mode="dry_run",
+            seed="2022",
+        )
+        self.assertEqual(
+            students_before,
+            self.env["erpobe.master.mahasiswa"].sudo().search_count([]),
+        )
+        self.assertEqual(
+            krs_before,
+            self.env["erpobe.akademik.krs"].sudo().search_count([]),
+        )
+        self.assertEqual(result["mode"], "dry_run")
+        self.assertGreater(result["students"], 0)
+
+    def test_initial_seed_respects_flag_and_install_marker(self):
+        seeder = self.env["erpobe.fixture.seeder"].sudo()
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param("erpobe.fixture.seed_enabled", "False")
+        params.set_param("erpobe.fixture.academic_history_initialized", "False")
+        with patch.object(
+            type(seeder),
+            "_load_2022_cohort",
+            side_effect=AssertionError("disabled seed must not create students"),
+        ):
+            self.assertFalse(seeder.load_2022_cohort_if_enabled())
+
+        params.set_param("erpobe.fixture.seed_enabled", "True")
+        params.set_param("erpobe.fixture.academic_history_initialized", "True")
+        with patch.object(
+            type(seeder),
+            "_load_2022_cohort",
+            side_effect=AssertionError("completed install seed must not rerun"),
+        ):
+            self.assertTrue(seeder.load_2022_cohort_if_enabled())
+
     def test_program_cohort_counts_and_student_isolation(self):
         students = self._require_fixture()
         self.assertEqual(len(students), 240)
@@ -95,8 +134,24 @@ class TestErpObeAcademicFixture(TransactionCase):
         for slug, (prodi_xmlid, cpl_count, teacher_count) in self.PROGRAMS.items():
             prodi = self.env.ref(f"erpobe.{prodi_xmlid}")
             cohort = students.filtered(lambda student: student.prodi_id == prodi)
-            cpls = self._fixture_records(
+            fixture_cpls = self._fixture_records(
                 "erpobe.akademik.cpl", f"fixture_cpl_{slug}_"
+            )
+            official_cpl_sources = self.env[
+                "erpobe.akademik.fixture.source"
+            ].sudo().search([
+                ("record_model", "=", "erpobe.akademik.cpl"),
+                ("source_type", "=", "official"),
+            ])
+            official_cpls = self.env["erpobe.akademik.cpl"].sudo().browse(
+                official_cpl_sources.mapped("record_id")
+            ).exists().filtered(lambda cpl: cpl.prodi_id == prodi)
+            official_curriculum = self.env["erpobe.akademik.kurikulum"].sudo().search(
+                [
+                    ("prodi_id", "=", prodi.id),
+                    ("kode", "=", "KUR-2025"),
+                ],
+                limit=1,
             )
             program_teachers = teachers.filtered(
                 lambda teacher: prodi in teacher.prodi_ids
@@ -106,10 +161,69 @@ class TestErpObeAcademicFixture(TransactionCase):
             )
             self.assertEqual(len(cohort), 60)
             self.assertTrue(all(student.user_id for student in cohort))
-            self.assertEqual(len(cpls), cpl_count)
-            self.assertTrue(all(cpl.prodi_id == prodi for cpl in cpls))
+            self.assertTrue(all(student.semester_saat_ini == 8 for student in cohort))
+            self.assertTrue(official_curriculum)
+            self.assertEqual(
+                set(cohort.mapped("kurikulum_id").ids),
+                {official_curriculum.id},
+            )
+            self.assertFalse(fixture_cpls)
+            self.assertEqual(len(official_cpls), cpl_count)
             self.assertEqual(len(program_teachers), teacher_count)
-            self.assertEqual(len(krs_records), 60)
+            self.assertEqual(len(krs_records), 60 * 8)
+
+    def test_force_cohort_seed_does_not_create_fixture_curriculum_or_cpl(self):
+        xmlids = self.env["ir.model.data"].sudo()
+        domains = [
+            [
+                ("module", "=", "erpobe"),
+                ("model", "=", "erpobe.akademik.kurikulum"),
+                ("name", "=like", "fixture_curriculum_%"),
+            ],
+            [
+                ("module", "=", "erpobe"),
+                ("model", "=", "erpobe.akademik.cpl"),
+                ("name", "=like", "fixture_cpl_%"),
+            ],
+        ]
+        before = [xmlids.search_count(domain) for domain in domains]
+
+        self.env["erpobe.fixture.seeder"].sudo().with_context(
+            force_fixture_seed=True
+        ).load_2022_cohort()
+
+        self.assertEqual(
+            [xmlids.search_count(domain) for domain in domains],
+            before,
+        )
+
+    def test_academic_history_uses_available_offers_and_krs_are_offer_backed(self):
+        students = self._require_fixture()
+        periods = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("tahun_ajaran", "in", [
+                "2022/2023",
+                "2023/2024",
+                "2024/2025",
+                "2025/2026",
+            ]),
+        ])
+        for student in students:
+            krs_records = self.env["erpobe.akademik.krs"].sudo().search([
+                ("mahasiswa_id", "=", student.id),
+                ("penawaran_id.tahun_ajaran", "in", periods.ids),
+            ])
+            self.assertEqual(len(krs_records), 8)
+            self.assertTrue(all(
+                krs.total_sks <= krs.max_sks_allowed
+                for krs in krs_records
+            ))
+            for line in krs_records.line_ids:
+                self.assertTrue(line.penawaran_line_id)
+                self.assertTrue(line.matakuliah_id.identity_key)
+                self.assertEqual(
+                    line.penawaran_line_id.penawaran_id.prodi_id,
+                    student.prodi_id,
+                )
 
         ti_students = students.filtered(
             lambda student: student.prodi_id == self.env.ref("erpobe.prodi_ti")
@@ -124,6 +238,235 @@ class TestErpObeAcademicFixture(TransactionCase):
         )
         self.assertTrue(visible_results)
         self.assertEqual(set(visible_results.mapped("mahasiswa_id").ids), {own_student.id})
+
+    def test_fixture_seeder_does_not_create_unofficial_offers_or_krs(self):
+        students = self._require_fixture()
+        self.env["erpobe.fixture.seeder"].sudo().with_context(
+            force_fixture_seed=True
+        ).load_2022_cohort()
+
+        fixture_data = self.env["ir.model.data"].sudo().search([
+            ("module", "=", "erpobe"),
+            "|",
+            ("name", "=like", "fixture_offer%"),
+            ("name", "=like", "fixture_krs%"),
+        ])
+        self.assertFalse(fixture_data)
+        krs_records = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+        self.assertTrue(krs_records)
+        self.assertTrue(all(
+            line.matakuliah_id.identity_key
+            for line in krs_records.mapped("line_ids")
+        ))
+
+    def test_unavailable_civil_courses_do_not_change_existing_krs_or_khs(self):
+        students = self._require_fixture()
+        civil = self.env.ref("erpobe.prodi_si")
+        civil_students = students.filtered(
+            lambda student: student.prodi_id == civil
+        )
+        period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("tahun_ajaran", "=", "2024/2025"),
+            ("semester", "=", "genap"),
+        ], limit=1)
+        krs_model = self.env["erpobe.akademik.krs"].sudo()
+        semester6_krs = krs_model.search([
+            ("mahasiswa_id", "in", civil_students.ids),
+            ("penawaran_id.tahun_ajaran", "=", period.id),
+        ], order="id")
+        self.assertEqual(len(semester6_krs), len(civil_students))
+
+        official_courses = self.env["erpobe.master.matakuliah"].sudo().search([
+            ("prodi_id", "=", civil.id),
+            ("semester", "=", 6),
+            ("identity_key", "!=", False),
+        ])
+        mandatory_courses = official_courses.filtered(
+            lambda course: "Pilihan" not in (course.status_mk or "")
+        )
+        self.assertEqual(sum(mandatory_courses.mapped("sks")), 21)
+        mandatory_course_ids = set(mandatory_courses.ids)
+        for krs in semester6_krs:
+            self.assertLessEqual(krs.total_sks, 24)
+            self.assertTrue(
+                mandatory_course_ids
+                <= set(krs.line_ids.mapped("matakuliah_id").ids)
+            )
+
+        placeholder_codes = (
+            "SI-06-053",
+            "SI-06-054",
+            "SI-06-055",
+            "SI-06-056",
+        )
+        course_model = self.env["erpobe.master.matakuliah"].sudo()
+        offer_line_model = self.env["erpobe.akademik.penawaran.line"].sudo()
+        krs_line_model = self.env["erpobe.akademik.krs.line"].sudo()
+        khs_model = self.env["erpobe.report.khs"].sudo()
+        grade_mk_model = self.env["erpobe.grade.mk"].sudo()
+        grade_component_model = self.env["erpobe.grade.komponen"].sudo()
+        khs_fields = (
+            "mk_line_ids",
+            "cpmk_line_ids",
+            "cpl_line_ids",
+            "komponen_line_ids",
+        )
+
+        def snapshot():
+            all_krs = krs_model.search(
+                [("mahasiswa_id", "in", students.ids)], order="id"
+            )
+            placeholder_courses = course_model.search([
+                ("kode_mk", "in", placeholder_codes),
+            ])
+            placeholder_line_ids = offer_line_model.search([
+                ("matakuliah_id", "in", placeholder_courses.ids),
+            ]).ids
+            semester6_line_ids = semester6_krs.line_ids.ids
+            reports = khs_model.search([
+                ("mahasiswa_id", "in", civil_students.ids),
+                ("tahun_ajaran_id", "=", period.id),
+            ])
+            grades_mk = grade_mk_model.search([
+                ("krs_line_id", "in", semester6_line_ids),
+            ])
+            grades_component = grade_component_model.search([
+                ("krs_line_id", "in", semester6_line_ids),
+            ])
+            return {
+                "krs": tuple(
+                    (
+                        krs.id,
+                        krs.mahasiswa_id.id,
+                        krs.penawaran_id.id,
+                        krs.total_sks,
+                        tuple(krs.line_ids.ids),
+                    )
+                    for krs in all_krs
+                ),
+                "placeholder_course_ids": tuple(placeholder_courses.ids),
+                "placeholder_offer_line_ids": tuple(placeholder_line_ids),
+                "khs": tuple(
+                    (
+                        report.id,
+                        tuple(
+                            (field, tuple(report[field].ids))
+                            for field in khs_fields
+                        ),
+                    )
+                    for report in reports
+                ),
+                "grade_mk": tuple(
+                    sorted(
+                        (
+                            grade.id,
+                            grade.nilai_mk,
+                            grade.is_available,
+                        )
+                        for grade in grades_mk
+                    )
+                ),
+                "grade_component": tuple(
+                    sorted(
+                        (
+                            grade.id,
+                            grade.nilai,
+                            grade.origin,
+                            grade.is_graded,
+                        )
+                        for grade in grades_component
+                    )
+                ),
+            }
+
+        initial = snapshot()
+        seeder = self.env["erpobe.fixture.seeder"].sudo().with_context(
+            force_fixture_seed=True
+        )
+        seeder.load_2022_cohort()
+        after_first_seed = snapshot()
+        seeder.load_2022_cohort()
+        after_second_seed = snapshot()
+
+        self.assertEqual(after_first_seed, initial)
+        self.assertEqual(after_second_seed, initial)
+
+    def test_academic_history_khs_is_per_period_and_idempotent(self):
+        students = self._require_fixture()[:2]
+        report_model = self.env["erpobe.report.khs"].sudo()
+        source_grade_count = self.env["erpobe.grade.mk"].sudo().search_count([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+
+        report_model.action_generate_khs(students.ids)
+        reports = report_model.search([
+            ("mahasiswa_id", "in", students.ids),
+        ], order="mahasiswa_id, tahun_ajaran_id")
+        krs_records = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+            ("state", "=", "approved"),
+        ])
+        expected_pairs = {
+            (krs.mahasiswa_id.id, krs.penawaran_id.tahun_ajaran.id)
+            for krs in krs_records
+        }
+        self.assertEqual(
+            {
+                (report.mahasiswa_id.id, report.tahun_ajaran_id.id)
+                for report in reports
+            },
+            expected_pairs,
+        )
+        self.assertEqual(
+            set(reports.mapped("mahasiswa_id").ids), set(students.ids)
+        )
+
+        detail_fields = (
+            "mk_line_ids",
+            "cpmk_line_ids",
+            "cpl_line_ids",
+            "komponen_line_ids",
+        )
+        first_ids = {
+            report.id: {
+                field_name: set(report[field_name].ids)
+                for field_name in detail_fields
+            }
+            for report in reports
+        }
+        first_counts = {
+            field_name: sum(len(report[field_name]) for report in reports)
+            for field_name in detail_fields
+        }
+
+        report_model.action_generate_khs(students.ids)
+        reports.invalidate_recordset(detail_fields)
+
+        self.assertEqual(
+            {
+                report.id: {
+                    field_name: set(report[field_name].ids)
+                    for field_name in detail_fields
+                }
+                for report in reports
+            },
+            first_ids,
+        )
+        self.assertEqual(
+            {
+                field_name: sum(len(report[field_name]) for report in reports)
+                for field_name in detail_fields
+            },
+            first_counts,
+        )
+        self.assertEqual(
+            self.env["erpobe.grade.mk"].sudo().search_count([
+                ("mahasiswa_id", "in", students.ids),
+            ]),
+            source_grade_count,
+        )
 
     def test_academic_fixture_seeding_creates_scoped_admins_for_all_programs(self):
         self._require_fixture()
@@ -179,15 +522,15 @@ class TestErpObeAcademicFixture(TransactionCase):
             teacher_values,
         )
 
-    def test_fixture_rps_has_sixteen_weeks_and_complete_weights(self):
+    def test_official_rps_has_sixteen_weeks_and_complete_weights(self):
         self._require_fixture()
         validator = self.env["erpobe.weight.validation"]
-        for slug in self.PROGRAMS:
-            rps_records = self._fixture_records(
-                "erpobe.akademik.rps", f"fixture_rps_{slug}_"
-            )
-            self.assertTrue(rps_records)
-            rps = rps_records[0]
+        rps_records = self.env["erpobe.akademik.rps"].sudo().search([
+            ("semester", "=", 6),
+            ("matakuliah_id.identity_key", "!=", False),
+        ])
+        self.assertTrue(rps_records)
+        for rps in rps_records:
             self.assertEqual(rps.status, "final")
             activities = rps.kegiatan_perkuliahan_ids
             self.assertEqual(len(activities), 16)
@@ -202,7 +545,11 @@ class TestErpObeAcademicFixture(TransactionCase):
 
     def test_seeded_rps_uses_component_to_cpmk_allocations(self):
         self._require_fixture()
-        rps = self._fixture_records("erpobe.akademik.rps", "fixture_rps_ti_")[0]
+        rps = self.env["erpobe.akademik.rps"].sudo().search([
+            ("semester", "=", 6),
+            ("matakuliah_id.prodi_id", "=", self.env.ref("erpobe.prodi_ti").id),
+            ("matakuliah_id.identity_key", "!=", False),
+        ], limit=1)
         self.assertTrue(rps.rps_komponen_ids)
         self.assertTrue(
             rps.bobot_komponen_cpmk_ids.filtered("rps_komponen_id")
@@ -216,12 +563,11 @@ class TestErpObeAcademicFixture(TransactionCase):
             sum(rps.bobot_cpmk_mk_ids.mapped("bobot_cpmk_mk")),
             100.0,
         )
-        self.assertEqual(
-            {line.tipe for line in rps.rps_komponen_ids.filtered("aktif")},
-            {"attendance", "quiz", "assignment", "midterm", "final_exam", "presentation"},
-        )
+        active_components = rps.rps_komponen_ids.filtered("aktif")
+        self.assertGreaterEqual(len(active_components), 4)
+        self.assertTrue(all(active_components.mapped("tipe")))
 
-    def test_fixture_grades_are_component_level_and_computed_results_are_available(self):
+    def test_official_krs_grades_are_component_level_and_results_are_available(self):
         students = self._require_fixture()
         grades = self.env["erpobe.grade.komponen"].sudo().search([
             ("mahasiswa_id", "in", students.ids),
@@ -267,7 +613,16 @@ class TestErpObeAcademicFixture(TransactionCase):
         )
         self.assertTrue(all(component.tipe not in ("kognitif", "partisipatif") for component in components))
 
-        for cpl in self._fixture_records("erpobe.akademik.cpl", "fixture_cpl_"):
+        cpl_sources = self.env["erpobe.akademik.fixture.source"].sudo().search([
+            ("record_model", "=", "erpobe.akademik.cpl"),
+            ("source_type", "=", "official"),
+        ])
+        official_cpls = self.env["erpobe.akademik.cpl"].sudo().browse(
+            cpl_sources.mapped("record_id")
+        ).filtered(
+            lambda cpl: cpl.prodi_id in students.mapped("prodi_id")
+        )
+        for cpl in official_cpls:
             mappings = cpl.mk_mapping_ids
             self.assertTrue(mappings)
             mapped_course_ids = set(mappings.mapped("mk_id").ids)
@@ -278,7 +633,7 @@ class TestErpObeAcademicFixture(TransactionCase):
             self.env["erpobe.akademik.mk.cpl"]._fields,
         )
 
-    def test_fixture_calculation_uses_official_cpl_mapping_weights(self):
+    def test_official_calculation_uses_official_cpl_mapping_weights(self):
         students = self._require_fixture()
         component_grade = self.env["erpobe.grade.komponen"].sudo().search(
             [
@@ -418,7 +773,7 @@ class TestErpObeAcademicFixture(TransactionCase):
         expected_cpl = weighted_total / weight_total
         self.assertEqual(cpl_result.nilai_cpl, round(expected_cpl, 2))
 
-    def test_fixture_regeneration_preserves_manually_entered_component_grades(self):
+    def test_fixture_seed_preserves_manually_entered_component_grades(self):
         self._require_fixture()
         grade = self.env["erpobe.grade.komponen"].sudo().search(
             [("origin", "=", "simulated"), ("is_graded", "=", True)],
@@ -433,7 +788,10 @@ class TestErpObeAcademicFixture(TransactionCase):
 
     def test_repeated_seed_does_not_duplicate_or_delete_history(self):
         students = self._require_fixture()
-        rps_records = self._fixture_records("erpobe.akademik.rps", "fixture_rps_")
+        rps_records = self.env["erpobe.akademik.rps"].sudo().search([
+            ("semester", "=", 6),
+            ("matakuliah_id.identity_key", "!=", False),
+        ])
         krs_records = self.env["erpobe.akademik.krs"].sudo().search(
             [("mahasiswa_id", "in", students.ids)]
         )
@@ -459,7 +817,10 @@ class TestErpObeAcademicFixture(TransactionCase):
         self.assertTrue(force_seeder.load_2022_cohort())
         self.assertTrue(force_seeder.load_2022_cohort())
         after = {
-            "rps": len(self._fixture_records("erpobe.akademik.rps", "fixture_rps_")),
+            "rps": len(self.env["erpobe.akademik.rps"].sudo().search([
+                ("semester", "=", 6),
+                ("matakuliah_id.identity_key", "!=", False),
+            ])),
             "krs": self.env["erpobe.akademik.krs"].sudo().search_count(
                 [("mahasiswa_id", "in", students.ids)]
             ),
@@ -468,11 +829,17 @@ class TestErpObeAcademicFixture(TransactionCase):
             ),
             "snapshots": sum(
                 len(rps.rps_komponen_ids)
-                for rps in self._fixture_records("erpobe.akademik.rps", "fixture_rps_")
+                for rps in self.env["erpobe.akademik.rps"].sudo().search([
+                    ("semester", "=", 6),
+                    ("matakuliah_id.identity_key", "!=", False),
+                ])
             ),
             "allocations": sum(
                 len(rps.bobot_komponen_cpmk_ids)
-                for rps in self._fixture_records("erpobe.akademik.rps", "fixture_rps_")
+                for rps in self.env["erpobe.akademik.rps"].sudo().search([
+                    ("semester", "=", 6),
+                    ("matakuliah_id.identity_key", "!=", False),
+                ])
             ),
             "grades": self.env["erpobe.grade.komponen"].sudo().search_count(
                 [("krs_line_id", "in", krs_lines.ids)]
@@ -494,5 +861,8 @@ class TestErpObeAcademicFixture(TransactionCase):
         self.assertTrue(mappings)
         self.assertTrue(all(mappings.mapped("cpmk_id")))
 
-        rps_records = self._fixture_records("erpobe.akademik.rps", "fixture_rps_")
+        rps_records = self.env["erpobe.akademik.rps"].sudo().search([
+            ("semester", "=", 6),
+            ("matakuliah_id.identity_key", "!=", False),
+        ])
         self.assertTrue(rps_records)

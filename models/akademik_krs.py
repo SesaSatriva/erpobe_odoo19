@@ -274,6 +274,16 @@ class ErpObeAkademikKrsLine(models.Model):
     status_pengambilan = fields.Selection(
         [("baru", "Baru"), ("ulang", "Mengulang")], default="baru", required=True
     )
+    origin = fields.Selection(
+        [
+            ("legacy", "Legacy"),
+            ("actual", "Aktual"),
+            ("simulated", "Simulasi"),
+        ],
+        default="legacy",
+        required=True,
+        index=True,
+    )
 
     _unique_krs_mk_constraint = models.Constraint('unique(krs_id, matakuliah_id)', 'Mata kuliah ini sudah diambil! Tidak boleh mengambil MK yang sama.')
 
@@ -362,6 +372,9 @@ class ErpObeAkademikKrsLine(models.Model):
                 for vals in vals_list
             ):
                 raise ValidationError("Anda hanya dapat menambah mata kuliah pada KRS sendiri.")
+        vals_list = [dict(values) for values in vals_list]
+        for values in vals_list:
+            values.setdefault("origin", "actual")
         records = super().create(vals_list)
         if not self.env.context.get("defer_offer_student_sync"):
             offer_lines = {}

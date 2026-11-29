@@ -541,9 +541,10 @@ class ErpObeGradeKomponen(models.Model):
         reasons = [values.pop("audit_reason", "") for values in vals_list]
         records = super().create(vals_list)
         Audit = self.env["erpobe.grade.komponen.audit"].sudo()
+        audit_values = []
         for grade, reason in zip(records, reasons):
             if grade.nilai:
-                Audit.create({
+                audit_values.append({
                     "grade_id": grade.id,
                     "krs_line_id": grade.krs_line_id.id,
                     "komponen_id": grade.komponen_id.id,
@@ -554,6 +555,8 @@ class ErpObeGradeKomponen(models.Model):
                     "new_value": grade.nilai,
                     "reason": reason or "Initial grade entry",
                 })
+        if audit_values:
+            Audit.create(audit_values)
         if not self.env.context.get("defer_academic_recompute"):
             records._trigger_academic_recompute()
         return records

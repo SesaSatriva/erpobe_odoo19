@@ -74,6 +74,7 @@
                             <field name="rombel_kelas" widget="many2many_tags" readonly="1"/>
                             <field name="sks" readonly="1"/>
                             <field name="status_pengambilan"/>
+                            <field name="origin" widget="badge" readonly="1" optional="show"/>
                         </list>
                     </field>
                 </sheet>

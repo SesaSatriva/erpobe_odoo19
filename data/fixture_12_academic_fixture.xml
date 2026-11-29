@@ -1,2 +1,2 @@
 <?xml version='1.0' encoding='utf-8'?>
-<odoo><function model="erpobe.fixture.seeder" name="load_2022_cohort_if_enabled" /></odoo>
+<odoo noupdate="1"><record id="param_fixture_seed_enabled" model="ir.config_parameter"><field name="key">erpobe.fixture.seed_enabled</field><field name="value">True</field></record></odoo>

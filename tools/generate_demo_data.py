@@ -121,11 +121,15 @@ def generate_assessment_components():
 
 
 def generate_fixture_loader():
-    root = ElementTree.Element("odoo")
-    ElementTree.SubElement(
+    root = ElementTree.Element("odoo", {"noupdate": "1"})
+    _record(
         root,
-        "function",
-        {"model": "erpobe.fixture.seeder", "name": "load_2022_cohort_if_enabled"},
+        "param_fixture_seed_enabled",
+        "ir.config_parameter",
+        (
+            ("key", "erpobe.fixture.seed_enabled"),
+            ("value", "True"),
+        ),
     )
     return _xml_text(root)
 

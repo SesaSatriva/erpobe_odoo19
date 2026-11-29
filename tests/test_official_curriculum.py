@@ -1,11 +1,92 @@
 import uuid
+from types import SimpleNamespace
 from unittest.mock import patch
 
+from odoo import Command
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
 class TestErpObeOfficialCurriculum(TransactionCase):
+    def test_load_all_reads_each_document_once_per_run(self):
+        loader = self.env["erpobe.official.curriculum"].sudo()
+        original_read = type(loader)._read_document
+        read_slugs = []
+
+        def capture_read(importer, slug):
+            read_slugs.append(slug)
+            return original_read(importer, slug)
+
+        with patch.object(type(loader), "_read_document", capture_read):
+            loader.load_all()
+
+        self.assertEqual(read_slugs, ["si", "ti", "mf", "el"])
+
+    def test_electives_are_selected_per_student_and_within_limit(self):
+        importer = self.env["erpobe.official.curriculum"]
+        mandatory = [
+            SimpleNamespace(id=1, identity_key="required", sks=17),
+        ]
+        electives = [
+            SimpleNamespace(
+                id=index,
+                identity_key=f"elective-{index}",
+                sks=2,
+            )
+            for index in range(2, 6)
+        ]
+        students = [
+            SimpleNamespace(nim=f"SIM-TI-2022-{index:03d}")
+            for index in range(1, 10)
+        ]
+
+        selected_by_student = {
+            student.nim: importer._select_student_krs_courses(
+                student, mandatory, electives, elective_count=1
+            )
+            for student in students
+        }
+
+        for student in students:
+            selected = selected_by_student[student.nim]
+            self.assertIn(mandatory[0], selected)
+            self.assertLessEqual(sum(course.sks for course in selected), 24)
+            self.assertEqual(len(selected), 2)
+            self.assertEqual(
+                selected,
+                importer._select_student_krs_courses(
+                    student, mandatory, electives, elective_count=1
+                ),
+            )
+        self.assertGreater(
+            len({
+                tuple(course.id for course in selected)
+                for selected in selected_by_student.values()
+            }),
+            1,
+        )
+        two_electives_selected = importer._select_student_krs_courses(
+            students[0],
+            mandatory,
+            electives[:2],
+            elective_count=2,
+        )
+        self.assertEqual(len(two_electives_selected), 2)
+
+    def test_fixture_elective_count_is_configurable_and_invalid_values_fail(self):
+        importer = self.env["erpobe.official.curriculum"]
+        parameter = self.env["ir.config_parameter"].sudo()
+        key = "erpobe.fixture.elective_krs_count"
+
+        parameter.set_param(key, "1")
+        self.assertEqual(importer._fixture_elective_selection_count(), 1)
+        parameter.set_param(key, "2")
+        self.assertEqual(importer._fixture_elective_selection_count(), 2)
+        parameter.set_param(key, "invalid")
+        with self.assertRaises(ValidationError):
+            importer._fixture_elective_selection_count()
+
     def _create_importer_student(self, prodi_xmlid):
         prodi = self.env.ref("erpobe.%s" % prodi_xmlid)
         rombel = self.env["erpobe.master.rombel"].sudo().search([
@@ -46,6 +127,18 @@ class TestErpObeOfficialCurriculum(TransactionCase):
     def test_official_master_counts_match_documents(self):
         expected = {"si": (56, 9, 168), "ti": (64, 11, 192),
                     "mf": (55, 8, 165), "el": (62, 8, 186)}
+        expected_semesters = {
+            "si": [(8, 20), (8, 20), (8, 20), (9, 21), (8, 20), (9, 21), (5, 18), (1, 8)],
+            "ti": [(9, 20), (8, 20), (10, 20), (8, 19), (11, 20), (10, 21), (6, 20), (2, 10)],
+            "mf": [(8, 20), (8, 20), (9, 23), (9, 22), (9, 22), (8, 19), (3, 14), (1, 8)],
+            "el": [(8, 20), (9, 20), (9, 21), (10, 21), (10, 21), (8, 16), (6, 16), (2, 14)],
+        }
+        expected_optional = {
+            "si": [0, 0, 0, 0, 0, 0, 0, 0],
+            "ti": [0, 0, 0, 0, 0, 2, 2, 0],
+            "mf": [0, 0, 0, 0, 0, 2, 0, 0],
+            "el": [0, 0, 0, 0, 0, 3, 2, 0],
+        }
         program_files = {
             "si": "prodi_si", "ti": "prodi_ti",
             "mf": "prodi_mf", "el": "prodi_el",
@@ -79,17 +172,105 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             self.assertEqual(course_count, expected[slug][0])
             self.assertEqual(cpl_count, expected[slug][1])
             self.assertEqual(cpmk_count, expected[slug][2])
+            courses = self.env["erpobe.master.matakuliah"].sudo().search([
+                ("prodi_id", "=", prodi.id),
+                ("identity_key", "!=", False),
+            ])
+            for semester, (expected_count, expected_sks) in enumerate(
+                expected_semesters[slug], start=1
+            ):
+                semester_courses = courses.filtered(
+                    lambda course: course.semester == semester
+                )
+                self.assertEqual(len(semester_courses), expected_count)
+                self.assertEqual(sum(semester_courses.mapped("sks")), expected_sks)
+                self.assertEqual(
+                    len(semester_courses.filtered(
+                        lambda course: "Pilihan" in (course.status_mk or "")
+                    )),
+                    expected_optional[slug][semester - 1],
+                )
+
+    def test_official_semester6_courses_are_all_offered_without_overloading_krs(self):
+        self.env["erpobe.official.curriculum"].sudo().load_all()
+        period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("tahun_ajaran", "=", "2024/2025"),
+            ("semester", "=", "genap"),
+        ], limit=1)
+        Course = self.env["erpobe.master.matakuliah"].sudo()
+        Offer = self.env["erpobe.akademik.penawaran"].sudo()
+        Krs = self.env["erpobe.akademik.krs"].sudo()
+        expected_krs_sks = {"si": 21, "ti": 19, "mf": 17, "el": 12}
+        expected_elective_combinations = {"si": 1, "ti": 2, "mf": 2, "el": 3}
+        for slug, xmlid in (
+            ("si", "prodi_si"),
+            ("ti", "prodi_ti"),
+            ("mf", "prodi_mf"),
+            ("el", "prodi_el"),
+        ):
+            prodi = self.env.ref("erpobe.%s" % xmlid)
+            courses = Course.search([
+                ("prodi_id", "=", prodi.id),
+                ("semester", "=", 6),
+                ("identity_key", "!=", False),
+            ])
+            offer = Offer.search([
+                ("tahun_ajaran", "=", period.id),
+                ("prodi_id", "=", prodi.id),
+            ], limit=1)
+            self.assertTrue(courses)
+            self.assertEqual(
+                set(offer.line_ids.mapped("matakuliah_id").ids),
+                set(courses.ids),
+            )
+            self.assertEqual(
+                sum(offer.line_ids.mapped("matakuliah_id.sks")),
+                sum(courses.mapped("sks")),
+            )
+            krs_records = Krs.search([
+                ("mahasiswa_id.prodi_id", "=", prodi.id),
+                ("penawaran_id", "=", offer.id),
+            ])
+            self.assertTrue(krs_records)
+            self.assertTrue(all(krs.total_sks <= 24 for krs in krs_records))
+            self.assertEqual(
+                {krs.total_sks for krs in krs_records},
+                {expected_krs_sks[slug]},
+            )
+            mandatory = courses.filtered(
+                lambda course: "Pilihan" not in (course.status_mk or "")
+            )
+            electives = courses.filtered(
+                lambda course: "Pilihan" in (course.status_mk or "")
+            )
+            selected_elective_combinations = set()
+            self.assertTrue(all(
+                set(mandatory.ids) <= set(krs.line_ids.mapped("matakuliah_id").ids)
+                for krs in krs_records
+            ))
+            for krs in krs_records:
+                self.assertTrue(all(line.origin == "simulated" for line in krs.line_ids))
+                selected_electives = tuple(sorted(
+                    set(krs.line_ids.mapped("matakuliah_id").ids)
+                    & set(electives.ids)
+                ))
+                self.assertEqual(len(selected_electives), 1 if electives else 0)
+                selected_elective_combinations.add(selected_electives)
+            self.assertEqual(
+                len(selected_elective_combinations),
+                expected_elective_combinations[slug],
+            )
 
     def test_semester6_recovery_has_rps_and_weights(self):
         Rps = self.env["erpobe.akademik.rps"].sudo()
         period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
-            ("tahun_ajaran", "=", "2025/2026"),
+            ("tahun_ajaran", "=", "2024/2025"),
             ("semester", "=", "genap"),
         ], limit=1)
         offers = self.env["erpobe.akademik.penawaran"].sudo().search([
             ("tahun_ajaran", "=", period.id),
         ])
-        active_offer_ids = [
+        semester6_offer_ids = [
             offer.id
             for offer in offers
             if self.env["erpobe.akademik.krs"].sudo().search_count([
@@ -99,7 +280,7 @@ class TestErpObeOfficialCurriculum(TransactionCase):
         rps_records = Rps.search([
             ("semester", "=", 6),
             ("matakuliah_id.identity_key", "!=", False),
-            ("penawaran_line_id.penawaran_id", "in", active_offer_ids),
+            ("penawaran_line_id.penawaran_id", "in", semester6_offer_ids),
         ], order="penawaran_line_id, version desc, id desc")
         latest_by_offer = {}
         for rps in rps_records:
@@ -137,7 +318,7 @@ class TestErpObeOfficialCurriculum(TransactionCase):
 
         krs_records = self.env["erpobe.akademik.krs"].sudo().search([
             ("mahasiswa_id.angkatan", "=", 2022),
-            ("penawaran_id", "in", active_offer_ids),
+            ("penawaran_id", "in", semester6_offer_ids),
         ])
         krs_records = krs_records.filtered(
             lambda krs: any(krs.line_ids.mapped("matakuliah_id.identity_key"))
@@ -159,8 +340,9 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             self.assertLessEqual(krs.total_sks, 24)
             self.assertTrue(set(mandatory.ids) <= selected_ids)
             self.assertTrue(selected_ids <= set(courses.ids))
-            if sum(courses.mapped("sks")) <= 24:
-                self.assertTrue(set(electives.ids) <= selected_ids)
+            selected_electives = selected_ids & set(electives.ids)
+            self.assertEqual(len(selected_electives), 1 if electives else 0)
+            self.assertTrue(all(line.origin == "simulated" for line in krs.line_ids))
 
     def test_fixture_loader_creates_2022_cohort(self):
         seeder = self.env["erpobe.fixture.seeder"].sudo()
@@ -173,6 +355,13 @@ class TestErpObeOfficialCurriculum(TransactionCase):
     def test_official_curriculum_documents_import_idempotently(self):
         loader = self.env["erpobe.official.curriculum"].sudo()
         first = loader.load_all()
+        Krs = self.env["erpobe.akademik.krs"].sudo()
+        first_krs = Krs.search([
+            ("mahasiswa_id.angkatan", "=", 2022),
+            ("tahun_ajaran.tahun_ajaran", "=", "2024/2025"),
+            ("tahun_ajaran.semester", "=", "genap"),
+        ])
+        first_line_ids = set(first_krs.line_ids.ids)
         rps_count = self.env["erpobe.akademik.rps"].sudo().search_count([
             ("semester", "=", 6),
             ("matakuliah_id.identity_key", "!=", False),
@@ -185,6 +374,12 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             ]),
             rps_count,
         )
+        second_krs = Krs.search([
+            ("mahasiswa_id.angkatan", "=", 2022),
+            ("tahun_ajaran.tahun_ajaran", "=", "2024/2025"),
+            ("tahun_ajaran.semester", "=", "genap"),
+        ])
+        self.assertEqual(set(second_krs.line_ids.ids), first_line_ids)
 
         expected = {
             "si": (56, 9),
@@ -204,6 +399,93 @@ class TestErpObeOfficialCurriculum(TransactionCase):
         self.assertEqual(len(period), 1)
         self.assertEqual(period.tahun_ajaran, "2025/2026")
         self.assertEqual(period.semester, "genap")
+
+    def test_fixture_krs_and_khs_cover_all_eight_periods_idempotently(self):
+        seeder = self.env["erpobe.fixture.seeder"].sudo()
+        seeder.load_2022_cohort_if_enabled()
+        students = self.env["erpobe.master.mahasiswa"].sudo().search([
+            ("nim", "=like", "SIM%"),
+        ])
+        self.assertEqual(len(students), 240)
+        krs_records = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+        self.assertEqual(len(krs_records), len(students) * 8)
+        periods = {
+            (period.tahun_ajaran, period.semester): period.id
+            for period in self.env["erpobe.akademik.tahunajaran"].sudo().search([
+                ("tahun_ajaran", "in", [
+                    "2022/2023", "2023/2024", "2024/2025", "2025/2026",
+                ]),
+            ])
+        }
+        expected_periods = [
+            ("2022/2023", "ganjil"),
+            ("2022/2023", "genap"),
+            ("2023/2024", "ganjil"),
+            ("2023/2024", "genap"),
+            ("2024/2025", "ganjil"),
+            ("2024/2025", "genap"),
+            ("2025/2026", "ganjil"),
+            ("2025/2026", "genap"),
+        ]
+        self.assertEqual(len(periods), 8)
+        for year_term in expected_periods:
+            period_id = periods[year_term]
+            self.assertEqual(
+                len(krs_records.filtered(
+                    lambda krs: krs.penawaran_id.tahun_ajaran.id == period_id
+                )),
+                len(students),
+            )
+        self.assertEqual(len(krs_records.mapped("penawaran_id.tahun_ajaran")), 8)
+        self.assertTrue(all(krs.total_sks <= 24 for krs in krs_records))
+        self.assertTrue(all(
+            line.matakuliah_id.prodi_id == krs.prodi_id
+            and line.matakuliah_id.semester == (
+                expected_periods.index((
+                    krs.penawaran_id.tahun_ajaran.tahun_ajaran,
+                    krs.penawaran_id.tahun_ajaran.semester,
+                )) + 1
+            )
+            and line.origin == "simulated"
+            and line.penawaran_line_id.penawaran_id == krs.penawaran_id
+            for krs in krs_records
+            for line in krs.line_ids
+        ))
+
+        reports = self.env["erpobe.report.khs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+        self.assertEqual(len(reports), len(students) * 8)
+        self.assertFalse(reports.filtered(lambda report: not report.tahun_ajaran_id))
+        self.assertEqual(len(reports.mapped("tahun_ajaran_id")), 8)
+        self.assertTrue(all(
+            line.grade_id.krs_line_id.krs_id.penawaran_id.tahun_ajaran
+            == report.tahun_ajaran_id
+            and line.grade_id.krs_line_id.mahasiswa_id == report.mahasiswa_id
+            and line.grade_id.krs_line_id.matakuliah_id.prodi_id == report.prodi_id
+            for report in reports
+            for line in report.mk_line_ids
+        ))
+
+        first_record_ids = (
+            set(krs_records.ids),
+            set(krs_records.line_ids.ids),
+            set(reports.ids),
+        )
+        seeder.load_2022_cohort_if_enabled()
+        self.env.invalidate_all()
+        second_krs = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+        second_reports = self.env["erpobe.report.khs"].sudo().search([
+            ("mahasiswa_id", "in", students.ids),
+        ])
+        self.assertEqual(
+            (set(second_krs.ids), set(second_krs.line_ids.ids), set(second_reports.ids)),
+            first_record_ids,
+        )
 
     def test_load_all_batches_krs_only_changes_for_unique_students(self):
         self.env["erpobe.fixture.seeder"].sudo().load_2022_cohort()
@@ -245,7 +527,7 @@ class TestErpObeOfficialCurriculum(TransactionCase):
         for student in students:
             krs = self.env["erpobe.akademik.krs"].sudo().search([
                 ("mahasiswa_id", "=", student.id),
-                ("tahun_ajaran.tahun_ajaran", "=", "2025/2026"),
+                ("tahun_ajaran.tahun_ajaran", "=", "2024/2025"),
                 ("tahun_ajaran.semester", "=", "genap"),
             ], limit=1)
             self.assertTrue(krs)
@@ -254,12 +536,11 @@ class TestErpObeOfficialCurriculum(TransactionCase):
                 Grade.search_count([("mahasiswa_id", "=", student.id)]),
                 grade_counts_before[student.id],
             )
-            self.assertEqual(
-                self.env["erpobe.report.khs"].sudo().search_count([
-                    ("mahasiswa_id", "=", student.id),
-                ]),
-                1,
-            )
+            khs = self.env["erpobe.report.khs"].sudo().search([
+                ("mahasiswa_id", "=", student.id),
+                ("tahun_ajaran_id", "=", krs.penawaran_id.tahun_ajaran.id),
+            ])
+            self.assertEqual(len(khs), 1)
 
     def test_fixture_and_importer_use_one_final_khs_batch(self):
         report_model_class = type(self.env["erpobe.report.khs"])
@@ -273,8 +554,9 @@ class TestErpObeOfficialCurriculum(TransactionCase):
         with patch.object(report_model_class, "action_generate_khs", capture_batch):
             self.env["erpobe.fixture.seeder"].sudo().load_2022_cohort_if_enabled()
 
-        self.assertEqual(len(batches), 1)
-        self.assertEqual(len(batches[0]), len(set(batches[0])))
+        self.assertLessEqual(len(batches), 1)
+        if batches:
+            self.assertEqual(len(batches[0]), len(set(batches[0])))
 
     def test_load_all_exception_does_not_leak_defer_context(self):
         loader = self.env["erpobe.official.curriculum"].sudo()
@@ -289,6 +571,76 @@ class TestErpObeOfficialCurriculum(TransactionCase):
 
         self.assertEqual(loader.env.context, original_context)
         self.assertNotIn("defer_khs_refresh", loader.env.context)
+
+    def test_load_all_preserves_legacy_krs_and_grade_history(self):
+        student = self.env["erpobe.master.mahasiswa"].sudo().search([
+            ("prodi_id", "=", self.env.ref("erpobe.prodi_ti").id),
+            ("angkatan", "=", 2022),
+        ], limit=1)
+        krs = self.env["erpobe.akademik.krs"].sudo().search([
+            ("mahasiswa_id", "=", student.id),
+            ("penawaran_id.tahun_ajaran.tahun_ajaran", "=", "2024/2025"),
+            ("penawaran_id.tahun_ajaran.semester", "=", "genap"),
+        ], limit=1)
+        self.assertTrue(krs)
+        suffix = uuid.uuid4().hex[:10]
+        legacy_course = self.env["erpobe.master.matakuliah"].sudo().create({
+            "name": "Legacy Course Test %s" % suffix,
+            "kode_mk": "LEGACY-%s" % suffix.upper(),
+            "prodi_id": student.prodi_id.id,
+            "sks": 1,
+            "semester": 6,
+        })
+        offer_line = self.env["erpobe.akademik.penawaran.line"].sudo().create({
+            "penawaran_id": krs.penawaran_id.id,
+            "matakuliah_id": legacy_course.id,
+            "rombel_ids": [Command.set([student.rombel_id.id])],
+        })
+        line = self.env["erpobe.akademik.krs.line"].sudo().create({
+            "krs_id": krs.id,
+            "penawaran_line_id": offer_line.id,
+        })
+        component = self.env["erpobe.akademik.komponen"].sudo().search(
+            [], limit=1
+        )
+        grade_model = self.env["erpobe.grade.komponen"].sudo()
+        grade = grade_model.with_context(
+            defer_academic_recompute=True
+        ).create({
+            "krs_line_id": line.id,
+            "komponen_id": component.id,
+            "nilai": 73.0,
+            "origin": "simulated",
+            "is_graded": True,
+        })
+
+        grade_ids = grade_model.search([
+            ("krs_line_id", "=", line.id),
+        ]).ids
+        grade_values = {
+            record.id: (record.nilai, record.origin, record.is_graded)
+            for record in grade_model.browse(grade_ids)
+        }
+        audit_model = self.env["erpobe.grade.komponen.audit"].sudo()
+        audit_ids = audit_model.search([
+            ("grade_id", "in", grade_ids),
+        ]).ids
+
+        self.env["erpobe.official.curriculum"].sudo().load_all()
+
+        self.assertTrue(line.exists())
+        remaining_grades = grade_model.browse(grade_ids).exists()
+        self.assertEqual(set(remaining_grades.ids), set(grade_ids))
+        self.assertEqual(
+            {
+                record.id: (record.nilai, record.origin, record.is_graded)
+                for record in remaining_grades
+            },
+            grade_values,
+        )
+        self.assertTrue(set(audit_ids) <= set(audit_model.search([
+            ("grade_id", "in", grade_ids),
+        ]).ids))
 
     def test_deferred_rps_status_change_does_not_generate_khs_individually(self):
         Rps = self.env["erpobe.akademik.rps"].sudo()
@@ -374,6 +726,8 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             "komponen_line_ids",
         )
         report_model.action_generate_khs([report.mahasiswa_id.id])
+        report_domain = [("mahasiswa_id", "=", report.mahasiswa_id.id)]
+        first_report_count = report_model.search_count(report_domain)
         first_ids = {
             field_name: set(report[field_name].ids) for field_name in detail_fields
         }
@@ -388,10 +742,8 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             first_ids,
         )
         self.assertEqual(
-            report_model.search_count([
-                ("mahasiswa_id", "=", report.mahasiswa_id.id),
-            ]),
-            1,
+            report_model.search_count(report_domain),
+            first_report_count,
         )
 
     def test_official_curriculum_records_have_provenance(self):

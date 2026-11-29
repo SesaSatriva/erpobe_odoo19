@@ -1,10 +1,14 @@
 import re
 import hashlib
 import random
+import logging
 from pathlib import Path
 
 from odoo import Command, api, models
 from odoo.exceptions import ValidationError
+
+
+_logger = logging.getLogger(__name__)
 
 
 PROGRAM_FILES = {
@@ -13,6 +17,8 @@ PROGRAM_FILES = {
     "mf": ("prodi_mf", "55205", "kurikulum-obe-teknik-manufaktur-lengkap-obe.md"),
     "el": ("prodi_el", "55203", "kurikulum-obe-teknik-elektro-lengkap-obe.md"),
 }
+ELECTIVE_SELECTION_CONFIG_PARAM = "erpobe.fixture.elective_krs_count"
+DEFAULT_ELECTIVE_SELECTION_COUNT = 1
 
 
 def clean_markdown(value):
@@ -186,12 +192,15 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
     @api.model
     def _load_all(self, affected_student_ids):
         summary = {}
+        documents = {}
         for slug, (xmlid, _code, _filename) in PROGRAM_FILES.items():
             text = self._read_document(slug)
+            documents[slug] = text
             summary[slug] = self.import_one(slug, xmlid, text)
         self._activate_2025_genap()
         summary["operations"] = self._sync_semester6_operations(
-            affected_student_ids
+            affected_student_ids,
+            documents=documents,
         )
         return summary
 
@@ -216,6 +225,355 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
             })
         else:
             period.write({"aktif": True})
+        return period
+
+    @api.model
+    def _ensure_academic_history_rps(self, slug, prodi, offer, offer_lines, text):
+        methods, references = self._ensure_simulated_rps_catalog(slug, prodi)
+        component_specs = self.parse_components(text)
+        cpmk_weight_specs = self.parse_cpmk_mk_weights(text)
+        counts = {"rps": 0, "validated": 0}
+
+        for course_id, line in offer_lines.items():
+            course = self.env["erpobe.master.matakuliah"].sudo().browse(course_id)
+            rps = self.env["erpobe.akademik.rps"].sudo().search([
+                ("matakuliah_id", "=", course.id),
+                ("penawaran_line_id", "=", line.id),
+            ], order="version desc, id desc", limit=1)
+            if not rps:
+                rps = self.env["erpobe.akademik.rps"].sudo().create({
+                    "matakuliah_id": course.id,
+                    "penawaran_line_id": line.id,
+                    "tujuan_pembelajaran": "RPS terhubung pada kurikulum OBE; konten ringkas simulasi.",
+                    "materi_pembelajaran": "Materi diturunkan dari nama mata kuliah dan dokumen kurikulum.",
+                })
+                counts["rps"] += 1
+
+            component_records = []
+            seen_names = set()
+            specs = [
+                spec for spec in component_specs
+                if spec["course"] == course.kode_mk
+                and spec.get("course_name", course.name) == course.name
+            ]
+            for spec in specs:
+                key = (spec["name"], self._component_type(spec["name"]))
+                if key in seen_names:
+                    continue
+                seen_names.add(key)
+                component = self.env["erpobe.akademik.komponen"].sudo().search([
+                    ("name", "=", spec["name"]),
+                    ("tipe", "=", key[1]),
+                ], limit=1)
+                if not component:
+                    component = self.env["erpobe.akademik.komponen"].sudo().create({
+                        "name": spec["name"],
+                        "tipe": key[1],
+                        "description": spec["method"],
+                        "aktif": True,
+                    })
+                component_records.append((component, spec))
+
+            if not component_records:
+                component_records = self._default_semester6_components(course)
+
+            if rps.status != "final":
+                rps.write({
+                    "komponen_ids": [Command.set([item[0].id for item in component_records])],
+                })
+                rps._sync_bobot_tables()
+
+                snapshots = rps.rps_komponen_ids.filtered("aktif")
+                total = sum(snapshot.bobot for snapshot in snapshots)
+                if total <= 0:
+                    weights = self._distribute_weights(100.0, len(snapshots))
+                    for snapshot, weight in zip(snapshots, weights):
+                        snapshot.write({"bobot": weight})
+
+                weight_by_cpmk = {
+                    item["cpmk"]: item["weight"]
+                    for item in cpmk_weight_specs
+                    if item["course"] == course.kode_mk
+                    and item["course_name"] == course.name
+                }
+                for weight_line in rps.bobot_cpmk_mk_ids:
+                    weight = weight_by_cpmk.get(weight_line.cpmk_id.kode_cpmk)
+                    if weight is not None:
+                        weight_line.write({"bobot_cpmk_mk": weight})
+
+                for snapshot in rps.rps_komponen_ids.filtered("aktif"):
+                    spec = next(
+                        (
+                            spec for component, spec in component_records
+                            if component == snapshot.komponen_id
+                        ),
+                        None,
+                    )
+                    cpmk = rps.cpmk_ids[:1]
+                    if spec:
+                        cpmk = rps.cpmk_ids.filtered(
+                            lambda item: item.kode_cpmk == spec["cpmk"]
+                        )[:1] or cpmk
+                    if not cpmk:
+                        continue
+                    allocation = rps.bobot_komponen_cpmk_ids.filtered(
+                        lambda item: item.rps_komponen_id == snapshot
+                        and item.cpmk_id == cpmk
+                    )[:1]
+                    if allocation:
+                        allocation.write({"bobot_komponen_cpmk": 100.0})
+
+                rps.write({
+                    "referensi_ids": [Command.set([item.id for item in references])],
+                })
+                if rps.status == "draft":
+                    rps.action_mark_for_review()
+                validation = self.env["erpobe.weight.validation"].validate_rps(rps)
+                if not validation["complete"]:
+                    raise ValidationError(
+                        "Bobot RPS %s belum lengkap: %s"
+                        % (
+                            course.name,
+                            "; ".join(
+                                "%s (%s): %s%%" % (
+                                    item["item_name"],
+                                    item["relation"],
+                                    item["total"],
+                                )
+                                for item in validation["problems"]
+                            ),
+                        )
+                    )
+                rps.action_finalize()
+                counts["validated"] += 1
+
+            self._register_source(
+                rps,
+                "dummy",
+                "RPS simulasi terhubung ke mata kuliah dan bobot dari dokumen kurikulum.",
+            )
+            rps._link_finalized_to_offer(line)
+        return counts
+
+    @api.model
+    def sync_academic_history(self, mode="dry_run", seed=None):
+        """Generate or reconcile the 2022 cohort history without creating students."""
+        allowed_modes = {"dry_run", "fill_missing", "reconcile", "regenerate_demo"}
+        if mode not in allowed_modes:
+            raise ValidationError(
+                "Mode seeder tidak valid. Pilihan: %s." % ", ".join(sorted(allowed_modes))
+            )
+
+        configured_seed = seed or self.env["ir.config_parameter"].sudo().get_param(
+            "erpobe.fixture.academic_history_seed",
+            "2022",
+        )
+        summary = {
+            "mode": mode,
+            "seed": str(configured_seed),
+            "students": 0,
+            "krs": 0,
+            "krs_lines": 0,
+            "component_grades": 0,
+            "skipped": 0,
+            "warnings": [],
+        }
+        affected_student_ids = set()
+        for slug, (xmlid, _code, _filename) in PROGRAM_FILES.items():
+            prodi = self.env.ref("erpobe.%s" % xmlid)
+            document_text = self._read_document(slug)
+            students = self.env["erpobe.master.mahasiswa"].sudo().search([
+                ("angkatan", "=", 2022),
+                ("prodi_id", "=", prodi.id),
+            ])
+            summary["students"] += len(students)
+            if not students:
+                summary["warnings"].append(
+                    "%s: tidak ada mahasiswa existing angkatan 2022." % prodi.name
+                )
+                continue
+
+            courses = self.env["erpobe.master.matakuliah"].sudo().search([
+                ("prodi_id", "=", prodi.id),
+                ("active", "=", True),
+                ("identity_key", "!=", False),
+                ("semester", ">=", 1),
+                ("semester", "<=", 8),
+            ], order="semester asc, kode_mk asc")
+            if not courses:
+                summary["warnings"].append(
+                    "%s: tidak ada mata kuliah resmi/terverifikasi untuk semester 1-8."
+                    % prodi.name
+                )
+                continue
+
+            for semester in range(1, 9):
+                semester_courses = courses.filtered(lambda course: course.semester == semester)
+                if not semester_courses:
+                    summary["warnings"].append(
+                        "%s semester %s: tidak ada mata kuliah sumber."
+                        % (prodi.name, semester)
+                    )
+                    continue
+
+                period = self._period_for_semester(
+                    semester,
+                    create=(mode != "dry_run"),
+                )
+                if not period:
+                    summary["warnings"].append(
+                        "%s semester %s: tahun akademik belum tersedia."
+                        % (prodi.name, semester)
+                    )
+                    continue
+                rombels = self.env["erpobe.master.rombel"].sudo().search([
+                    ("prodi_id", "=", prodi.id),
+                    ("angkatan", "=", 2022),
+                ])
+                offer = self.env["erpobe.akademik.penawaran"].sudo().search([
+                    ("prodi_id", "=", prodi.id),
+                    ("tahun_ajaran", "=", period.id),
+                ], limit=1)
+
+                if mode != "dry_run":
+                    if not offer:
+                        offer = self.env["erpobe.akademik.penawaran"].sudo().create({
+                            "tahun_ajaran": period.id,
+                            "prodi_id": prodi.id,
+                            "rombel_ids": [Command.set(rombels.ids)],
+                        })
+                    else:
+                        offer.write({"rombel_ids": [Command.set(rombels.ids)]})
+
+                    offer_lines = {}
+                    for course in semester_courses:
+                        line = offer.line_ids.filtered(
+                            lambda item: item.matakuliah_id == course
+                        )[:1]
+                        if not line:
+                            line = self.env["erpobe.akademik.penawaran.line"].sudo().create({
+                                "penawaran_id": offer.id,
+                                "matakuliah_id": course.id,
+                                "rombel_ids": [Command.set(rombels.ids)],
+                            })
+                        else:
+                            line.write({"rombel_ids": [Command.set(rombels.ids)]})
+                        offer_lines[course.id] = line
+                    offer._sync_master_data()
+                    if offer_lines:
+                        self._ensure_academic_history_rps(
+                            slug,
+                            prodi,
+                            offer,
+                            offer_lines,
+                            document_text,
+                        )
+                else:
+                    offer_lines = {}
+
+                for student_index, student in enumerate(students, start=1):
+                    existing_krs = self.env["erpobe.akademik.krs"].sudo().search([
+                        ("mahasiswa_id", "=", student.id),
+                        ("penawaran_id", "=", offer.id),
+                    ], limit=1) if mode != "dry_run" else self.env["erpobe.akademik.krs"].sudo()
+                    required = semester_courses.filtered(
+                        lambda course: "Pilihan" not in (course.status_mk or "")
+                    )
+                    electives = semester_courses.filtered(
+                        lambda course: "Pilihan" in (course.status_mk or "")
+                    )
+                    selected = list(required)
+                    required_sks = sum(required.mapped("sks"))
+                    if required_sks > 24:
+                        summary["warnings"].append(
+                            "%s semester %s: mata kuliah wajib berjumlah %s SKS."
+                            % (prodi.name, semester, required_sks)
+                        )
+                        summary["skipped"] += 1
+                        continue
+                    selected_ids = set(required.ids)
+                    for elective_index, course in enumerate(electives.sorted("kode_mk")):
+                        if course.id in selected_ids:
+                            continue
+                        if sum(item.sks for item in selected) + course.sks <= 24:
+                            if (elective_index + student_index) % 2 == 0:
+                                selected.append(course)
+                                selected_ids.add(course.id)
+                                if len(selected_ids) - len(required.ids) >= 1:
+                                    break
+
+                    if mode == "dry_run":
+                        summary["krs"] += 1
+                        summary["krs_lines"] += len(selected)
+                        continue
+                    affected_student_ids.add(student.id)
+
+                    if not existing_krs:
+                        if mode in {"fill_missing", "reconcile", "regenerate_demo"}:
+                            existing_krs = self.env["erpobe.akademik.krs"].sudo().create({
+                                "mahasiswa_id": student.id,
+                                "penawaran_id": offer.id,
+                                "state": "approved",
+                                "max_sks_allowed": 24,
+                                "advisor_note": "Riwayat akademik 2022-2026 dikelola oleh seeder akademik.",
+                            })
+                            summary["krs"] += 1
+                            affected_student_ids.add(student.id)
+
+                    if not existing_krs:
+                        continue
+                    if existing_krs.state != "approved":
+                        summary["warnings"].append(
+                            "KRS %s tidak diubah karena status %s."
+                            % (student.nim, existing_krs.state)
+                        )
+                        continue
+
+                    for course in selected:
+                        if course in existing_krs.line_ids.mapped("matakuliah_id"):
+                            continue
+                        projected_sks = existing_krs.total_sks + course.sks
+                        if projected_sks > 24:
+                            summary["skipped"] += 1
+                            continue
+                        line = self.env["erpobe.akademik.krs.line"].sudo().create({
+                            "krs_id": existing_krs.id,
+                            "penawaran_line_id": offer_lines[course.id].id,
+                            "status_pengambilan": "baru",
+                            "origin": "simulated",
+                        })
+                        summary["krs_lines"] += 1
+                        affected_student_ids.add(student.id)
+                        self._register_source(
+                            line,
+                            "derived",
+                            "Baris riwayat akademik angkatan 2022 dibuat deterministik oleh seeder.",
+                        )
+
+        if mode != "dry_run" and affected_student_ids:
+            summary["component_grades"] = self._generate_dummy_grades(
+                force=mode == "regenerate_demo",
+                affected_student_ids=affected_student_ids,
+                seed=configured_seed,
+                student_ids=sorted(affected_student_ids),
+            )
+            self._sync_khs_batch(sorted(affected_student_ids))
+        return summary
+
+    @api.model
+    def _period_for_semester(self, semester, create=True):
+        year_start = 2022 + (semester - 1) // 2
+        term = "ganjil" if semester % 2 else "genap"
+        period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("tahun_ajaran", "=", "%s/%s" % (year_start, year_start + 1)),
+            ("semester", "=", term),
+        ], limit=1)
+        if not period and create:
+            period = self.env["erpobe.akademik.tahunajaran"].sudo().create({
+                "tahun_ajaran": "%s/%s" % (year_start, year_start + 1),
+                "semester": term,
+                "aktif": semester == 8,
+            })
         return period
 
     def _component_type(self, name):
@@ -540,11 +898,78 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
         return counts
 
     @api.model
-    def _sync_semester6_operations(self, affected_student_ids):
-        period = self._activate_2025_genap()
+    def _fixture_elective_selection_count(self):
+        configured_count = self.env["ir.config_parameter"].sudo().get_param(
+            ELECTIVE_SELECTION_CONFIG_PARAM,
+            str(DEFAULT_ELECTIVE_SELECTION_COUNT),
+        )
+        try:
+            count = int(configured_count)
+        except (TypeError, ValueError) as error:
+            raise ValidationError(
+                "Parameter %s harus berupa bilangan bulat positif."
+                % ELECTIVE_SELECTION_CONFIG_PARAM
+            ) from error
+        if count < 1:
+            raise ValidationError(
+                "Parameter %s harus berupa bilangan bulat positif."
+                % ELECTIVE_SELECTION_CONFIG_PARAM
+            )
+        return count
+
+    @api.model
+    def _select_student_krs_courses(
+        self, student, mandatory_courses, elective_courses, elective_count=1
+    ):
+        selected = list(mandatory_courses)
+        remaining_sks = 24 - sum(course.sks for course in selected)
+        ordered_electives = sorted(
+            elective_courses,
+            key=lambda course: (course.identity_key or "", course.id),
+        )
+        selection_limit = min(
+            elective_count,
+            max(1, len(ordered_electives) - 1),
+        )
+        if ordered_electives:
+            elective_keys = "|".join(
+                course.identity_key or str(course.id)
+                for course in ordered_electives
+            )
+            offset = int(
+                hashlib.sha256(
+                    ("%s|%s" % (student.nim, elective_keys)).encode("utf-8")
+                ).hexdigest()[:16],
+                16,
+            ) % len(ordered_electives)
+            ordered_electives = (
+                ordered_electives[offset:] + ordered_electives[:offset]
+            )
+        selected_elective_count = 0
+        for course in ordered_electives:
+            if selected_elective_count >= selection_limit:
+                break
+            if course.sks <= remaining_sks:
+                selected.append(course)
+                remaining_sks -= course.sks
+                selected_elective_count += 1
+        return selected
+
+    @api.model
+    def _sync_semester6_operations(self, affected_student_ids, documents=None):
+        documents = documents or {}
+        elective_count = self._fixture_elective_selection_count()
+        period = self.env["erpobe.akademik.tahunajaran"].sudo().search([
+            ("tahun_ajaran", "=", "2024/2025"),
+            ("semester", "=", "genap"),
+        ], limit=1)
+        if not period:
+            period = self._activate_2025_genap()
         counts = {"rps": 0, "krs": 0, "krs_lines": 0, "component_grades": 0, "students": 0}
         for slug, (xmlid, _code, _filename) in PROGRAM_FILES.items():
-            text = self._read_document(slug)
+            text = documents.get(slug) or self._read_document(slug)
+            all_component_specs = self.parse_components(text)
+            all_cpmk_weight_specs = self.parse_cpmk_mk_weights(text)
             prodi = self.env.ref("erpobe.%s" % xmlid)
             students = self.env["erpobe.master.mahasiswa"].sudo().search([
                 ("angkatan", "=", 2022),
@@ -570,21 +995,18 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                     % (course.kode_mk, course.name, course.sks)
                     for course in mandatory_courses
                 )
-                raise ValidationError(
-                    "Konflik kurikulum: mata kuliah wajib semester 6 %s berjumlah "
-                    "%s SKS, melebihi batas KRS 24 SKS. Periksa kurikulum tanpa "
-                    "menghapus mata kuliah wajib. Rincian: %s."
-                    % (prodi.name, mandatory_sks, details)
+                _logger.warning(
+                    "[Academic History] Konflik kurikulum: mata kuliah wajib "
+                    "semester 6 %s berjumlah %s SKS, melebihi batas KRS 24. "
+                    "Rincian: %s.",
+                    prodi.name,
+                    mandatory_sks,
+                    details,
                 )
-            krs_courses = list(mandatory_courses)
-            remaining_sks = 24 - mandatory_sks
+                continue
             elective_courses = semester_courses.filtered(
                 lambda course: "Pilihan" in (course.status_mk or "")
             ).sorted(lambda course: (course.identity_key or "", course.id))
-            for course in elective_courses:
-                if course.sks <= remaining_sks:
-                    krs_courses.append(course)
-                    remaining_sks -= course.sks
 
             rombels = self.env["erpobe.master.rombel"].sudo().search([
                 ("prodi_id", "=", prodi.id),
@@ -634,7 +1056,7 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                     rps = rps.copy()
 
                 component_specs = [
-                    item for item in self.parse_components(text)
+                    item for item in all_component_specs
                     if item["course"] == course.kode_mk
                     and item["course_name"] == course.name
                 ]
@@ -669,7 +1091,7 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                     rps._sync_bobot_tables()
 
                 cpmk_weights = [
-                    item for item in self.parse_cpmk_mk_weights(text)
+                    item for item in all_cpmk_weight_specs
                     if item["course"] == course.kode_mk
                     and item["course_name"] == course.name
                 ]
@@ -770,14 +1192,21 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                 ("mahasiswa_id", "in", students.ids),
                 ("penawaran_id", "=", offer.id),
             ])
-            affected_student_ids.update(
-                self._remove_obsolete_fixture_krs_lines(existing_krs)
-            )
             existing_krs_by_student = {
                 krs.mahasiswa_id.id: krs for krs in existing_krs
             }
 
+            krs_courses_by_student = {}
+            blocked_student_ids = set()
             for student in students:
+                krs_courses = self._select_student_krs_courses(
+                    student,
+                    mandatory_courses,
+                    elective_courses,
+                    elective_count=elective_count,
+                )
+                krs_courses_by_student[student.id] = krs_courses
+
                 krs = existing_krs_by_student.get(student.id)
                 existing_lines = krs.line_ids if krs else self.env[
                     "erpobe.akademik.krs.line"
@@ -803,20 +1232,22 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                         % (course.kode_mk, course.name, course.sks)
                         for course in missing_courses
                     )
-                    raise ValidationError(
-                        "KRS mahasiswa %s (%s, %s) akan berjumlah %s SKS, "
-                        "melebihi batas 24 SKS. KRS lama dipertahankan; periksa "
-                        "pilihan mata kuliah dan riwayat akademik. Rincian: %s."
-                        % (
-                            student.nim,
-                            prodi.name,
-                            student.rombel_id.name,
-                            projected_sks,
-                            details,
-                        )
+                    blocked_student_ids.add(student.id)
+                    _logger.warning(
+                        "[Academic History] KRS mahasiswa %s (%s, %s) akan "
+                        "berjumlah %s SKS, melebihi batas 24. KRS lama "
+                        "dipertahankan. Rincian: %s.",
+                        student.nim,
+                        prodi.name,
+                        student.rombel_id.name,
+                        projected_sks,
+                        details,
                     )
 
             for student in students:
+                if student.id in blocked_student_ids:
+                    continue
+                krs_courses = krs_courses_by_student[student.id]
                 krs = self.env["erpobe.akademik.krs"].sudo().search([
                     ("mahasiswa_id", "=", student.id),
                     ("penawaran_id", "=", offer.id),
@@ -841,6 +1272,7 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                             "krs_id": krs.id,
                             "penawaran_line_id": lines_by_course[course.id].id,
                             "status_pengambilan": "baru",
+                            "origin": "simulated",
                         })
                         counts["krs_lines"] += 1
                         affected_student_ids.add(student.id)
@@ -848,107 +1280,9 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
         counts["component_grades"] = self._generate_dummy_grades(
             force=False,
             affected_student_ids=affected_student_ids,
+            student_ids=sorted(affected_student_ids),
         )
         return counts
-
-    @api.model
-    def _remove_obsolete_fixture_krs_lines(self, krs_records):
-        lines = krs_records.mapped("line_ids")
-        if not lines:
-            return set()
-
-        legacy_courses = lines.mapped("matakuliah_id").filtered(
-            lambda course: not course.identity_key and course.semester == 6
-        )
-        if not legacy_courses:
-            return set()
-        fixture_sources = self.env["erpobe.akademik.fixture.source"].sudo().search([
-            ("record_model", "=", "erpobe.master.matakuliah"),
-            ("record_id", "in", legacy_courses.ids),
-            ("source_type", "in", ("dummy", "mixed")),
-        ])
-        fixture_course_ids = set(fixture_sources.mapped("record_id"))
-        obsolete_lines = lines.filtered(
-            lambda line: line.matakuliah_id.id in fixture_course_ids
-        )
-        if not obsolete_lines:
-            return set()
-
-        affected_student_ids = set(obsolete_lines.mapped("mahasiswa_id").ids)
-        line_ids = obsolete_lines.ids
-        grades = self.env["erpobe.grade.komponen"].sudo().search([
-            ("krs_line_id", "in", line_ids),
-        ])
-        non_simulated_grades = grades.filtered(
-            lambda grade: grade.origin != "simulated"
-        )
-        if non_simulated_grades:
-            affected = ", ".join(
-                "%s / %s"
-                % (grade.mahasiswa_nim, grade.krs_line_id.matakuliah_id.display_name)
-                for grade in non_simulated_grades
-            )
-            raise ValidationError(
-                "KRS fixture lama memiliki nilai non-simulasi; data dipertahankan "
-                "dan perlu migrasi manual sebelum sinkronisasi kurikulum resmi: %s."
-                % affected
-            )
-
-        linked_cpl_grades = self.env["erpobe.grade.cpl"].sudo().search([
-            ("krs_line_id", "in", line_ids),
-        ])
-        if linked_cpl_grades:
-            raise ValidationError(
-                "KRS fixture lama memiliki nilai CPL yang terhubung langsung ke "
-                "detail KRS; data dipertahankan dan perlu migrasi manual."
-            )
-
-        audits = self.env["erpobe.grade.komponen.audit"].sudo().search([
-            ("grade_id", "in", grades.ids),
-        ])
-        invalid_audits = audits.filtered(
-            lambda audit: (
-                audit.reason != "Initial grade entry"
-                or audit.old_value != 0
-                or audit.new_value != audit.grade_id.nilai
-            )
-        )
-        if invalid_audits:
-            affected = ", ".join(
-                "%s / %s"
-                % (
-                    audit.mahasiswa_nim,
-                    audit.krs_line_id.matakuliah_id.display_name,
-                )
-                for audit in invalid_audits
-            )
-            raise ValidationError(
-                "KRS fixture lama memiliki riwayat nilai di luar nilai simulasi "
-                "awal; data dipertahankan dan perlu migrasi manual: %s."
-                % affected
-            )
-
-        reports = self.env["erpobe.report.khs"].sudo().search([
-            ("mahasiswa_id", "in", obsolete_lines.mapped("mahasiswa_id").ids),
-        ])
-        if reports:
-            reports.write({
-                "mk_line_ids": [Command.clear()],
-                "cpmk_line_ids": [Command.clear()],
-                "cpl_line_ids": [Command.clear()],
-                "komponen_line_ids": [Command.clear()],
-            })
-
-        audits._unlink_fixture_generated_simulation()
-        self.env["erpobe.grade.cpmk"].sudo().search([
-            ("krs_line_id", "in", line_ids),
-        ]).with_context(skip_khs_refresh=True).unlink()
-        self.env["erpobe.grade.mk"].sudo().search([
-            ("krs_line_id", "in", line_ids),
-        ]).with_context(skip_khs_refresh=True).unlink()
-        grades.with_context(skip_khs_refresh=True).unlink()
-        obsolete_lines.with_context(skip_khs_refresh=True).unlink()
-        return affected_student_ids
 
     def _distribute_weights(self, total, count):
         if count <= 0:
@@ -1000,9 +1334,14 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
         return count
 
     @api.model
-    def _generate_dummy_grades(self, force, affected_student_ids):
+    def _generate_dummy_grades(
+        self, force, affected_student_ids, seed=None, student_ids=None
+    ):
         """Generate or regenerate only origin=simulated component grades."""
         count = 0
+        configured_seed = seed or self.env["ir.config_parameter"].sudo().get_param(
+            "erpobe.fixture.academic_history_seed", "2022"
+        )
         Grade = self.env["erpobe.grade.komponen"].sudo().with_context(
             skip_khs_refresh=True,
             defer_academic_recompute=True,
@@ -1016,31 +1355,82 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
         GradeCpl = self.env["erpobe.grade.cpl"].sudo().with_context(
             skip_khs_refresh=True
         )
-        students_to_refresh = set()
-        for line in self.env["erpobe.akademik.krs.line"].sudo().search([
-            ("krs_id.state", "=", "approved"),
-        ]):
+        domain = [("krs_id.state", "=", "approved")]
+        if student_ids is not None:
+            domain.append(("mahasiswa_id", "in", student_ids))
+        lines = self.env["erpobe.akademik.krs.line"].sudo().search(
+            domain, order="id"
+        )
+        line_data = {}
+        for line in lines:
             rps = line.penawaran_line_id.latest_rps_id
             if not rps or rps.status != "final":
                 continue
-            input_record = self.env["erpobe.input.nilai"].sudo().search([
-                ("penawaran_line_id", "=", line.penawaran_line_id.id),
-            ], limit=1)
-            if not input_record:
-                input_record = self.env["erpobe.input.nilai"].sudo().create({
-                    "penawaran_id": line.penawaran_line_id.penawaran_id.id,
-                    "penawaran_line_id": line.penawaran_line_id.id,
-                })
-            for snapshot_index, snapshot in enumerate(
-                rps.rps_komponen_ids.filtered("aktif").sorted("sequence")
+            line_data[line.id] = {
+                "line": line,
+                "rps": rps,
+                "snapshots": rps.rps_komponen_ids.filtered("aktif").sorted(
+                    "sequence"
+                ),
+            }
+
+        if not line_data:
+            return 0
+
+        line_ids = list(line_data)
+        offer_line_ids = list({
+            data["line"].penawaran_line_id.id for data in line_data.values()
+        })
+        input_records = self.env["erpobe.input.nilai"].sudo().search([
+            ("penawaran_line_id", "in", offer_line_ids),
+        ])
+        input_by_offer_line = {
+            record.penawaran_line_id.id: record for record in input_records
+        }
+        missing_inputs_by_offer_line = {}
+        for data in line_data.values():
+            offer_line = data["line"].penawaran_line_id
+            if (
+                offer_line.id not in input_by_offer_line
+                and offer_line.id not in missing_inputs_by_offer_line
             ):
-                existing = Grade.search([
-                    ("krs_line_id", "=", line.id),
-                    ("komponen_id", "=", snapshot.komponen_id.id),
-                ], limit=1)
-                if existing and existing.origin == "actual":
+                missing_inputs_by_offer_line[offer_line.id] = {
+                    "penawaran_id": offer_line.penawaran_id.id,
+                    "penawaran_line_id": offer_line.id,
+                }
+        if missing_inputs_by_offer_line:
+            created_inputs = self.env["erpobe.input.nilai"].sudo().create(
+                list(missing_inputs_by_offer_line.values())
+            )
+            input_by_offer_line.update({
+                record.penawaran_line_id.id: record
+                for record in created_inputs
+            })
+
+        existing_component_grades = Grade.search([
+            ("krs_line_id", "in", line_ids),
+        ], order="id")
+        component_grade_by_line = {}
+        for grade in existing_component_grades:
+            component_grade_by_line.setdefault(
+                (grade.krs_line_id.id, grade.komponen_id.id), grade
+            )
+
+        students_to_refresh = set()
+        new_component_values = []
+        for line_id, data in line_data.items():
+            line = data["line"]
+            rps = data["rps"]
+            input_record = input_by_offer_line[line.penawaran_line_id.id]
+            for snapshot_index, snapshot in enumerate(data["snapshots"]):
+                if not snapshot.komponen_id:
                     continue
-                if existing and existing.origin == "simulated" and not force:
+                existing = component_grade_by_line.get(
+                    (line_id, snapshot.komponen_id.id)
+                )
+                if existing and existing.origin != "simulated":
+                    continue
+                if existing and not force:
                     continue
                 seed_text = "%s|%s|%s|%s" % (
                     line.mahasiswa_id.nim,
@@ -1048,11 +1438,13 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                     snapshot.komponen_id.tipe,
                     snapshot_index,
                 )
-                if force:
-                    rng = random.SystemRandom()
-                else:
-                    seed = int(hashlib.sha256(seed_text.encode("utf-8")).hexdigest()[:16], 16)
-                    rng = random.Random(seed)
+                seed = int(
+                    hashlib.sha256(
+                        ("%s|%s" % (configured_seed, seed_text)).encode("utf-8")
+                    ).hexdigest()[:16],
+                    16,
+                )
+                rng = random.Random(seed)
                 band = rng.choice((92, 82, 72, 61))
                 score = max(55, min(98, band + rng.randint(-10, 10)))
                 values = {
@@ -1068,53 +1460,98 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                 if existing:
                     existing.write(values)
                 else:
-                    Grade.create(values)
+                    values["input_nilai_id"] = input_record.id
+                    new_component_values.append(values)
                 count += 1
                 students_to_refresh.add(line.mahasiswa_id.id)
 
-            recompute_students = line.mahasiswa_id
-            cpmk_grades = GradeCpmk.search([
-                ("mahasiswa_id", "=", line.mahasiswa_id.id),
-                ("krs_line_id", "=", line.id),
-            ])
-            if not cpmk_grades:
-                for cpmk in rps.cpmk_ids:
-                    cpmk_grades |= GradeCpmk.create({
-                        "mahasiswa_id": line.mahasiswa_id.id,
-                        "cpmk_id": cpmk.id,
-                        "krs_line_id": line.id,
-                        "rps_id": rps.id,
-                    })
-                students_to_refresh.add(line.mahasiswa_id.id)
-            cpmk_grades._compute_nilai_cpmk()
+        if new_component_values:
+            Grade.create(new_component_values)
 
-            mk_grade = GradeMk.search([
-                ("mahasiswa_id", "=", line.mahasiswa_id.id),
-                ("mk_id", "=", line.matakuliah_id.id),
-                ("krs_line_id", "=", line.id),
-            ], limit=1)
-            if not mk_grade:
-                mk_grade = GradeMk.create({
+        existing_cpmk_grades = GradeCpmk.search([
+            ("krs_line_id", "in", line_ids),
+        ])
+        cpmk_grades_by_line = {}
+        for grade in existing_cpmk_grades:
+            cpmk_grades_by_line.setdefault(
+                grade.krs_line_id.id, self.env["erpobe.grade.cpmk"]
+            )
+            cpmk_grades_by_line[grade.krs_line_id.id] |= grade
+
+        new_cpmk_values = []
+        for line_id, data in line_data.items():
+            if cpmk_grades_by_line.get(line_id):
+                continue
+            line = data["line"]
+            for cpmk in data["rps"].cpmk_ids:
+                new_cpmk_values.append({
                     "mahasiswa_id": line.mahasiswa_id.id,
-                    "mk_id": line.matakuliah_id.id,
+                    "cpmk_id": cpmk.id,
                     "krs_line_id": line.id,
-                    "rps_id": rps.id,
+                    "rps_id": data["rps"].id,
                 })
                 students_to_refresh.add(line.mahasiswa_id.id)
-            mk_grade._compute_nilai_mk()
+        if new_cpmk_values:
+            created_cpmk_grades = GradeCpmk.create(new_cpmk_values)
+            for grade in created_cpmk_grades:
+                cpmk_grades_by_line.setdefault(
+                    grade.krs_line_id.id, self.env["erpobe.grade.cpmk"]
+                )
+                cpmk_grades_by_line[grade.krs_line_id.id] |= grade
 
-            for cpl in rps.cpl_ids:
-                cpl_grade = GradeCpl.search([
-                    ("mahasiswa_id", "=", recompute_students.id),
-                    ("cpl_id", "=", cpl.id),
-                ], limit=1)
-                if not cpl_grade:
-                    cpl_grade = GradeCpl.create({
-                        "mahasiswa_id": recompute_students.id,
-                        "cpl_id": cpl.id,
-                    })
-                    students_to_refresh.add(line.mahasiswa_id.id)
-                cpl_grade._compute_nilai_cpl()
+        existing_mk_grades = GradeMk.search([
+            ("krs_line_id", "in", line_ids),
+        ])
+        mk_grade_by_line = {
+            grade.krs_line_id.id: grade for grade in existing_mk_grades
+        }
+        new_mk_values = []
+        for line_id, data in line_data.items():
+            if line_id in mk_grade_by_line:
+                continue
+            line = data["line"]
+            new_mk_values.append({
+                "mahasiswa_id": line.mahasiswa_id.id,
+                "mk_id": line.matakuliah_id.id,
+                "krs_line_id": line.id,
+                "rps_id": data["rps"].id,
+            })
+            students_to_refresh.add(line.mahasiswa_id.id)
+        if new_mk_values:
+            GradeMk.create(new_mk_values)
+
+        required_cpl_pairs = {
+            (data["line"].mahasiswa_id.id, cpl.id)
+            for data in line_data.values()
+            for cpl in data["rps"].cpl_ids
+        }
+        student_ids = list({
+            student_id for student_id, _cpl_id in required_cpl_pairs
+        })
+        cpl_ids = list({
+            cpl_id for _student_id, cpl_id in required_cpl_pairs
+        })
+        existing_cpl_grades = GradeCpl.search([
+            ("mahasiswa_id", "in", student_ids),
+            ("cpl_id", "in", cpl_ids),
+        ]) if required_cpl_pairs else GradeCpl.browse()
+        existing_cpl_pairs = {
+            (grade.mahasiswa_id.id, grade.cpl_id.id)
+            for grade in existing_cpl_grades
+        }
+        missing_cpl_pairs = required_cpl_pairs - existing_cpl_pairs
+        if missing_cpl_pairs:
+            GradeCpl.create([
+                {"mahasiswa_id": student_id, "cpl_id": cpl_id}
+                for student_id, cpl_id in sorted(missing_cpl_pairs)
+            ])
+            students_to_refresh.update(
+                student_id for student_id, _cpl_id in missing_cpl_pairs
+            )
+
+        GradeCpmk.flush_model(["nilai_cpmk", "is_available"])
+        GradeMk.flush_model(["nilai_mk", "is_available"])
+        GradeCpl.flush_model(["nilai_cpl", "is_available"])
 
         affected_student_ids.update(students_to_refresh)
         return count

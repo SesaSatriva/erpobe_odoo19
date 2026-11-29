@@ -255,7 +255,26 @@ class ResUsers(models.Model):
         if not prodis:
             return True
 
-        fixture_curricula = (
+        fixture_students = (
+            self.env["ir.model.data"]
+            .sudo()
+            .search(
+                [
+                    ("module", "=", "erpobe"),
+                    ("model", "=", "erpobe.master.mahasiswa"),
+                    ("name", "=like", "fixture_student_%"),
+                ]
+            )
+        )
+        fixture_prodi_ids = set(
+            self.env["erpobe.master.mahasiswa"]
+            .sudo()
+            .browse(fixture_students.mapped("res_id"))
+            .exists()
+            .mapped("prodi_id")
+            .ids
+        )
+        legacy_fixture_curricula = (
             self.env["ir.model.data"]
             .sudo()
             .search(
@@ -266,10 +285,10 @@ class ResUsers(models.Model):
                 ]
             )
         )
-        fixture_prodi_ids = set(
+        fixture_prodi_ids.update(
             self.env["erpobe.akademik.kurikulum"]
             .sudo()
-            .browse(fixture_curricula.mapped("res_id"))
+            .browse(legacy_fixture_curricula.mapped("res_id"))
             .exists()
             .mapped("prodi_id")
             .ids

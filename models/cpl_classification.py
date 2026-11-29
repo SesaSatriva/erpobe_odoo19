@@ -3,7 +3,7 @@ from odoo.exceptions import ValidationError
 
 CPL_PRODI_CODES = {
     "si": "SI",
-    "ti": "TI",
+    "ti": "IN",
     "mf": "MF",
     "el": "EL",
 }

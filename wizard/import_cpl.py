@@ -35,4 +35,19 @@ class ErpObeImportCplWizard(models.TransientModel):
             "example": "Deskripsi CPL contoh.",
             "description": "Deskripsi capaian pembelajaran lulusan.",
         },
+        {
+            "name": "jenis_cpl",
+            "label": "Jenis CPL",
+            "type": "selection",
+            "selection": [
+                ("sikap", "Sikap"),
+                ("pengetahuan", "Pengetahuan"),
+                ("keterampilan_umum", "Keterampilan Umum"),
+                ("keterampilan_khusus", "Keterampilan Khusus"),
+                ("lainnya", "Lainnya"),
+            ],
+            "required": True,
+            "example": "keterampilan_khusus",
+            "description": "Klasifikasi berdasarkan substansi CPL.",
+        },
     )

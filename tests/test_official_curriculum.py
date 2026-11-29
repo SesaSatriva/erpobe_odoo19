@@ -6,6 +6,12 @@ from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 
+from ..models.cpl_classification import (
+    CPL_CLASSIFICATION_REVIEW,
+    CPL_CLASSIFICATIONS_BY_PROGRAM,
+    classify_cpl,
+)
+
 
 @tagged("post_install", "-at_install")
 class TestErpObeOfficialCurriculum(TransactionCase):
@@ -22,6 +28,42 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             loader.load_all()
 
         self.assertEqual(read_slugs, ["si", "ti", "mf", "el"])
+
+    def test_imported_cpls_match_explicit_program_classifications(self):
+        loader = self.env["erpobe.official.curriculum"].sudo()
+        loader.load_all()
+        programs = {
+            "si": self.env.ref("erpobe.prodi_si"),
+            "ti": self.env.ref("erpobe.prodi_ti"),
+            "mf": self.env.ref("erpobe.prodi_mf"),
+            "el": self.env.ref("erpobe.prodi_el"),
+        }
+        Cpl = self.env["erpobe.akademik.cpl"].sudo()
+
+        for program_slug, program in programs.items():
+            expected = CPL_CLASSIFICATIONS_BY_PROGRAM[program_slug]
+            records = Cpl.search([("prodi_id", "=", program.id)])
+            records_by_code = {record.kode_cpl: record for record in records}
+            self.assertEqual(set(records_by_code), set(expected))
+            for cpl_code, expected_type in expected.items():
+                self.assertEqual(
+                    records_by_code[cpl_code].jenis_cpl,
+                    classify_cpl(program_slug, cpl_code),
+                )
+                self.assertEqual(records_by_code[cpl_code].jenis_cpl, expected_type)
+                self.assertEqual(
+                    (program_slug, cpl_code) in CPL_CLASSIFICATION_REVIEW,
+                    expected_type == "lainnya",
+                )
+
+    def test_unreviewed_cpl_codes_fail_instead_of_defaulting(self):
+        with self.assertRaises(ValidationError):
+            classify_cpl("mf", "CPL-BARU")
+
+    def test_cpl_type_has_no_silent_fallback_default(self):
+        self.assertFalse(
+            self.env["erpobe.akademik.cpl"]._fields["jenis_cpl"].default
+        )
 
     def test_electives_are_selected_per_student_and_within_limit(self):
         importer = self.env["erpobe.official.curriculum"]

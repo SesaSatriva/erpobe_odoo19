@@ -269,6 +269,7 @@ class TestErpObeFacultyScope(TransactionCase):
             {
                 "name": "CPL Prodi A",
                 "kode_cpl": "CPL-A",
+                "jenis_cpl": "lainnya",
                 "prodi_id": self.prodi_a.id,
             }
         )
@@ -277,6 +278,7 @@ class TestErpObeFacultyScope(TransactionCase):
             {
                 "name": "CPL Prodi B",
                 "kode_cpl": "CPL-B",
+                "jenis_cpl": "lainnya",
                 "prodi_id": self.prodi_b.id,
             }
         )
@@ -526,6 +528,7 @@ class TestErpObeFacultyScope(TransactionCase):
             {
                 "name": "CPL Uji A",
                 "kode_cpl": "CPL-UJI-A",
+                "jenis_cpl": "lainnya",
                 "prodi_id": self.prodi_a.id,
             }
         )
@@ -533,6 +536,7 @@ class TestErpObeFacultyScope(TransactionCase):
             {
                 "name": "CPL Uji B",
                 "kode_cpl": "CPL-UJI-B",
+                "jenis_cpl": "lainnya",
                 "prodi_id": self.prodi_b.id,
             }
         )

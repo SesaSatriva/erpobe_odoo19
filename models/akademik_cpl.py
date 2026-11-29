@@ -20,7 +20,6 @@ class ErpObeAkademikCpl(models.Model):
             ("lainnya", "Lainnya"),
         ],
         string="Jenis CPL",
-        default="lainnya",
         required=True,
         index=True,
     )

@@ -34,7 +34,12 @@ class TestErpObeRpsVersioning(TransactionCase):
             }
         )
         cpl = cls.CPL.create(
-            {"name": "CPL Versi", "kode_cpl": "CPLV", "prodi_id": prodi.id}
+            {
+                "name": "CPL Versi",
+                "kode_cpl": "CPLV",
+                "jenis_cpl": "lainnya",
+                "prodi_id": prodi.id,
+            }
         )
         cpmk = cls.CPMK.create(
             {"mk_id": cls.course.id, "kode_cpmk": "CPMKV", "name": "CPMK Versi"}

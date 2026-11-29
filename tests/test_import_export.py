@@ -216,6 +216,7 @@ class TestErpObeFacultyImportExport(TransactionCase):
             {
                 "name": "Deskripsi CPL Round Trip",
                 "kode_cpl": "CPL-ROUND",
+                "jenis_cpl": "keterampilan_umum",
                 "prodi_id": prodi.id,
             }
         )
@@ -305,6 +306,21 @@ class TestErpObeFacultyImportExport(TransactionCase):
                 f"{wizard_model}: {report_rows}",
             )
             self.assertFalse(wizard.error_file, f"{wizard_model}: {report_rows}")
+
+        self.assertEqual(cpl.jenis_cpl, "keterampilan_umum")
+
+    def test_cpl_import_requires_a_valid_classification_column(self):
+        wizard_model = self.env["erpobe.wizard.import.cpl"]
+        type_column = next(
+            column
+            for column in wizard_model._get_columns()
+            if column["name"] == "jenis_cpl"
+        )
+        self.assertTrue(type_column["required"])
+        self.assertEqual(
+            dict(type_column["selection"]),
+            dict(self.env["erpobe.akademik.cpl"]._fields["jenis_cpl"].selection),
+        )
 
     def test_template_and_dry_run_do_not_create_sample(self):
         wizard = self._new_wizard(format="xlsx")

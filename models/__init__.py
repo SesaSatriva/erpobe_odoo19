@@ -10,6 +10,7 @@ from . import master_grade
 from . import master_angkatan_view
 
 from . import akademik_cpl
+from . import cpl_classification
 from . import akademik_cpl_mk_cpmk
 from . import akademik_cpmk
 from . import akademik_komponen

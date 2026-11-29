@@ -1,6 +1,6 @@
 {
     "name": "OBE Management",
-    "version": "19.0.2.12.0",
+    "version": "19.0.2.13.0",
     "category": "Education",
     "author": "Sesa Nugroho Satriva",
     "license": "LGPL-3",

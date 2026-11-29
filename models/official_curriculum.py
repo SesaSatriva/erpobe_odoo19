@@ -7,6 +7,11 @@ from pathlib import Path
 from odoo import Command, api, models
 from odoo.exceptions import ValidationError
 
+from .cpl_classification import (
+    CPL_CLASSIFICATIONS_BY_PROGRAM,
+    classify_cpl,
+)
+
 
 _logger = logging.getLogger(__name__)
 
@@ -1562,6 +1567,18 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
         document_name = PROGRAM_FILES[slug][2]
         source_note = "Data kurikulum resmi dari docs/kurikulum/%s." % document_name
         cpl_specs = self.parse_cpls(text)
+        expected_cpl_codes = set(CPL_CLASSIFICATIONS_BY_PROGRAM[slug])
+        imported_cpl_codes = {spec["code"] for spec in cpl_specs}
+        if imported_cpl_codes != expected_cpl_codes:
+            raise ValidationError(
+                "Daftar CPL %s belum memiliki pemetaan klasifikasi lengkap. "
+                "Kode baru: %s; kode hilang: %s."
+                % (
+                    slug,
+                    ", ".join(sorted(imported_cpl_codes - expected_cpl_codes)) or "-",
+                    ", ".join(sorted(expected_cpl_codes - imported_cpl_codes)) or "-",
+                )
+            )
         course_specs = self.parse_courses(text)
         cpmk_specs = self.parse_cpmks(text)
         mapping_specs = self.parse_cpl_cpmk_mapping(text)
@@ -1603,6 +1620,7 @@ class ErpObeOfficialCurriculum(models.AbstractModel):
                 "nama_cpl": spec["title"],
                 "name": spec["description"],
                 "indikator_capaian": spec["category"],
+                "jenis_cpl": classify_cpl(slug, spec["code"]),
             }
             if record:
                 record.write(values)

@@ -670,6 +670,7 @@ class TestTritonPublicRoutes(HttpCase):
             {
                 "name": f"Capaian uji portal {suffix}",
                 "kode_cpl": f"TEST-CPL-{suffix}",
+                "jenis_cpl": "lainnya",
                 "prodi_id": prodi.id,
             }
         )
@@ -754,6 +755,7 @@ class TestTritonPublicRoutes(HttpCase):
             {
                 "name": f"Capaian privat uji {suffix}",
                 "kode_cpl": f"PRIVATE-CPL-{suffix}",
+                "jenis_cpl": "lainnya",
                 "prodi_id": student.prodi_id.id,
             }
         )
@@ -1015,6 +1017,7 @@ class TestTritonPublicRoutes(HttpCase):
             {
                 "name": f"Bertakwa Analysis {suffix}",
                 "kode_cpl": f"CPL-A{suffix}",
+                "jenis_cpl": "sikap",
                 "prodi_id": prodi.id,
             }
         )

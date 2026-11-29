@@ -33,7 +33,12 @@ class TestErpObeWeightValidation(TransactionCase):
             }
         )
         cls.cpl = cls.CPL.create(
-            {"name": "CPL Bobot", "kode_cpl": "CPL-B", "prodi_id": prodi.id}
+            {
+                "name": "CPL Bobot",
+                "kode_cpl": "CPL-B",
+                "jenis_cpl": "lainnya",
+                "prodi_id": prodi.id,
+            }
         )
         cls.cpmk = cls.CPMK.create(
             {"mk_id": cls.course.id, "kode_cpmk": "CPMK-B", "name": "CPMK Bobot"}

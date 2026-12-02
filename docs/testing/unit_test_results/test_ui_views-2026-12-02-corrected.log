@@ -1,0 +1,148 @@
+2026-12-02 08:08:53,958 33241 WARNING ? odoo.tools.config: option --addons-path, invalid addons directory '/home/sesa/.local/share/Odoo/addons/19.0', skipped 
+2026-12-02 08:08:53,958 33241 WARNING ? odoo.tools.config: option db_host reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:08:53,958 33241 WARNING ? odoo.tools.config: option db_port reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:08:53,958 33241 WARNING ? odoo.tools.config: option db_password reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:08:53,958 33241 INFO ? odoo.tools.config: Transforming --test-file into --test-tags 
+2026-12-02 08:08:53,958 33241 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-02 08:08:53,958 33241 INFO ? odoo: Odoo version 19.0 
+2026-12-02 08:08:53,958 33241 INFO ? odoo: Using configuration file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf 
+2026-12-02 08:08:53,958 33241 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 08:08:53,959 33241 INFO ? odoo: database: sesa@default:default 
+2026-12-02 08:08:54,216 33241 INFO ? odoo.service.server: HTTP service (werkzeug) running on LAPTOP-KA1LGS6P.localdomain:8069 
+2026-12-02 08:08:54,230 33241 INFO erpobe_unittest odoo.tests.common: Importing test framework 
+2026-12-02 08:08:54,248 33241 INFO erpobe_unittest odoo.modules.loading: loading 1 modules... 
+2026-12-02 08:08:54,251 33241 INFO erpobe_unittest odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 08:08:54,275 33241 INFO erpobe_unittest odoo.modules.loading: updating modules list 
+2026-12-02 08:08:54,277 33241 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 08:08:55,130 33241 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:08:55,130 33241 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:08:55,803 33241 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-02 08:08:55,834 33241 INFO erpobe_unittest odoo.modules.loading: loading 67 modules... 
+2026-12-02 08:08:55,515 33241 INFO erpobe_unittest odoo.modules.loading: Loading module erpobe (52/67) 
+2026-12-02 08:08:55,627 33241 WARNING erpobe_unittest py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 08:08:55,777 33241 INFO erpobe_unittest odoo.registry: module erpobe: creating or updating database tables 
+2026-12-02 08:08:56,075 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/security/groups.xml 
+2026-12-02 08:08:56,184 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/security/ir.model.access.csv 
+2026-12-02 08:08:56,325 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/security/rules.xml 
+2026-12-02 08:08:56,818 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/audit_log_views.xml 
+2026-12-02 08:08:56,866 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_fakultas_views.xml 
+2026-12-02 08:08:56,898 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/master_prodi_views.xml 
+2026-12-02 08:08:56,942 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/master_user_views.xml 
+2026-12-02 08:08:57,035 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/triton_settings_views.xml 
+2026-12-02 08:08:57,083 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/master_akademik_views.xml 
+2026-12-02 08:08:57,120 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/master_angkatan_view_views.xml 
+2026-12-02 08:08:57,137 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/master_grade_views.xml 
+2026-12-02 08:08:57,171 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/components/website_navigation.xml 
+2026-12-02 08:08:57,196 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/components/portal_navigation.xml 
+2026-12-02 08:08:57,212 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/components/login_branding.xml 
+2026-12-02 08:08:57,250 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/components/list_management.xml 
+2026-12-02 08:08:57,261 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_about.xml 
+2026-12-02 08:08:57,270 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_comparison.xml 
+2026-12-02 08:08:57,282 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_contact.xml 
+2026-12-02 08:08:57,291 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_faculty_detail.xml 
+2026-12-02 08:08:57,301 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_faculty_list.xml 
+2026-12-02 08:08:57,310 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_faq.xml 
+2026-12-02 08:08:57,318 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_guide.xml 
+2026-12-02 08:08:57,327 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_home.xml 
+2026-12-02 08:08:57,338 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_methodology.xml 
+2026-12-02 08:08:57,346 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_person_profile.xml 
+2026-12-02 08:08:57,355 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_privacy.xml 
+2026-12-02 08:08:57,363 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_program_detail.xml 
+2026-12-02 08:08:57,371 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_search.xml 
+2026-12-02 08:08:57,380 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/public/website_tracking.xml 
+2026-12-02 08:08:57,388 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/portal_dashboard.xml 
+2026-12-02 08:08:57,400 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/portal_profile.xml 
+2026-12-02 08:08:57,408 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/student/portal_courses.xml 
+2026-12-02 08:08:57,438 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/student/portal_cpl.xml 
+2026-12-02 08:08:57,454 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/student/portal_khs.xml 
+2026-12-02 08:08:57,462 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/student/portal_krs.xml 
+2026-12-02 08:08:57,471 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_advising.xml 
+2026-12-02 08:08:57,480 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_analysis.xml 
+2026-12-02 08:08:57,516 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_classes.xml 
+2026-12-02 08:08:57,523 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_grades.xml 
+2026-12-02 08:08:57,539 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps.xml 
+2026-12-02 08:08:57,553 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps_edit.xml 
+2026-12-02 08:08:57,561 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/triton_reports.xml 
+2026-12-02 08:08:57,579 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_cpl_views.xml 
+2026-12-02 08:08:57,605 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_cpmk_views.xml 
+2026-12-02 08:08:57,628 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/academic_fixture_views.xml 
+2026-12-02 08:08:57,681 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_komponen_views.xml 
+2026-12-02 08:08:57,705 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_rps_views.xml 
+2026-12-02 08:08:57,783 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_tahunajaran_views.xml 
+2026-12-02 08:08:57,808 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_penawaran_views.xml 
+2026-12-02 08:08:57,833 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/weight_monitor_views.xml 
+2026-12-02 08:08:57,867 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/akademik_krs_views.xml 
+2026-12-02 08:08:57,896 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/grade_views.xml 
+2026-12-02 08:08:57,923 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/grade_mk_views.xml 
+2026-12-02 08:08:57,944 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/grade_cpmk_views.xml 
+2026-12-02 08:08:57,963 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/grade_cpl_views.xml 
+2026-12-02 08:08:57,983 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/report_khs_views.xml 
+2026-12-02 08:08:58,017 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/report_summary_views.xml 
+2026-12-02 08:08:58,139 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/menus.xml 
+2026-12-02 08:08:58,242 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/views/import_export_views.xml 
+2026-12-02 08:08:58,435 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/data/fixture_01_fakultas_prodi.xml 
+2026-12-02 08:08:58,440 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/data/fixture_02_tahun_ajaran_rombels.xml 
+2026-12-02 08:08:58,458 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/data/fixture_05_komponen_bobot.xml 
+2026-12-02 08:08:58,464 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/data/fixture_12_academic_fixture.xml 
+2026-12-02 08:08:58,465 33241 INFO erpobe_unittest odoo.modules.loading: loading erpobe/data/audit_cron.xml 
+2026-12-02 08:08:58,520 33241 INFO erpobe_unittest odoo.modules.loading: Module erpobe loaded in 3.00s, 4460 queries (+4460 other) 
+2026-12-02 08:08:58,540 33241 INFO erpobe_unittest odoo.modules.loading: 67 modules loaded in 2.71s, 4460 queries (+4460 extra) 
+2026-12-02 08:08:58,879 33241 INFO erpobe_unittest odoo.registry: verifying fields for every extended model 
+2026-12-02 08:08:59,245 33241 INFO erpobe_unittest odoo.modules.loading: Modules loaded. 
+2026-12-02 08:08:59,257 33241 INFO erpobe_unittest odoo.registry: Registry changed, signaling through the database 
+2026-12-02 08:08:59,259 33241 INFO erpobe_unittest odoo.registry: Registry loaded in 5.042s 
+2026-12-02 08:08:59,259 33241 INFO erpobe_unittest odoo.service.server: Starting post tests 
+2026-12-02 08:08:59,261 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_actions_load_all_configured_views ... 
+2026-12-02 08:08:59,864 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_analytics_menu_opens_student_khs_with_all_grade_tabs ... 
+2026-12-02 08:08:59,897 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_cpmk_and_cpl_analytics_can_filter_by_cohort_and_class ... 
+2026-12-02 08:08:59,912 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_faculty_form_only_contains_program_studies ... 
+2026-12-02 08:08:59,926 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_owl_templates_key_foreach_loops ... 
+2026-12-02 08:08:59,928 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_portal_monitoring_templates_use_professional_tables ... 
+2026-12-02 08:08:59,929 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_portal_profile_exposes_native_security_route ... 
+2026-12-02 08:08:59,930 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_public_and_student_rps_templates_remain_separate ... 
+2026-12-02 08:08:59,931 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_public_home_exposes_cpl_valid_counts ... 
+2026-12-02 08:08:59,932 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_student_cpl_progress_styles_format_percent_and_handle_empty_scores ... 
+2026-12-02 08:08:59,936 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_student_cpl_uses_compact_list_and_notebook_detail ... 
+2026-12-02 08:08:59,937 33241 INFO erpobe_unittest odoo.addons.erpobe.tests.test_ui_views: Starting TestErpObeUiViews.test_teacher_dashboard_links_assessment_detail_statuses ... 
+2026-12-02 08:08:59,940 33241 INFO erpobe_unittest odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-02 08:08:59,941 33241 INFO erpobe_unittest odoo.service.server: 12 post-tests in 0.68s, 758 queries 
+2026-12-02 08:08:59,941 33241 INFO erpobe_unittest odoo.tests.stats: erpobe: 14 tests 0.68s 758 queries 
+2026-12-02 08:08:59,941 33241 INFO erpobe_unittest odoo.tests.result: 0 failed, 0 error(s) of 12 tests when loading database 'erpobe_unittest' 
+2026-12-02 08:08:59,941 33241 INFO erpobe_unittest odoo.service.server: Initiating shutdown 
+2026-12-02 08:08:59,941 33241 INFO erpobe_unittest odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 08:08:59,990 33241 INFO erpobe_unittest odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

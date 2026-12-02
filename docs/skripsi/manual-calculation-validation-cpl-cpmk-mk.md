@@ -1,5 +1,46 @@
 # Validasi Perhitungan Manual CPL, CPMK, dan Mata Kuliah pada Empat Program Studi ERP OBE
 
+## Pembaruan Verifikasi Aktual (02 Desember 2026)
+
+Pemeriksaan ulang dilakukan langsung terhadap database PostgreSQL `erpobe_final` menggunakan SQL `SELECT` dalam transaksi read-only. Mekanisme baru tersedia pada `custom_module/erpobe/scripts/manual_calculation_verification/` dan hanya menggunakan Decimal serta record mentah PostgreSQL. Ia tidak mengimpor atau memanggil method `compute` Odoo.
+
+Database aktual berbeda dengan cakupan sasaran historis: 240 mahasiswa (60 per program studi), 11.880 grade CPMK, 3.960 grade mata kuliah, dan 4.110 grade CPL. Jumlah aktual diperiksa 19.950 kali; tidak ada duplikasi yang dibuat.
+
+| Tingkat capaian | Jumlah diperiksa | MATCH | MINOR DIFFERENCE | MISMATCH | NOT COMPARABLE | MISSING | Persentase kesesuaian |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CPMK | 11.880 | 11.880 | 0 | 0 | 0 | 0 | 100,00% |
+| Mata kuliah | 3.960 | 3.960 | 0 | 0 | 0 | 0 | 100,00% |
+| CPL | 4.110 | 1.680 | 0 | 0 | 2.430 | 0 | 40,88% |
+| **Total** | **19.950** | **17.520** | **0** | **0** | **2.430** | **0** | **87,82%** |
+
+### Rekapitulasi aktual per program studi
+
+| Program studi | Mahasiswa | CPMK | Mata kuliah | CPL | MATCH | MINOR | MISMATCH | NOT COMPARABLE | MISSING | Persentase kesesuaian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Teknik Industri | 60 | 3.420 | 1.140 | 1.050 | 4.980 | 0 | 0 | 630 | 0 | 88,77% |
+| Teknik Elektro | 60 | 2.520 | 840 | 840 | 3.720 | 0 | 0 | 480 | 0 | 88,57% |
+| Teknik Manufaktur | 60 | 2.700 | 900 | 1.140 | 4.020 | 0 | 0 | 720 | 0 | 84,81% |
+| Teknik Sipil | 60 | 3.240 | 1.080 | 1.080 | 4.800 | 0 | 0 | 600 | 0 | 88,89% |
+| **Total** | **240** | **11.880** | **3.960** | **4.110** | **17.520** | **0** | **0** | **2.430** | **0** | **87,82%** |
+
+Seluruh record yang dinyatakan `NOT COMPARABLE` berasal dari kelompok CPL lama (`IN-CPL-*`, `EL-CPL-*`, `MF-CPL-*`, atau `SI-CPL-*`) yang tidak memiliki relasi CPMK yang cocok dengan grade CPMK mahasiswa. Ini membedakan prasyarat tidak terpenuhi dari nilai yang salah: tidak ada MISMATCH atau MINOR DIFFERENCE.
+
+Contoh aktual yang lolos pembanding:
+
+| Program studi | NIM | Tingkat | Mata kuliah / CPL | Nilai manual | Nilai sistem | Selisih | Status |
+|---|---|---|---|---:|---:|---:|---|
+| Teknik Industri | SIMIN22001 | CPMK | IDT60223 / CPMK-01 | 88,00 | 88,00 | 0,00 | MATCH |
+| Teknik Elektro | SIMEL22001 | CPMK | ELT60228 / CPMK-01 | 83,00 | 83,00 | 0,00 | MATCH |
+| Teknik Manufaktur | SIMMF22001 | CPMK | MKK60301 / CPMK-01 | 98,00 | 98,00 | 0,00 | MATCH |
+| Teknik Sipil | SIMSI22001 | CPMK | MKK60301 / CPMK-01 | 73,00 | 73,00 | 0,00 | MATCH |
+
+Hasil lengkap diekspor ke:
+
+- `custom_module/erpobe/docs/testing/manual-calculation-results/cpmk_results.csv`
+- `custom_module/erpobe/docs/testing/manual-calculation-results/mk_results.csv`
+- `custom_module/erpobe/docs/testing/manual-calculation-results/cpl_results.csv`
+- `custom_module/erpobe/docs/testing/manual-calculation-results/summary.json`
+
 ## 1. Pendahuluan
 
 Dokumen ini menyajikan pemeriksaan independen terhadap hasil capaian OBE yang tersimpan pada database ERP OBE. Seluruh identitas mahasiswa, nama mata kuliah, kode CPL/CPMK, nilai, dan bobot berasal dari fixture akademik simulasi dan database aktual. Data ini bukan data mahasiswa nyata atau data akreditasi resmi.

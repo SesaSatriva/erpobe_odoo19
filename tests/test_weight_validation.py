@@ -237,24 +237,36 @@ class TestErpObeWeightValidation(TransactionCase):
     def test_draft_groups_allow_incomplete_weights_and_report_totals(self):
         rps = self._create_rps()
         summary = self.Validator.get_rps_summary(rps)
+        groups_by_relation = {group["relation"]: group for group in summary}
         self.assertEqual(
-            {group["relation"]: group["status"] for group in summary},
             {
-                "cpmk_mk": "complete",
-                "rps_component_total": "under",
-                "rps_component_cpmk": "under",
+                relation: (
+                    group["total"],
+                    group["difference"],
+                    group["status"],
+                )
+                for relation, group in groups_by_relation.items()
+            },
+            {
+                "cpmk_mk": (100.0, 0.0, "complete"),
+                "rps_component_total": (0, 100.0, "under"),
+                "rps_component_cpmk": (0, 100.0, "under"),
             },
         )
+        self.assertEqual(rps.status, "draft")
         self.assertEqual(rps.weight_status, "incomplete")
         rps.rps_komponen_ids.write({"bobot": 100.0})
         rps.rps_komponen_ids.mapped("allocation_ids").write(
             {"bobot_komponen_cpmk": 100.0}
         )
-        self.assertTrue(
-            all(
-                group["status"] == "complete"
-                for group in self.Validator.get_rps_summary(rps)
-            )
+        completed_summary = self.Validator.get_rps_summary(rps)
+        self.assertEqual(
+            {group["relation"]: group["status"] for group in completed_summary},
+            {
+                "cpmk_mk": "complete",
+                "rps_component_total": "complete",
+                "rps_component_cpmk": "complete",
+            },
         )
         self.assertEqual(rps.weight_status, "complete")
 

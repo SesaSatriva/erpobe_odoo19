@@ -7,7 +7,7 @@ from unittest.mock import patch
 from lxml import html
 from psycopg2.errors import CheckViolation
 from odoo import Command
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
 
 
@@ -396,6 +396,10 @@ class TestTritonKrsWorkflows(TransactionCase):
         ).ids
         self.assertIn(first_krs.id, visible_ids)
         self.assertNotIn(second_krs.id, visible_ids)
+        with self.assertRaises(AccessError):
+            self.Krs.with_user(self.student.user_id).browse(
+                second_krs.id
+            ).read(["mahasiswa_id"])
 
         report_model = self.env["erpobe.report.khs"]
         first_report = report_model.search(
@@ -435,6 +439,10 @@ class TestTritonKrsWorkflows(TransactionCase):
         ).ids
         self.assertIn(first_component_line.id, visible_component_line_ids)
         self.assertNotIn(second_component_line.id, visible_component_line_ids)
+        with self.assertRaises(AccessError):
+            component_line_model.with_user(self.student.user_id).browse(
+                second_component_line.id
+            ).read(["nilai_angka"])
 
     def test_prerequisite_passes_with_passing_grade(self):
         prerequisite = self._create_course(
@@ -844,32 +852,171 @@ class TestTritonPublicRoutes(HttpCase):
         self.assertEqual(searched_courses.status_code, 200)
 
     def test_teacher_listing_sorts_and_grade_detail_render(self):
-        teacher = self.env["erpobe.master.dosen"].search(
-            [("user_id", "!=", False)],
-            order="id",
-            limit=1,
-        )
-        self.assertTrue(teacher, "The academic fixture should provide a teacher")
-        line_domain = [
-            "|",
-            ("matakuliah_id.koordinator_id", "=", teacher.id),
-            ("matakuliah_id.tim_pengampu_ids", "in", teacher.id),
-        ]
-        lines = self.env["erpobe.akademik.penawaran.line"].sudo().search(
-            line_domain,
-            order="id",
-        )
-        graded_line = lines.filtered(
-            lambda line: line.latest_rps_id
-            and line.latest_rps_id.status == "final"
-            and line.latest_rps_id.weight_status == "complete"
-        )[:1]
-        self.assertTrue(
-            graded_line,
-            "The academic fixture should provide an assessable teacher class",
-        )
+        suffix = uuid.uuid4().hex[:8].upper()
+        Faculty = self.env["erpobe.master.fakultas"]
+        Prodi = self.env["erpobe.master.prodi"]
+        Rombel = self.env["erpobe.master.rombel"]
+        Course = self.env["erpobe.master.matakuliah"]
+        Year = self.env["erpobe.akademik.tahunajaran"]
+        Offer = self.env["erpobe.akademik.penawaran"]
+        OfferLine = self.env["erpobe.akademik.penawaran.line"]
+        Krs = self.env["erpobe.akademik.krs"]
+        KrsLine = self.env["erpobe.akademik.krs.line"]
+        Grade = self.env["erpobe.grade.komponen"]
 
-        self.authenticate(teacher.user_id.login, teacher.nip)
+        faculty = Faculty.create(
+            {"name": f"Faculty Sorting {suffix}", "kode": f"FS{suffix}"}
+        )
+        prodi = Prodi.create(
+            {
+                "name": f"Program Sorting {suffix}",
+                "kode": f"PS{suffix}",
+                "fakultas_id": faculty.id,
+            }
+        )
+        rombel = Rombel.create(
+            {
+                "name": f"Rombel Sorting {suffix}",
+                "angkatan": 2025,
+                "prodi_id": prodi.id,
+            }
+        )
+        teacher_partner = self.env["res.partner"].create(
+            {
+                "name": f"Teacher Sorting {suffix}",
+                "email": f"teacher-sorting-{suffix.lower()}@example.test",
+            }
+        )
+        teacher = (
+            self.env["erpobe.master.dosen"]
+            .sudo()
+            .with_context(install_mode=True)
+            .create(
+                {
+                    "partner_id": teacher_partner.id,
+                    "nip": f"NS{suffix}",
+                    "prodi_ids": [Command.link(prodi.id)],
+                }
+            )
+        )
+        teacher_nip = teacher.nip
+        year = Year.create(
+            {
+                "tahun_ajaran": f"2099/{suffix}",
+                "semester": "ganjil",
+                "aktif": True,
+            }
+        )
+        offer = Offer.create(
+            {
+                "tahun_ajaran": year.id,
+                "prodi_id": prodi.id,
+                "rombel_ids": [Command.link(rombel.id)],
+            }
+        )
+        course_a = Course.create(
+            {
+                "name": f"A Sorting {suffix}",
+                "kode_mk": f"AS{suffix}",
+                "sks": 3,
+                "semester": 1,
+                "prodi_id": prodi.id,
+                "koordinator_id": teacher.id,
+            }
+        )
+        course_z = Course.create(
+            {
+                "name": f"Z Sorting {suffix}",
+                "kode_mk": f"ZS{suffix}",
+                "sks": 3,
+                "semester": 1,
+                "prodi_id": prodi.id,
+                "koordinator_id": teacher.id,
+            }
+        )
+        line_a = OfferLine.create(
+            {
+                "penawaran_id": offer.id,
+                "matakuliah_id": course_a.id,
+                "rombel_ids": [Command.link(rombel.id)],
+            }
+        )
+        OfferLine.create(
+            {
+                "penawaran_id": offer.id,
+                "matakuliah_id": course_z.id,
+                "rombel_ids": [Command.link(rombel.id)],
+            }
+        )
+        cpmk = self.env["erpobe.akademik.cpmk"].create(
+            {
+                "mk_id": course_a.id,
+                "kode_cpmk": f"CPMK-S{suffix}",
+                "name": f"CPMK Sorting {suffix}",
+            }
+        )
+        component = self.env["erpobe.akademik.komponen"].create(
+            {"name": f"Assignment Sorting {suffix}", "tipe": "assignment"}
+        )
+        rps = self.env["erpobe.akademik.rps"].create(
+            {
+                "matakuliah_id": course_a.id,
+                "penawaran_line_id": line_a.id,
+                "komponen_ids": [Command.link(component.id)],
+            }
+        )
+        snapshot = rps.rps_komponen_ids.filtered(
+            lambda record: record.komponen_id == component
+        )
+        snapshot.write({"bobot": 100.0})
+        rps.bobot_cpmk_mk_ids.write({"bobot_cpmk_mk": 100.0})
+        snapshot.mapped("allocation_ids").write(
+            {"bobot_komponen_cpmk": 100.0}
+        )
+        rps.action_mark_for_review()
+        rps.action_finalize()
+
+        actual_grades = Grade.browse()
+        for name, nim, score in (
+            (f"Alpha Student {suffix}", f"ZS{suffix}", 81.0),
+            (f"Zulu Student {suffix}", f"AS{suffix}", 92.0),
+        ):
+            student_partner = self.env["res.partner"].create(
+                {
+                    "name": name,
+                    "email": f"{nim.lower()}@example.test",
+                }
+            )
+            student = self.env["erpobe.master.mahasiswa"].create(
+                {
+                    "partner_id": student_partner.id,
+                    "nim": nim,
+                    "rombel_id": rombel.id,
+                    "dosen_wali_id": teacher.id,
+                }
+            )
+            krs = Krs.create(
+                {"mahasiswa_id": student.id, "penawaran_id": offer.id}
+            )
+            krs_line = KrsLine.create(
+                {"krs_id": krs.id, "penawaran_line_id": line_a.id}
+            )
+            krs.with_user(student.user_id).action_submit()
+            krs.with_user(teacher.user_id).action_approve()
+            actual_grades |= Grade.create(
+                {
+                    "krs_line_id": krs_line.id,
+                    "komponen_id": component.id,
+                    "rps_id": rps.id,
+                    "rps_komponen_id": snapshot.id,
+                    "nilai": score,
+                    "origin": "actual",
+                    "is_graded": True,
+                }
+            )
+        graded_line = line_a
+
+        self.authenticate(teacher.user_id.login, teacher_nip)
         routes = (
             "/my/rps?sort=course",
             "/my/rps?sort=term",
@@ -886,6 +1033,48 @@ class TestTritonPublicRoutes(HttpCase):
             with self.subTest(route=route):
                 response = self.url_open(route)
                 self.assertEqual(response.status_code, 200, route)
+
+        class_response = self.url_open("/my/kelas?sort=course&limit=100")
+        self.assertEqual(class_response.status_code, 200)
+        class_tree = html.fromstring(class_response.content)
+        class_names = class_tree.xpath(
+            "//table[contains(@class, 'o_triton_table')]/tbody/tr/td[1]/strong/text()"
+        )
+        self.assertGreaterEqual(
+            len(class_names),
+            2,
+            "The teacher fixture should expose both assigned classes",
+        )
+        self.assertEqual(class_names, sorted(class_names))
+        self.assertLess(class_names.index(course_a.name), class_names.index(course_z.name))
+
+        grade_response = self.url_open(
+            f"/my/kelas/{graded_line.id}/nilai?sort=nim&limit=100"
+        )
+        self.assertEqual(grade_response.status_code, 200)
+        grade_tree = html.fromstring(grade_response.content)
+        grade_rows = grade_tree.xpath(
+            "//form//table[contains(@class, 'o_triton_table')]/tbody/tr"
+        )
+        self.assertTrue(grade_rows, "The class should render approved students")
+        student_nims = [row.xpath("./th[1]/text()")[0] for row in grade_rows]
+        self.assertEqual(student_nims, sorted(student_nims))
+        rendered_values = {
+            float(value)
+            for value in grade_tree.xpath(
+                "//input[contains(@name, 'grade_')]/@value"
+            )
+            if value
+        }
+        expected_values = {
+            grade.nilai
+            for grade in actual_grades
+            if grade.krs_line_id.mahasiswa_nim in student_nims
+        }
+        self.assertTrue(
+            rendered_values.intersection(expected_values),
+            "Actual grade values should be visible in the teacher detail",
+        )
 
         csv_response = self.url_open("/perbandingan-cpl.csv")
         self.assertEqual(csv_response.status_code, 200)
@@ -904,12 +1093,23 @@ class TestTritonPublicRoutes(HttpCase):
         self.assertEqual(report_response.status_code, 200)
 
     def test_student_khs_report_template_renders(self):
-        khs = self.env["erpobe.report.khs"].search(
+        khs_records = self.env["erpobe.report.khs"].search(
             [("mahasiswa_id.user_id", "!=", False)],
             order="id",
-            limit=1,
+        )
+        khs = next(
+            (
+                report
+                for report in khs_records
+                if report.mk_line_ids.filtered(
+                    lambda line: line.data_available
+                )
+            ),
+            False,
         )
         self.assertTrue(khs, "The academic fixture should provide a student KHS")
+        available_courses = khs.mk_line_ids.filtered("data_available")
+        self.assertTrue(available_courses, "The KHS should contain a graded course")
         student = khs.mahasiswa_id
         self.authenticate(student.user_id.login, student.nim)
 
@@ -917,6 +1117,8 @@ class TestTritonPublicRoutes(HttpCase):
             f"/report/html/erpobe.action_report_khs/{khs.id}"
         )
         self.assertEqual(response.status_code, 200)
+        self.assertIn(student.name, response.text)
+        self.assertIn(available_courses[0].mk_id.name, response.text)
         pdf_response = self.url_open(
             f"/report/pdf/erpobe.action_report_khs/{khs.id}",
             params={"context": '{"force_report_rendering": true}'},
@@ -1143,7 +1345,7 @@ class TestTritonPublicRoutes(HttpCase):
                 "is_graded": True,
             }
         )
-        self.env["erpobe.grade.cpmk"].create(
+        grade_cpmk = self.env["erpobe.grade.cpmk"].create(
             {
                 "mahasiswa_id": student.id,
                 "cpmk_id": cpmk.id,
@@ -1151,9 +1353,11 @@ class TestTritonPublicRoutes(HttpCase):
                 "rps_id": rps.id,
             }
         )
-        self.env["erpobe.grade.cpl"].create(
+        grade_cpl = self.env["erpobe.grade.cpl"].create(
             {"mahasiswa_id": student.id, "cpl_id": cpl.id}
         )
+        self.assertTrue(grade_cpmk.is_available)
+        self.assertTrue(grade_cpl.is_available)
 
         self.authenticate(teacher.user_id.login, nip)
         response = self.url_open(

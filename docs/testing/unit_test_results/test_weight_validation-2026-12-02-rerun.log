@@ -1,0 +1,32 @@
+2026-12-02 08:05:53,217 32535 WARNING ? odoo.tools.config: option db_host reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:53,217 32535 WARNING ? odoo.tools.config: option db_port reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:53,218 32535 WARNING ? odoo.tools.config: option db_password reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:53,218 32535 INFO ? odoo.tools.config: Transforming --test-file into --test-tags 
+2026-12-02 08:05:53,218 32535 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-02 08:05:53,218 32535 INFO ? odoo: Odoo version 19.0 
+2026-12-02 08:05:53,218 32535 INFO ? odoo: Using configuration file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf 
+2026-12-02 08:05:53,218 32535 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons']) 
+2026-12-02 08:05:53,218 32535 INFO ? odoo: database: sesa@default:default 
+2026-12-02 08:05:53,508 32535 INFO ? odoo.service.server: HTTP service (werkzeug) running on LAPTOP-KA1LGS6P.localdomain:8069 
+2026-12-02 08:05:53,537 32535 INFO erpobe_unittest odoo.tests.common: Importing test framework 
+2026-12-02 08:05:53,580 32535 INFO erpobe_unittest odoo.modules.loading: loading 1 modules... 
+2026-12-02 08:05:53,584 32535 INFO erpobe_unittest odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 08:05:53,608 32535 INFO erpobe_unittest odoo.modules.loading: updating modules list 
+2026-12-02 08:05:53,610 32535 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 08:05:54,485 32535 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:05:54,486 32535 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:05:55,143 32535 WARNING erpobe_unittest odoo.modules.module: module erpobe: manifest not found 
+2026-12-02 08:05:55,145 32535 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-02 08:05:55,174 32535 WARNING erpobe_unittest odoo.modules.module_graph: module erpobe: not installable, skipped 
+2026-12-02 08:05:55,175 32535 INFO erpobe_unittest odoo.modules.loading: loading 66 modules... 
+2026-12-02 08:05:55,672 32535 INFO erpobe_unittest odoo.modules.loading: 66 modules loaded in 0.50s, 0 queries (+0 extra) 
+2026-12-02 08:05:55,888 32535 ERROR erpobe_unittest odoo.modules.loading: Some modules have inconsistent states, some dependencies may be missing: ['erpobe'] 
+2026-12-02 08:05:56,194 32535 INFO erpobe_unittest odoo.modules.loading: Modules loaded. 
+2026-12-02 08:05:56,207 32535 INFO erpobe_unittest odoo.registry: Registry changed, signaling through the database 
+2026-12-02 08:05:56,209 32535 INFO erpobe_unittest odoo.registry: Registry loaded in 2.699s 
+2026-12-02 08:05:56,210 32535 INFO erpobe_unittest odoo.service.server: Starting post tests 
+2026-12-02 08:05:56,210 32535 INFO erpobe_unittest odoo.service.server: 0 post-tests in 0.00s, 0 queries 
+2026-12-02 08:05:56,210 32535 WARNING erpobe_unittest odoo.tests.result: 0 failed, 0 error(s) of 0 tests when loading database 'erpobe_unittest' 
+2026-12-02 08:05:56,210 32535 INFO erpobe_unittest odoo.service.server: Initiating shutdown 
+2026-12-02 08:05:56,211 32535 INFO erpobe_unittest odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 08:05:56,530 32535 INFO erpobe_unittest odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

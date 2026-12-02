@@ -1,0 +1,42 @@
+2026-12-02 08:05:37,356 32465 WARNING ? odoo.tools.config: option db_host reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:37,356 32465 WARNING ? odoo.tools.config: option db_port reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:37,356 32465 WARNING ? odoo.tools.config: option db_password reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:37,356 32465 INFO ? odoo.tools.config: Transforming --test-file into --test-tags 
+2026-12-02 08:05:37,356 32465 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-02 08:05:37,356 32465 INFO ? odoo: Odoo version 19.0 
+2026-12-02 08:05:37,356 32465 INFO ? odoo: Using configuration file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf 
+2026-12-02 08:05:37,357 32465 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons']) 
+2026-12-02 08:05:37,357 32465 INFO ? odoo: database: odoo@default:default 
+2026-12-02 08:05:37,360 32465 INFO ? odoo.sql_db: Connection to the database failed 
+2026-12-02 08:05:44,855 32494 WARNING ? odoo.tools.config: option db_host reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:44,856 32494 WARNING ? odoo.tools.config: option db_port reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:44,856 32494 WARNING ? odoo.tools.config: option db_password reads 'False' in the config file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf but isn't a boolean option, skip 
+2026-12-02 08:05:44,856 32494 INFO ? odoo.tools.config: Transforming --test-file into --test-tags 
+2026-12-02 08:05:44,856 32494 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-02 08:05:44,856 32494 INFO ? odoo: Odoo version 19.0 
+2026-12-02 08:05:44,856 32494 INFO ? odoo: Using configuration file at /home/sesa/odoo-dev/odoo19/debian/odoo.conf 
+2026-12-02 08:05:44,856 32494 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons']) 
+2026-12-02 08:05:44,856 32494 INFO ? odoo: database: sesa@default:default 
+2026-12-02 08:05:45,265 32494 INFO ? odoo.service.server: HTTP service (werkzeug) running on LAPTOP-KA1LGS6P.localdomain:8069 
+2026-12-02 08:05:45,281 32494 INFO erpobe_unittest odoo.tests.common: Importing test framework 
+2026-12-02 08:05:45,299 32494 INFO erpobe_unittest odoo.modules.loading: loading 1 modules... 
+2026-12-02 08:05:45,303 32494 INFO erpobe_unittest odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 08:05:45,326 32494 INFO erpobe_unittest odoo.modules.loading: updating modules list 
+2026-12-02 08:05:45,329 32494 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 08:05:46,173 32494 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:05:46,173 32494 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 08:05:46,851 32494 WARNING erpobe_unittest odoo.modules.module: module erpobe: manifest not found 
+2026-12-02 08:05:46,853 32494 INFO erpobe_unittest odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-02 08:05:46,140 32494 WARNING erpobe_unittest odoo.modules.module_graph: module erpobe: not installable, skipped 
+2026-12-02 08:05:46,142 32494 INFO erpobe_unittest odoo.modules.loading: loading 66 modules... 
+2026-12-02 08:05:46,678 32494 INFO erpobe_unittest odoo.modules.loading: 66 modules loaded in 0.54s, 0 queries (+0 extra) 
+2026-12-02 08:05:46,896 32494 ERROR erpobe_unittest odoo.modules.loading: Some modules have inconsistent states, some dependencies may be missing: ['erpobe'] 
+2026-12-02 08:05:47,224 32494 INFO erpobe_unittest odoo.modules.loading: Modules loaded. 
+2026-12-02 08:05:47,258 32494 INFO erpobe_unittest odoo.registry: Registry changed, signaling through the database 
+2026-12-02 08:05:47,260 32494 INFO erpobe_unittest odoo.registry: Registry loaded in 1.994s 
+2026-12-02 08:05:47,262 32494 INFO erpobe_unittest odoo.service.server: Starting post tests 
+2026-12-02 08:05:47,262 32494 INFO erpobe_unittest odoo.service.server: 0 post-tests in 0.00s, 0 queries 
+2026-12-02 08:05:47,262 32494 WARNING erpobe_unittest odoo.tests.result: 0 failed, 0 error(s) of 0 tests when loading database 'erpobe_unittest' 
+2026-12-02 08:05:47,262 32494 INFO erpobe_unittest odoo.service.server: Initiating shutdown 
+2026-12-02 08:05:47,262 32494 INFO erpobe_unittest odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 08:05:47,525 32494 INFO erpobe_unittest odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

@@ -1,0 +1,125 @@
+{
+  "database": "erpobe_final",
+  "read_only": true,
+  "inventory": [
+    {
+      "id": 4,
+      "name": "Teknik Elektro",
+      "students": 60,
+      "grade_cpmk": 2520,
+      "grade_mk": 840,
+      "grade_cpl": 840
+    },
+    {
+      "id": 1,
+      "name": "Teknik Industri",
+      "students": 60,
+      "grade_cpmk": 3420,
+      "grade_mk": 1140,
+      "grade_cpl": 1050
+    },
+    {
+      "id": 3,
+      "name": "Teknik Manufaktur",
+      "students": 60,
+      "grade_cpmk": 2700,
+      "grade_mk": 900,
+      "grade_cpl": 1140
+    },
+    {
+      "id": 2,
+      "name": "Teknik Sipil",
+      "students": 60,
+      "grade_cpmk": 3240,
+      "grade_mk": 1080,
+      "grade_cpl": 1080
+    }
+  ],
+  "level_recap": {
+    "CPMK": {
+      "checked": 11880,
+      "MATCH": 11880,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 0,
+      "MISSING": 0,
+      "agreement_percent": 100.0
+    },
+    "MK": {
+      "checked": 3960,
+      "MATCH": 3960,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 0,
+      "MISSING": 0,
+      "agreement_percent": 100.0
+    },
+    "CPL": {
+      "checked": 4110,
+      "MATCH": 1680,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 2430,
+      "MISSING": 0,
+      "agreement_percent": 40.87591240875913
+    }
+  },
+  "prodi_recap": {
+    "Teknik Elektro": {
+      "students": 60,
+      "students_valid": 60,
+      "cpmk": 2520,
+      "mk": 840,
+      "cpl": 840,
+      "MATCH": 3720,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 480,
+      "MISSING": 0,
+      "agreement_percent": 88.57142857142857
+    },
+    "Teknik Industri": {
+      "students": 60,
+      "students_valid": 60,
+      "cpmk": 3420,
+      "mk": 1140,
+      "cpl": 1050,
+      "MATCH": 4980,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 630,
+      "MISSING": 0,
+      "agreement_percent": 88.77005347593582
+    },
+    "Teknik Manufaktur": {
+      "students": 60,
+      "students_valid": 60,
+      "cpmk": 2700,
+      "mk": 900,
+      "cpl": 1140,
+      "MATCH": 4020,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 720,
+      "MISSING": 0,
+      "agreement_percent": 84.81012658227847
+    },
+    "Teknik Sipil": {
+      "students": 60,
+      "students_valid": 60,
+      "cpmk": 3240,
+      "mk": 1080,
+      "cpl": 1080,
+      "MATCH": 4800,
+      "MINOR DIFFERENCE": 0,
+      "MISMATCH": 0,
+      "NOT COMPARABLE": 600,
+      "MISSING": 0,
+      "agreement_percent": 88.88888888888889
+    }
+  },
+  "counts": {
+    "MATCH": 17520,
+    "NOT COMPARABLE": 2430
+  }
+}

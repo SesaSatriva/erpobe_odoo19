@@ -515,6 +515,20 @@ class TestErpObeFacultyScope(TransactionCase):
                     model_name,
                 )
 
+        cpl = self.env["erpobe.akademik.cpl"].create(
+            {
+                "name": "CPL Relasi Fakultas",
+                "kode_cpl": "CPL-RELASI",
+                "jenis_cpl": "lainnya",
+                "prodi_id": self.prodi_a.id,
+            }
+        )
+        mapping = self.env["erpobe.akademik.mk.cpl"].create(
+            {"mk_id": self.mk_a.id, "cpl_id": cpl.id}
+        )
+        self.assertEqual(mapping.prodi_id, self.prodi_a)
+        self.assertEqual(mapping.fakultas_id, self.faculty_a)
+
     def test_consolidated_faculty_constraints_keep_accepting_and_rejecting(self):
         Cpmk = self.env["erpobe.akademik.cpmk"]
         cpmk_a = Cpmk.create(

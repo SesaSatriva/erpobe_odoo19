@@ -149,6 +149,19 @@ class TestErpObeRpsVersioning(TransactionCase):
         rps.rps_komponen_ids.mapped("allocation_ids").write(
             {"bobot_komponen_cpmk": 100.0}
         )
+        validation = self.env["erpobe.weight.validation"].validate_rps(rps)
+        self.assertTrue(validation["complete"], validation["problems"])
+        self.assertEqual(
+            {
+                group["relation"]: group["total"]
+                for group in validation["groups"]
+            },
+            {
+                "cpmk_mk": 100.0,
+                "rps_component_total": 100.0,
+                "rps_component_cpmk": 100.0,
+            },
+        )
         rps.action_mark_for_review()
         rps.action_finalize()
 

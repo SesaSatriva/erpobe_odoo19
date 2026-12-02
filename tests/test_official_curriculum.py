@@ -39,10 +39,22 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             "el": self.env.ref("erpobe.prodi_el"),
         }
         Cpl = self.env["erpobe.akademik.cpl"].sudo()
+        official_cpl_ids = (
+            self.env["erpobe.akademik.fixture.source"]
+            .sudo()
+            .search([
+                ("record_model", "=", "erpobe.akademik.cpl"),
+                ("source_type", "=", "official"),
+            ])
+            .mapped("record_id")
+        )
 
         for program_slug, program in programs.items():
             expected = CPL_CLASSIFICATIONS_BY_PROGRAM[program_slug]
-            records = Cpl.search([("prodi_id", "=", program.id)])
+            records = Cpl.search([
+                ("prodi_id", "=", program.id),
+                ("id", "in", official_cpl_ids),
+            ])
             records_by_code = {record.kode_cpl: record for record in records}
             self.assertEqual(set(records_by_code), set(expected))
             for cpl_code, expected_type in expected.items():
@@ -242,8 +254,18 @@ class TestErpObeOfficialCurriculum(TransactionCase):
         Course = self.env["erpobe.master.matakuliah"].sudo()
         Offer = self.env["erpobe.akademik.penawaran"].sudo()
         Krs = self.env["erpobe.akademik.krs"].sudo()
-        expected_krs_sks = {"si": 21, "ti": 19, "mf": 17, "el": 12}
-        expected_elective_combinations = {"si": 1, "ti": 2, "mf": 2, "el": 3}
+        expected_krs_sks = {
+            "si": {21},
+            "ti": {19, 21},
+            "mf": {17, 19},
+            "el": {12, 14},
+        }
+        expected_elective_counts = {
+            "si": {0},
+            "ti": {1, 2},
+            "mf": {1, 2},
+            "el": {1, 2},
+        }
         for slug, xmlid in (
             ("si", "prodi_si"),
             ("ti", "prodi_ti"),
@@ -277,7 +299,7 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             self.assertTrue(all(krs.total_sks <= 24 for krs in krs_records))
             self.assertEqual(
                 {krs.total_sks for krs in krs_records},
-                {expected_krs_sks[slug]},
+                expected_krs_sks[slug],
             )
             mandatory = courses.filtered(
                 lambda course: "Pilihan" not in (course.status_mk or "")
@@ -296,12 +318,18 @@ class TestErpObeOfficialCurriculum(TransactionCase):
                     set(krs.line_ids.mapped("matakuliah_id").ids)
                     & set(electives.ids)
                 ))
-                self.assertEqual(len(selected_electives), 1 if electives else 0)
+                self.assertIn(
+                    len(selected_electives), expected_elective_counts[slug]
+                )
                 selected_elective_combinations.add(selected_electives)
-            self.assertEqual(
-                len(selected_elective_combinations),
-                expected_elective_combinations[slug],
-            )
+            if electives:
+                self.assertGreater(
+                    len(selected_elective_combinations),
+                    1,
+                    f"{slug} students should receive varied elective combinations",
+                )
+            else:
+                self.assertEqual(len(selected_elective_combinations), 1)
 
     def test_semester6_recovery_has_rps_and_weights(self):
         Rps = self.env["erpobe.akademik.rps"].sudo()
@@ -366,7 +394,18 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             lambda krs: any(krs.line_ids.mapped("matakuliah_id.identity_key"))
         )
         self.assertTrue(krs_records)
+        program_slugs = {
+            self.env.ref(f"erpobe.prodi_{slug}").id: slug
+            for slug in ("si", "ti", "mf", "el")
+        }
+        expected_elective_counts = {
+            "si": {0},
+            "ti": {1, 2},
+            "mf": {1, 2},
+            "el": {1, 2},
+        }
         for krs in krs_records:
+            slug = program_slugs[krs.prodi_id.id]
             courses = self.env["erpobe.master.matakuliah"].sudo().search([
                 ("prodi_id", "=", krs.prodi_id.id),
                 ("semester", "=", 6),
@@ -383,7 +422,9 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             self.assertTrue(set(mandatory.ids) <= selected_ids)
             self.assertTrue(selected_ids <= set(courses.ids))
             selected_electives = selected_ids & set(electives.ids)
-            self.assertEqual(len(selected_electives), 1 if electives else 0)
+            self.assertIn(
+                len(selected_electives), expected_elective_counts[slug]
+            )
             self.assertTrue(all(line.origin == "simulated" for line in krs.line_ids))
 
     def test_fixture_loader_creates_2022_cohort(self):

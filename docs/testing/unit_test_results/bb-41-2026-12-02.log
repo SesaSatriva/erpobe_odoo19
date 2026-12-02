@@ -1,0 +1,600 @@
+2026-12-02 05:38:12,375 2366 INFO ? odoo: Odoo version 19.0 
+2026-12-02 05:38:12,375 2366 INFO ? odoo: Using configuration file at /home/sesa/.odoorc 
+2026-12-02 05:38:12,375 2366 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 05:38:12,375 2366 INFO ? odoo: database: sesa@default:default 
+2026-12-02 05:38:12,683 2366 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8071 
+2026-12-02 05:38:12,726 2366 INFO erpobe_test_blackbox_20261202 odoo.tests.common: Importing test framework 
+2026-12-02 05:38:12,744 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 1 modules... 
+2026-12-02 05:38:12,747 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 05:38:12,768 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: updating modules list 
+2026-12-02 05:38:12,770 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 05:38:13,580 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 05:38:13,650 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 43 modules... 
+2026-12-02 05:38:13,813 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module social_media (15/43) 
+2026-12-02 05:38:13,843 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module social_media: creating or updating database tables 
+2026-12-02 05:38:13,882 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading social_media/views/res_company_views.xml 
+2026-12-02 05:38:13,910 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module social_media loaded in 0.10s, 71 queries (+71 other) 
+2026-12-02 05:38:13,910 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module http_routing (16/43) 
+2026-12-02 05:38:13,918 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module http_routing: creating or updating database tables 
+2026-12-02 05:38:13,934 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading http_routing/views/http_routing_template.xml 
+2026-12-02 05:38:13,973 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading http_routing/views/res_lang_views.xml 
+2026-12-02 05:38:14,000 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module http_routing loaded in 0.09s, 114 queries (+114 other) 
+2026-12-02 05:38:14,000 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module resource (17/43) 
+2026-12-02 05:38:14,022 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module resource: creating or updating database tables 
+2026-12-02 05:38:14,167 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/data/resource_data.xml 
+2026-12-02 05:38:14,181 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2026-12-02 05:38:14,191 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/security/resource_security.xml 
+2026-12-02 05:38:14,209 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/views/resource_resource_views.xml 
+2026-12-02 05:38:14,230 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml 
+2026-12-02 05:38:14,252 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml 
+2026-12-02 05:38:14,261 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/views/resource_calendar_views.xml 
+2026-12-02 05:38:14,279 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading resource/views/menuitems.xml 
+2026-12-02 05:38:14,304 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module resource loaded in 0.30s, 414 queries (+414 other) 
+2026-12-02 05:38:14,304 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module utm (18/43) 
+2026-12-02 05:38:14,313 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module utm: creating or updating database tables 
+2026-12-02 05:38:14,413 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/data/utm_medium_data.xml 
+2026-12-02 05:38:14,431 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/data/utm_source_data.xml 
+2026-12-02 05:38:14,446 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/data/utm_stage_data.xml 
+2026-12-02 05:38:14,450 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/data/utm_tag_data.xml 
+2026-12-02 05:38:14,453 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_campaign_views.xml 
+2026-12-02 05:38:14,480 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_medium_views.xml 
+2026-12-02 05:38:14,493 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_source_views.xml 
+2026-12-02 05:38:14,505 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_stage_views.xml 
+2026-12-02 05:38:14,519 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_tag_views.xml 
+2026-12-02 05:38:14,527 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/views/utm_menus.xml 
+2026-12-02 05:38:14,547 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading utm/security/ir.model.access.csv 
+2026-12-02 05:38:14,849 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module utm loaded in 0.55s, 410 queries (+410 other) 
+2026-12-02 05:38:14,849 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module google_recaptcha (19/43) 
+2026-12-02 05:38:14,856 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module google_recaptcha: creating or updating database tables 
+2026-12-02 05:38:14,873 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading google_recaptcha/views/res_config_settings_view.xml 
+2026-12-02 05:38:14,896 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module google_recaptcha loaded in 0.05s, 66 queries (+66 other) 
+2026-12-02 05:38:14,896 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module mail (20/43) 
+2026-12-02 05:38:14,946 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module mail: creating or updating database tables 
+2026-12-02 05:38:15,251 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2026-12-02 05:38:15,251 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2026-12-02 05:38:15,251 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2026-12-02 05:38:15,251 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.template_id 
+2026-12-02 05:38:15,251 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2026-12-02 05:38:15,254 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2026-12-02 05:38:15,254 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.followers_type 
+2026-12-02 05:38:15,254 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.followers_partner_field_name 
+2026-12-02 05:38:15,254 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2026-12-02 05:38:15,254 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2026-12-02 05:38:15,255 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2026-12-02 05:38:15,255 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2026-12-02 05:38:15,255 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.activity_note 
+2026-12-02 05:38:15,255 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2026-12-02 05:38:15,310 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of res.users.notification_type 
+2026-12-02 05:38:15,393 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of res.partner.email_normalized 
+2026-12-02 05:38:16,475 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-12-02 05:38:16,495 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2026-12-02 05:38:16,506 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-12-02 05:38:16,512 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-12-02 05:38:16,528 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-12-02 05:38:16,538 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml 
+2026-12-02 05:38:16,549 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2026-12-02 05:38:16,559 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2026-12-02 05:38:16,577 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/ir_cron_views.xml 
+2026-12-02 05:38:16,588 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/ir_filters_views.xml 
+2026-12-02 05:38:16,604 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/ir_mail_server_views.xml 
+2026-12-02 05:38:16,613 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-12-02 05:38:16,629 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2026-12-02 05:38:16,641 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-12-02 05:38:16,653 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-12-02 05:38:16,681 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2026-12-02 05:38:16,696 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-12-02 05:38:16,720 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-12-02 05:38:16,732 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-12-02 05:38:16,752 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2026-12-02 05:38:16,764 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2026-12-02 05:38:16,781 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2026-12-02 05:38:16,799 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-12-02 05:38:16,811 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2026-12-02 05:38:16,842 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+2026-12-02 05:38:16,866 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_role_views.xml 
+2026-12-02 05:38:16,883 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-12-02 05:38:16,981 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2026-12-02 05:38:17,023 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2026-12-02 05:38:17,033 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-12-02 05:38:17,056 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2026-12-02 05:38:17,061 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-12-02 05:38:17,125 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-12-02 05:38:17,133 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2026-12-02 05:38:17,151 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2026-12-02 05:38:17,171 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2026-12-02 05:38:17,187 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2026-12-02 05:38:17,222 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_activity_type_data.xml 
+2026-12-02 05:38:17,233 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2026-12-02 05:38:17,238 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-12-02 05:38:17,335 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+2026-12-02 05:38:17,341 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-12-02 05:38:17,479 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-12-02 05:38:17,518 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-12-02 05:38:17,523 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2026-12-02 05:38:17,539 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-12-02 05:38:17,556 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2026-12-02 05:38:17,568 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-12-02 05:38:17,580 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-12-02 05:38:17,591 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2026-12-02 05:38:17,599 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-12-02 05:38:17,624 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-12-02 05:38:17,639 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-12-02 05:38:17,658 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-12-02 05:38:17,672 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-12-02 05:38:17,700 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-12-02 05:38:17,736 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-12-02 05:38:17,750 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-12-02 05:38:17,847 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss/discuss_menus.xml 
+2026-12-02 05:38:17,851 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml 
+2026-12-02 05:38:17,863 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/res_company_views.xml 
+2026-12-02 05:38:17,875 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+2026-12-02 05:38:17,886 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+2026-12-02 05:38:17,893 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+2026-12-02 05:38:17,902 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+2026-12-02 05:38:17,981 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module mail loaded in 3.08s, 5065 queries (+5066 other) 
+2026-12-02 05:38:17,981 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module auth_signup (21/43) 
+2026-12-02 05:38:17,999 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module auth_signup: creating or updating database tables 
+2026-12-02 05:38:18,054 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-12-02 05:38:18,059 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-12-02 05:38:18,079 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-12-02 05:38:18,141 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-12-02 05:38:18,155 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-12-02 05:38:18,178 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-12-02 05:38:18,199 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2026-12-02 05:38:18,205 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2026-12-02 05:38:18,250 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module auth_signup loaded in 0.27s, 253 queries (+253 other) 
+2026-12-02 05:38:18,250 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module auth_totp_mail (22/43) 
+2026-12-02 05:38:18,264 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module auth_totp_mail: creating or updating database tables 
+2026-12-02 05:38:18,296 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-12-02 05:38:18,316 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-12-02 05:38:18,352 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2026-12-02 05:38:18,359 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml 
+2026-12-02 05:38:18,375 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-12-02 05:38:18,396 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_mail/views/templates.xml 
+2026-12-02 05:38:18,425 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module auth_totp_mail loaded in 0.18s, 189 queries (+189 other) 
+2026-12-02 05:38:18,426 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module base_install_request (23/43) 
+2026-12-02 05:38:18,434 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module base_install_request: creating or updating database tables 
+2026-12-02 05:38:18,487 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2026-12-02 05:38:18,496 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2026-12-02 05:38:18,512 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2026-12-02 05:38:18,517 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2026-12-02 05:38:18,521 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2026-12-02 05:38:18,541 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module base_install_request loaded in 0.12s, 154 queries (+154 other) 
+2026-12-02 05:38:18,541 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module contacts (24/43) 
+2026-12-02 05:38:18,553 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module contacts: creating or updating database tables 
+2026-12-02 05:38:18,586 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading contacts/views/contact_views.xml 
+2026-12-02 05:38:18,647 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module contacts loaded in 0.11s, 207 queries (+207 other) 
+2026-12-02 05:38:18,647 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module google_gmail (25/43) 
+2026-12-02 05:38:18,661 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module google_gmail: creating or updating database tables 
+2026-12-02 05:38:18,705 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2026-12-02 05:38:18,718 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2026-12-02 05:38:18,727 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2026-12-02 05:38:18,743 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading google_gmail/views/templates.xml 
+2026-12-02 05:38:18,759 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module google_gmail loaded in 0.11s, 153 queries (+153 other) 
+2026-12-02 05:38:18,759 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module html_builder (26/43) 
+2026-12-02 05:38:18,784 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module html_builder loaded in 0.02s, 10 queries (+10 other) 
+2026-12-02 05:38:18,784 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module iap_mail (27/43) 
+2026-12-02 05:38:18,790 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module iap_mail: creating or updating database tables 
+2026-12-02 05:38:18,816 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-12-02 05:38:18,831 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+2026-12-02 05:38:18,849 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module iap_mail loaded in 0.06s, 70 queries (+70 other) 
+2026-12-02 05:38:18,849 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module mail_bot (28/43) 
+2026-12-02 05:38:18,862 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module mail_bot: creating or updating database tables 
+2026-12-02 05:38:18,900 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-12-02 05:38:18,916 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-12-02 05:38:18,928 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module mail_bot loaded in 0.08s, 109 queries (+109 other) 
+2026-12-02 05:38:18,928 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module microsoft_outlook (29/43) 
+2026-12-02 05:38:18,942 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module microsoft_outlook: creating or updating database tables 
+2026-12-02 05:38:18,985 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml 
+2026-12-02 05:38:18,999 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml 
+2026-12-02 05:38:19,010 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml 
+2026-12-02 05:38:19,027 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading microsoft_outlook/views/templates.xml 
+2026-12-02 05:38:19,039 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module microsoft_outlook loaded in 0.11s, 156 queries (+156 other) 
+2026-12-02 05:38:19,039 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module phone_validation (30/43) 
+2026-12-02 05:38:19,101 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module phone_validation: creating or updating database tables 
+2026-12-02 05:38:19,114 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of res.partner.phone_sanitized 
+2026-12-02 05:38:19,629 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-12-02 05:38:19,637 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-12-02 05:38:19,661 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading phone_validation/views/res_partner_views.xml 
+2026-12-02 05:38:19,673 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-12-02 05:38:19,694 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module phone_validation loaded in 0.65s, 1709 queries (+1709 other) 
+2026-12-02 05:38:19,694 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module privacy_lookup (31/43) 
+2026-12-02 05:38:19,710 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module privacy_lookup: creating or updating database tables 
+2026-12-02 05:38:19,800 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2026-12-02 05:38:19,842 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2026-12-02 05:38:19,858 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2026-12-02 05:38:19,871 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2026-12-02 05:38:19,905 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module privacy_lookup loaded in 0.21s, 296 queries (+296 other) 
+2026-12-02 05:38:19,905 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module resource_mail (32/43) 
+2026-12-02 05:38:19,913 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module resource_mail: creating or updating database tables 
+2026-12-02 05:38:19,941 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module resource_mail loaded in 0.04s, 36 queries (+36 other) 
+2026-12-02 05:38:19,941 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module partner_autocomplete (33/43) 
+2026-12-02 05:38:19,962 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module partner_autocomplete: creating or updating database tables 
+2026-12-02 05:38:20,015 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-12-02 05:38:20,028 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-12-02 05:38:20,041 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+2026-12-02 05:38:20,055 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module partner_autocomplete loaded in 0.11s, 144 queries (+144 other) 
+2026-12-02 05:38:20,056 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module portal (34/43) 
+2026-12-02 05:38:20,091 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module portal: creating or updating database tables 
+2026-12-02 05:38:20,248 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/security/ir.model.access.csv 
+2026-12-02 05:38:20,255 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/data/mail_templates.xml 
+2026-12-02 05:38:20,261 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/views/address_templates.xml 
+2026-12-02 05:38:20,286 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/views/mail_templates_public.xml 
+2026-12-02 05:38:20,291 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/views/portal_templates.xml 
+2026-12-02 05:38:20,367 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/views/res_config_settings_views.xml 
+2026-12-02 05:38:20,384 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/wizard/portal_share_views.xml 
+2026-12-02 05:38:20,393 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml 
+2026-12-02 05:38:20,440 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module portal loaded in 0.38s, 550 queries (+550 other) 
+2026-12-02 05:38:20,440 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module sms (35/43) 
+2026-12-02 05:38:20,519 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module sms: creating or updating database tables 
+2026-12-02 05:38:20,526 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2026-12-02 05:38:20,526 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.actions.server.sms_method 
+2026-12-02 05:38:21,179 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/data/iap_service_data.xml 
+2026-12-02 05:38:21,183 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-12-02 05:38:21,203 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+2026-12-02 05:38:21,212 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+2026-12-02 05:38:21,217 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+2026-12-02 05:38:21,222 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-12-02 05:38:21,231 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-12-02 05:38:21,238 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2026-12-02 05:38:21,245 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2026-12-02 05:38:21,259 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-12-02 05:38:21,271 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-12-02 05:38:21,283 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-12-02 05:38:21,296 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/iap_account_views.xml 
+2026-12-02 05:38:21,307 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-12-02 05:38:21,331 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-12-02 05:38:21,349 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-12-02 05:38:21,369 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-12-02 05:38:21,391 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module sms loaded in 0.95s, 2139 queries (+2139 other) 
+2026-12-02 05:38:21,391 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module snailmail (36/43) 
+2026-12-02 05:38:21,492 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module snailmail: creating or updating database tables 
+2026-12-02 05:38:21,644 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+2026-12-02 05:38:21,648 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-12-02 05:38:21,669 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-12-02 05:38:21,680 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-12-02 05:38:21,697 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-12-02 05:38:21,721 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module snailmail loaded in 0.33s, 416 queries (+416 other) 
+2026-12-02 05:38:21,721 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module auth_passkey_portal (37/43) 
+2026-12-02 05:38:21,730 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_passkey_portal/views/templates.xml 
+2026-12-02 05:38:21,753 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module auth_passkey_portal loaded in 0.03s, 22 queries (+22 other) 
+2026-12-02 05:38:21,753 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module auth_totp_portal (38/43) 
+2026-12-02 05:38:21,762 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module auth_totp_portal: creating or updating database tables 
+2026-12-02 05:38:21,782 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_portal/security/security.xml 
+2026-12-02 05:38:21,797 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading auth_totp_portal/views/templates.xml 
+2026-12-02 05:38:21,815 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module auth_totp_portal loaded in 0.06s, 70 queries (+70 other) 
+2026-12-02 05:38:21,815 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module digest (39/43) 
+2026-12-02 05:38:21,829 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module digest: creating or updating database tables 
+2026-12-02 05:38:21,909 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/security/ir.model.access.csv 
+2026-12-02 05:38:21,917 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/data/digest_data.xml 
+2026-12-02 05:38:21,934 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/data/digest_tips_data.xml 
+2026-12-02 05:38:21,947 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/data/ir_cron_data.xml 
+2026-12-02 05:38:21,970 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/data/res_config_settings_data.xml 
+2026-12-02 05:38:21,974 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/views/digest_views.xml 
+2026-12-02 05:38:22,014 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/views/digest_templates.xml 
+2026-12-02 05:38:22,018 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading digest/views/res_config_settings_views.xml 
+2026-12-02 05:38:22,052 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module digest loaded in 0.24s, 326 queries (+326 other) 
+2026-12-02 05:38:22,053 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module website (40/43) 
+2026-12-02 05:38:22,191 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module website: creating or updating database tables 
+2026-12-02 05:38:22,290 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of ir.ui.view.is_seo_optimized 
+2026-12-02 05:38:22,295 2366 INFO erpobe_test_blackbox_20261202 odoo.models: Prepare computation of res.company.website_id 
+2026-12-02 05:38:23,401 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/security/website_security.xml 
+2026-12-02 05:38:23,484 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/security/ir.model.access.csv 
+2026-12-02 05:38:23,503 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/image_library.xml 
+2026-12-02 05:38:23,755 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/ir_asset.xml 
+2026-12-02 05:38:23,762 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/ir_cron_data.xml 
+2026-12-02 05:38:23,820 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/mail_mail_data.xml 
+2026-12-02 05:38:23,826 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/website_data.xml 
+2026-12-02 05:38:23,936 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/website_visitor_cron.xml 
+2026-12-02 05:38:23,949 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/digest_data.xml 
+2026-12-02 05:38:23,956 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_technical_views.xml 
+2026-12-02 05:38:23,965 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_templates.xml 
+2026-12-02 05:38:24,809 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/snippets.xml 
+2026-12-02 05:38:24,836 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_announcement_scroll.xml 
+2026-12-02 05:38:24,844 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_framed_intro.xml 
+2026-12-02 05:38:24,850 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_title.xml 
+2026-12-02 05:38:24,858 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cover.xml 
+2026-12-02 05:38:24,863 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_text_cover.xml 
+2026-12-02 05:38:24,871 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_text_box.xml 
+2026-12-02 05:38:24,876 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_striped_top.xml 
+2026-12-02 05:38:24,881 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_text_image.xml 
+2026-12-02 05:38:24,888 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_text.xml 
+2026-12-02 05:38:24,895 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mockup_image.xml 
+2026-12-02 05:38:24,901 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_instagram_page.xml 
+2026-12-02 05:38:24,908 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_text_overlap.xml 
+2026-12-02 05:38:24,914 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_banner.xml 
+2026-12-02 05:38:24,921 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_bento_block.xml 
+2026-12-02 05:38:24,927 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_snippet_group.xml 
+2026-12-02 05:38:24,932 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_text_block.xml 
+2026-12-02 05:38:24,937 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_features.xml 
+2026-12-02 05:38:24,943 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_features_wall.xml 
+2026-12-02 05:38:24,949 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_three_columns.xml 
+2026-12-02 05:38:24,956 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_key_benefits.xml 
+2026-12-02 05:38:24,960 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_picture.xml 
+2026-12-02 05:38:24,965 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_punchy.xml 
+2026-12-02 05:38:24,970 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_bento_grid.xml 
+2026-12-02 05:38:24,975 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_carousel.xml 
+2026-12-02 05:38:24,984 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_carousel_intro.xml 
+2026-12-02 05:38:24,991 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_carousel_cards.xml 
+2026-12-02 05:38:24,998 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_alert.xml 
+2026-12-02 05:38:25,005 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_motto.xml 
+2026-12-02 05:38:25,010 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_card.xml 
+2026-12-02 05:38:25,015 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cards_grid.xml 
+2026-12-02 05:38:25,022 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cards_soft.xml 
+2026-12-02 05:38:25,029 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_share.xml 
+2026-12-02 05:38:25,037 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_social_media.xml 
+2026-12-02 05:38:25,045 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_rating.xml 
+2026-12-02 05:38:25,053 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_hr.xml 
+2026-12-02 05:38:25,058 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_closer_look.xml 
+2026-12-02 05:38:25,063 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_facebook_page.xml 
+2026-12-02 05:38:25,068 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_gallery.xml 
+2026-12-02 05:38:25,083 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_countdown.xml 
+2026-12-02 05:38:25,091 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_product_catalog.xml 
+2026-12-02 05:38:25,101 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_comparisons.xml 
+2026-12-02 05:38:25,110 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_comparisons_horizontal.xml 
+2026-12-02 05:38:25,116 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team.xml 
+2026-12-02 05:38:25,122 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_basic.xml 
+2026-12-02 05:38:25,127 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_shapes.xml 
+2026-12-02 05:38:25,133 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_detail.xml 
+2026-12-02 05:38:25,140 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_spotlight.xml 
+2026-12-02 05:38:25,146 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_grid.xml 
+2026-12-02 05:38:25,152 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_company_team_card.xml 
+2026-12-02 05:38:25,157 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_call_to_action.xml 
+2026-12-02 05:38:25,162 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_references.xml 
+2026-12-02 05:38:25,169 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_references_social.xml 
+2026-12-02 05:38:25,177 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_references_grid.xml 
+2026-12-02 05:38:25,184 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_popup.xml 
+2026-12-02 05:38:25,193 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_faq_list.xml 
+2026-12-02 05:38:25,200 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_faq_collapse.xml 
+2026-12-02 05:38:25,210 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_features_grid.xml 
+2026-12-02 05:38:25,220 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_features_wave.xml 
+2026-12-02 05:38:25,228 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_tabs.xml 
+2026-12-02 05:38:25,240 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_tabs_images.xml 
+2026-12-02 05:38:25,248 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_table_of_content.xml 
+2026-12-02 05:38:25,257 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_images_constellation.xml 
+2026-12-02 05:38:25,264 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_chart.xml 
+2026-12-02 05:38:25,269 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_parallax.xml 
+2026-12-02 05:38:25,279 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_quotes_carousel.xml 
+2026-12-02 05:38:25,290 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_grid.xml 
+2026-12-02 05:38:25,295 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_quotes_carousel_minimal.xml 
+2026-12-02 05:38:25,301 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_quotes_carousel_compact.xml 
+2026-12-02 05:38:25,308 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers.xml 
+2026-12-02 05:38:25,312 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_contact_info.xml 
+2026-12-02 05:38:25,317 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_boxed.xml 
+2026-12-02 05:38:25,322 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cta_box.xml 
+2026-12-02 05:38:25,326 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_framed.xml 
+2026-12-02 05:38:25,330 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_masonry_block.xml 
+2026-12-02 05:38:25,357 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_sidegrid.xml 
+2026-12-02 05:38:25,362 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_media_list.xml 
+2026-12-02 05:38:25,369 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_showcase.xml 
+2026-12-02 05:38:25,378 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_faq_horizontal.xml 
+2026-12-02 05:38:25,385 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_floating_blocks.xml 
+2026-12-02 05:38:25,392 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_opening_hours.xml 
+2026-12-02 05:38:25,398 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_timeline.xml 
+2026-12-02 05:38:25,407 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_timeline_images.xml 
+2026-12-02 05:38:25,412 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_timeline_list.xml 
+2026-12-02 05:38:25,418 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_process_steps.xml 
+2026-12-02 05:38:25,427 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_accordion.xml 
+2026-12-02 05:38:25,433 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_website_form_info.xml 
+2026-12-02 05:38:25,438 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_showcase.xml 
+2026-12-02 05:38:25,443 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_charts.xml 
+2026-12-02 05:38:25,449 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_accordion_image.xml 
+2026-12-02 05:38:25,454 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_pricelist_boxed.xml 
+2026-12-02 05:38:25,462 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_adventure.xml 
+2026-12-02 05:38:25,466 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_title.xml 
+2026-12-02 05:38:25,471 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_key_images.xml 
+2026-12-02 05:38:25,475 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_kickoff.xml 
+2026-12-02 05:38:25,480 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_discovery.xml 
+2026-12-02 05:38:25,484 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_bento_banner.xml 
+2026-12-02 05:38:25,489 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_striped.xml 
+2026-12-02 05:38:25,494 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_intro_pill.xml 
+2026-12-02 05:38:25,499 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_big_number.xml 
+2026-12-02 05:38:25,503 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_wavy_grid.xml 
+2026-12-02 05:38:25,508 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_images_mosaic.xml 
+2026-12-02 05:38:25,513 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_shape_image.xml 
+2026-12-02 05:38:25,517 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_empowerment.xml 
+2026-12-02 05:38:25,522 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_split_intro.xml 
+2026-12-02 05:38:25,527 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_text_highlight.xml 
+2026-12-02 05:38:25,532 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_pricelist_cafe.xml 
+2026-12-02 05:38:25,542 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_progress_bar.xml 
+2026-12-02 05:38:25,548 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_blockquote.xml 
+2026-12-02 05:38:25,555 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_badge.xml 
+2026-12-02 05:38:25,562 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_color_blocks_2.xml 
+2026-12-02 05:38:25,569 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_attributes_horizontal.xml 
+2026-12-02 05:38:25,577 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_attributes_vertical.xml 
+2026-12-02 05:38:25,584 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_product_list.xml 
+2026-12-02 05:38:25,593 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_multi_menus.xml 
+2026-12-02 05:38:25,600 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_menu_image_menu.xml 
+2026-12-02 05:38:25,608 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_thumbnails.xml 
+2026-12-02 05:38:25,620 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_little_icons.xml 
+2026-12-02 05:38:25,629 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_images_subtitles.xml 
+2026-12-02 05:38:25,641 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_menus_logos.xml 
+2026-12-02 05:38:25,651 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_odoo_menu.xml 
+2026-12-02 05:38:25,662 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_big_icons_subtitles.xml 
+2026-12-02 05:38:25,674 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_mega_menu_cards.xml 
+2026-12-02 05:38:25,685 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_google_map.xml 
+2026-12-02 05:38:25,691 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cta_mockups.xml 
+2026-12-02 05:38:25,697 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_map.xml 
+2026-12-02 05:38:25,704 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_dynamic_snippet.xml 
+2026-12-02 05:38:25,716 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_dynamic_snippet_carousel.xml 
+2026-12-02 05:38:25,724 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_banner_product.xml 
+2026-12-02 05:38:25,729 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_embed_code.xml 
+2026-12-02 05:38:25,735 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_website_form.xml 
+2026-12-02 05:38:25,744 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_website_form_overlay.xml 
+2026-12-02 05:38:25,749 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_title_form.xml 
+2026-12-02 05:38:25,753 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_searchbar.xml 
+2026-12-02 05:38:25,762 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_inline_text.xml 
+2026-12-02 05:38:25,766 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_button.xml 
+2026-12-02 05:38:25,771 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_freegrid.xml 
+2026-12-02 05:38:25,776 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_card_offset.xml 
+2026-12-02 05:38:25,781 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image.xml 
+2026-12-02 05:38:25,786 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_video.xml 
+2026-12-02 05:38:25,790 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cta_badge.xml 
+2026-12-02 05:38:25,795 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_unveil.xml 
+2026-12-02 05:38:25,800 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_hexagonal.xml 
+2026-12-02 05:38:25,805 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_striped_center_top.xml 
+2026-12-02 05:38:25,810 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_numbers_list.xml 
+2026-12-02 05:38:25,816 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_quadrant.xml 
+2026-12-02 05:38:25,822 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cta_card.xml 
+2026-12-02 05:38:25,827 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_image_frame.xml 
+2026-12-02 05:38:25,832 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_cta_mobile.xml 
+2026-12-02 05:38:25,837 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_reviews_wall.xml 
+2026-12-02 05:38:25,847 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_website_form_cover.xml 
+2026-12-02 05:38:25,855 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_form_aside.xml 
+2026-12-02 05:38:25,860 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_banner_connected.xml 
+2026-12-02 05:38:25,866 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_ecomm_categories_showcase.xml 
+2026-12-02 05:38:25,874 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/snippets/s_banner_categories.xml 
+2026-12-02 05:38:25,881 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/new_page_template_templates.xml 
+2026-12-02 05:38:26,803 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.website.models.ir_module_module: Generated 227 primary snippet templates for 'website' 
+2026-12-02 05:38:26,855 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.website.models.ir_module_module: Generated 39 primary page templates for 'website' 
+2026-12-02 05:38:26,855 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_views.xml 
+2026-12-02 05:38:26,996 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_pages_views.xml 
+2026-12-02 05:38:27,047 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_controller_pages_views.xml 
+2026-12-02 05:38:27,071 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_visitor_views.xml 
+2026-12-02 05:38:27,134 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/res_config_settings_views.xml 
+2026-12-02 05:38:27,182 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_rewrite.xml 
+2026-12-02 05:38:27,201 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/ir_actions_server_views.xml 
+2026-12-02 05:38:27,221 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/ir_asset_views.xml 
+2026-12-02 05:38:27,235 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/ir_attachment_views.xml 
+2026-12-02 05:38:27,252 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/ir_model_views.xml 
+2026-12-02 05:38:27,285 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/res_partner_views.xml 
+2026-12-02 05:38:27,298 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/neutralize_views.xml 
+2026-12-02 05:38:27,308 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/wizard/base_language_install_views.xml 
+2026-12-02 05:38:27,318 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/wizard/blocked_third_party_domains.xml 
+2026-12-02 05:38:27,325 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/wizard/website_robots.xml 
+2026-12-02 05:38:27,332 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/data/update_theme_images.xml 
+2026-12-02 05:38:27,338 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website/views/website_templates_svg.xml 
+2026-12-02 05:38:27,438 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module website loaded in 5.39s, 7625 queries (+7625 other) 
+2026-12-02 05:38:27,438 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module erpobe (41/43) 
+2026-12-02 05:38:27,447 2366 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:38:27,554 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module erpobe: creating or updating database tables 
+2026-12-02 05:38:29,344 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/groups.xml 
+2026-12-02 05:38:29,384 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/ir.model.access.csv 
+2026-12-02 05:38:29,446 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/rules.xml 
+2026-12-02 05:38:29,942 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/audit_log_views.xml 
+2026-12-02 05:38:29,981 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_fakultas_views.xml 
+2026-12-02 05:38:30,054 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_prodi_views.xml 
+2026-12-02 05:38:30,076 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_user_views.xml 
+2026-12-02 05:38:30,125 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/triton_settings_views.xml 
+2026-12-02 05:38:30,141 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_akademik_views.xml 
+2026-12-02 05:38:30,172 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_angkatan_view_views.xml 
+2026-12-02 05:38:30,185 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_grade_views.xml 
+2026-12-02 05:38:30,203 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/website_navigation.xml 
+2026-12-02 05:38:30,222 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/portal_navigation.xml 
+2026-12-02 05:38:30,230 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/login_branding.xml 
+2026-12-02 05:38:30,245 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/list_management.xml 
+2026-12-02 05:38:30,252 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_about.xml 
+2026-12-02 05:38:30,258 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_comparison.xml 
+2026-12-02 05:38:30,270 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_contact.xml 
+2026-12-02 05:38:30,276 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_detail.xml 
+2026-12-02 05:38:30,283 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_list.xml 
+2026-12-02 05:38:30,289 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faq.xml 
+2026-12-02 05:38:30,295 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_guide.xml 
+2026-12-02 05:38:30,302 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_home.xml 
+2026-12-02 05:38:30,310 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_methodology.xml 
+2026-12-02 05:38:30,319 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_person_profile.xml 
+2026-12-02 05:38:30,326 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_privacy.xml 
+2026-12-02 05:38:30,334 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_program_detail.xml 
+2026-12-02 05:38:30,341 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_search.xml 
+2026-12-02 05:38:30,349 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_tracking.xml 
+2026-12-02 05:38:30,354 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_dashboard.xml 
+2026-12-02 05:38:30,366 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_profile.xml 
+2026-12-02 05:38:30,372 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_courses.xml 
+2026-12-02 05:38:30,395 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_cpl.xml 
+2026-12-02 05:38:30,411 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_khs.xml 
+2026-12-02 05:38:30,418 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_krs.xml 
+2026-12-02 05:38:30,424 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_advising.xml 
+2026-12-02 05:38:30,431 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_analysis.xml 
+2026-12-02 05:38:30,458 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_classes.xml 
+2026-12-02 05:38:30,465 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_grades.xml 
+2026-12-02 05:38:30,477 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps.xml 
+2026-12-02 05:38:30,492 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps_edit.xml 
+2026-12-02 05:38:30,502 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/triton_reports.xml 
+2026-12-02 05:38:30,520 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpl_views.xml 
+2026-12-02 05:38:30,541 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpmk_views.xml 
+2026-12-02 05:38:30,559 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/academic_fixture_views.xml 
+2026-12-02 05:38:30,597 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_komponen_views.xml 
+2026-12-02 05:38:30,616 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_rps_views.xml 
+2026-12-02 05:38:30,674 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_tahunajaran_views.xml 
+2026-12-02 05:38:30,691 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_penawaran_views.xml 
+2026-12-02 05:38:30,713 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/weight_monitor_views.xml 
+2026-12-02 05:38:30,737 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_krs_views.xml 
+2026-12-02 05:38:30,757 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_views.xml 
+2026-12-02 05:38:30,776 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_mk_views.xml 
+2026-12-02 05:38:30,789 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_cpmk_views.xml 
+2026-12-02 05:38:30,803 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_cpl_views.xml 
+2026-12-02 05:38:30,817 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/report_khs_views.xml 
+2026-12-02 05:38:30,838 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/report_summary_views.xml 
+2026-12-02 05:38:30,913 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/menus.xml 
+2026-12-02 05:38:30,981 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/import_export_views.xml 
+2026-12-02 05:38:31,086 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_01_fakultas_prodi.xml 
+2026-12-02 05:38:31,114 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_02_tahun_ajaran_rombels.xml 
+2026-12-02 05:38:31,238 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_05_komponen_bobot.xml 
+2026-12-02 05:38:31,269 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_12_academic_fixture.xml 
+2026-12-02 05:38:31,272 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/audit_cron.xml 
+2026-12-02 05:38:31,309 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Starting demo cohort bootstrap. 
+2026-12-02 05:40:17,467 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Demo cohort bootstrap completed in 106.2s. 
+2026-12-02 05:40:17,468 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Starting curriculum import. 
+2026-12-02 05:40:33,243 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Curriculum import completed in 15.8s. 
+2026-12-02 05:40:33,254 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Starting academic history and grade generation. 
+2026-12-02 05:41:40,885 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 240 students. 
+2026-12-02 05:41:41,877 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1920 student-period records. 
+2026-12-02 05:42:05,021 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Academic history and grade generation completed in 91.8s. 
+2026-12-02 05:42:05,023 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.fixture_seeder: [Academic Fixture] Initial academic demo seed complete for 240 cohort students in 213.7s. 
+2026-12-02 05:42:41,625 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module erpobe loaded in 254.19s, 141470 queries (+141471 other) 
+2026-12-02 05:42:41,626 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module website_mail (42/43) 
+2026-12-02 05:42:41,655 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module website_mail: creating or updating database tables 
+2026-12-02 05:42:41,692 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website_mail/views/website_mail_templates.xml 
+2026-12-02 05:42:41,733 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module website_mail loaded in 0.11s, 31 queries (+31 other) 
+2026-12-02 05:42:41,733 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module website_sms (43/43) 
+2026-12-02 05:42:41,741 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: module website_sms: creating or updating database tables 
+2026-12-02 05:42:41,766 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading website_sms/views/website_visitor_views.xml 
+2026-12-02 05:42:41,822 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module website_sms loaded in 0.09s, 68 queries (+68 other) 
+2026-12-02 05:42:41,822 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 43 modules loaded in 268.17s, 162343 queries (+162345 extra) 
+2026-12-02 05:42:42,264 2366 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Modules loaded. 
+2026-12-02 05:42:42,281 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry changed, signaling through the database 
+2026-12-02 05:42:42,283 2366 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry loaded in 269.600s 
+2026-12-02 05:42:42,284 2366 INFO erpobe_test_blackbox_20261202 odoo.service.server: Starting post tests 
+2026-12-02 05:42:42,295 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_academic_assistant: Starting TestAcademicAssistantIntent.test_context_and_unknown_questions ... 
+2026-12-02 05:42:42,309 2366 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 23 checked, 0 removed 
+2026-12-02 05:42:42,310 2366 INFO erpobe_test_blackbox_20261202 odoo.service.server: 1 post-tests in 0.03s, 4 queries 
+2026-12-02 05:42:42,311 2366 INFO erpobe_test_blackbox_20261202 odoo.tests.stats: erpobe: 3 tests 0.02s 4 queries 
+2026-12-02 05:42:42,311 2366 INFO erpobe_test_blackbox_20261202 odoo.tests.result: 0 failed, 0 error(s) of 1 tests when loading database 'erpobe_test_blackbox_20261202' 
+2026-12-02 05:42:42,311 2366 INFO erpobe_test_blackbox_20261202 odoo.service.server: Initiating shutdown 
+2026-12-02 05:42:42,311 2366 INFO erpobe_test_blackbox_20261202 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 05:42:42,466 2366 INFO erpobe_test_blackbox_20261202 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

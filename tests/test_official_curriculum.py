@@ -551,7 +551,13 @@ class TestErpObeOfficialCurriculum(TransactionCase):
             batches.append(tuple(student_ids))
             return original_generate(report_model, student_ids)
 
-        def skip_grade_changes(importer, force=False, affected_student_ids=None):
+        def skip_grade_changes(
+            importer,
+            force=False,
+            affected_student_ids=None,
+            seed=None,
+            student_ids=None,
+        ):
             return 0
 
         with (

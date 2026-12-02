@@ -1,0 +1,179 @@
+2026-12-02 05:55:36,351 7902 INFO ? odoo: Odoo version 19.0 
+2026-12-02 05:55:36,352 7902 INFO ? odoo: Using configuration file at /home/sesa/.odoorc 
+2026-12-02 05:55:36,352 7902 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 05:55:36,352 7902 INFO ? odoo: database: default@default:default 
+2026-12-02 05:55:36,617 7902 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8071 
+2026-12-02 05:55:36,630 7902 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 1 modules... 
+2026-12-02 05:55:36,634 7902 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 05:55:36,647 7902 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 43 modules... 
+2026-12-02 05:55:36,952 7902 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:55:37,050 7902 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 43 modules loaded in 0.40s, 0 queries (+0 extra) 
+2026-12-02 05:55:37,143 7902 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Modules loaded. 
+2026-12-02 05:55:37,178 7902 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry loaded in 0.560s 
+2026-12-02 05:55:38,866 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:55:39,115 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:39] "GET /web/login HTTP/1.1" 200 - 84 0.036 0.217
+2026-12-02 05:55:42,668 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:42] "GET /web/login HTTP/1.1" 200 - 5 0.003 0.012
+2026-12-02 05:55:42,722 7902 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:42] "GET /web/static/src/libs/fontawesome/fonts/fontawesome-webfont.woff2?v=4.7.0 HTTP/1.1" 200 - 0 0.000 0.002
+2026-12-02 05:55:42,734 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/15fb5a3/web.assets_frontend.min.css, copying from /web/assets/15fb5a3/web.assets_frontend.min.css 
+2026-12-02 05:55:42,746 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/028fce3/web.assets_frontend_minimal.min.js, copying from /web/assets/028fce3/web.assets_frontend_minimal.min.js 
+2026-12-02 05:55:42,765 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:42] "GET /web/assets/1/028fce3/web.assets_frontend_minimal.min.js HTTP/1.1" 200 - 10 0.008 0.024
+2026-12-02 05:55:42,766 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:42] "GET /web/assets/1/15fb5a3/web.assets_frontend.min.css HTTP/1.1" 200 - 13 0.024 0.015
+2026-12-02 05:55:42,917 7902 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:42] "GET /erpobe/static/src/img/logo_triton.png HTTP/1.1" 200 - 0 0.000 0.002
+2026-12-02 05:55:43,075 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/6b49c1e/web.assets_frontend_lazy.min.js, copying from /web/assets/6b49c1e/web.assets_frontend_lazy.min.js 
+2026-12-02 05:55:43,078 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:43] "GET /web/image/website/1/favicon?unique=aa3bf09 HTTP/1.1" 200 - 6 0.008 0.006
+2026-12-02 05:55:43,090 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:43] "GET /web/assets/1/6b49c1e/web.assets_frontend_lazy.min.js HTTP/1.1" 200 - 10 0.005 0.021
+2026-12-02 05:55:43,188 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:55:43] "GET /website/translations?hash=&lang=en_US HTTP/1.1" 200 - 2 0.001 0.003
+2026-12-02 05:56:35,720 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:56:35] "GET /web/login HTTP/1.1" 200 - 5 0.003 0.009
+2026-12-02 05:56:51,098 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login failed for login:mhs.ti.2022.001 from 127.0.0.1 
+2026-12-02 05:56:51,107 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:56:51] "POST /web/login HTTP/1.1" 200 - 13 0.006 0.336
+2026-12-02 05:57:08,386 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:mhs.ti.2022.001 from 127.0.0.1 
+2026-12-02 05:57:08,405 7902 INFO erpobe_test_blackbox_20261202 odoo.registry: Caches invalidated, signaling through the database: ['default'] 
+2026-12-02 05:57:08,407 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "POST /web/login HTTP/1.1" 303 - 38 0.016 0.345
+2026-12-02 05:57:08,418 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_device: User 51 inserts device log (I-xWZo7x1rlmY3tObcEkQi7nIXEbYmlSGME4RLyrLN) 
+2026-12-02 05:57:08,422 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "GET /my HTTP/1.1" 303 - 10 0.004 0.006
+2026-12-02 05:57:08,578 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "GET /my/triton HTTP/1.1" 200 - 38 0.021 0.129
+2026-12-02 05:57:08,770 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "GET /website/translations?hash=5e99848f90fa67792c17379f95fcc4978e7a372d&lang=en_US HTTP/1.1" 200 - 1 0.002 0.003
+2026-12-02 05:57:08,781 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "GET /web/bundle/web.chartjs_lib?lang=en_US&website_id=1 HTTP/1.1" 200 - 8 0.005 0.007
+2026-12-02 05:57:08,794 7902 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/bc3505c/web.chartjs_lib.min.js, copying from /web/assets/bc3505c/web.chartjs_lib.min.js 
+2026-12-02 05:57:08,801 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:08] "GET /web/assets/1/bc3505c/web.chartjs_lib.min.js HTTP/1.1" 200 - 11 0.003 0.009
+2026-12-02 05:57:16,681 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:16] "GET /web/session/logout?redirect=/ HTTP/1.1" 303 - 8 0.002 0.008
+2026-12-02 05:57:18,338 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:18] "GET / HTTP/1.1" 200 - 1732 0.353 1.299
+2026-12-02 05:57:29,379 7902 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:57:29,379 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:29] "GET /my/triton HTTP/1.1" 303 - 1 0.001 0.002
+2026-12-02 05:57:29,392 7902 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:57:29] "GET /web/login?redirect=/my/triton? HTTP/1.1" 200 - 5 0.002 0.007
+2026-12-02 05:57:54,427 7902 INFO erpobe_test_blackbox_20261202 odoo.service.server: Initiating shutdown 
+2026-12-02 05:57:54,427 7902 INFO erpobe_test_blackbox_20261202 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 05:57:54,924 7902 INFO erpobe_test_blackbox_20261202 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 2 connections  
+2026-12-02 05:58:10,292 8551 INFO ? odoo: Odoo version 19.0 
+2026-12-02 05:58:10,292 8551 INFO ? odoo: Using configuration file at /home/sesa/.odoorc 
+2026-12-02 05:58:10,292 8551 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 05:58:10,293 8551 INFO ? odoo: database: default@default:default 
+2026-12-02 05:58:10,541 8551 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8071 
+2026-12-02 05:58:10,553 8551 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 1 modules... 
+2026-12-02 05:58:10,556 8551 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 05:58:10,568 8551 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 43 modules... 
+2026-12-02 05:58:10,854 8551 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:58:10,949 8551 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 43 modules loaded in 0.38s, 0 queries (+0 extra) 
+2026-12-02 05:58:11,043 8551 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Modules loaded. 
+2026-12-02 05:58:11,075 8551 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry loaded in 0.534s 
+2026-12-02 05:58:19,427 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:58:19,676 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:19] "GET /web/login HTTP/1.1" 200 - 84 0.034 0.219
+2026-12-02 05:58:40,758 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:mhs.ti.2022.001 from 127.0.0.1 
+2026-12-02 05:58:40,771 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:40] "POST /web/login HTTP/1.1" 303 - 25 0.011 0.339
+2026-12-02 05:58:40,779 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_device: User 51 inserts device log (-KgZ_f2xLu1K-mb0wxkqAgY3pQlEkSZezHeyODbuJi) 
+2026-12-02 05:58:40,928 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:40] "GET /my/triton HTTP/1.1" 200 - 42 0.023 0.129
+2026-12-02 05:58:41,003 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:41] "GET /website/translations?hash=&lang=en_US HTTP/1.1" 200 - 2 0.001 0.003
+2026-12-02 05:58:41,019 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:41] "GET /web/bundle/web.chartjs_lib?lang=en_US&website_id=1 HTTP/1.1" 200 - 7 0.003 0.006
+2026-12-02 05:58:48,396 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:48] "GET /web/session/logout?redirect=/web/login HTTP/1.1" 303 - 8 0.004 0.008
+2026-12-02 05:58:48,409 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:58:48] "GET /web/login HTTP/1.1" 200 - 5 0.002 0.007
+2026-12-02 05:59:04,819 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:mhs.ti.2022.001 from 127.0.0.1 
+2026-12-02 05:59:04,825 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:04] "POST /web/login HTTP/1.1" 303 - 17 0.005 0.330
+2026-12-02 05:59:04,832 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_device: User 51 inserts device log (TF1efQzi0u30XAwLqUNcfWjNMb0D751tXyy7dt4NS3) 
+2026-12-02 05:59:04,835 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:04] "GET /my HTTP/1.1" 303 - 2 0.001 0.004
+2026-12-02 05:59:04,859 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:04] "GET /my/triton HTTP/1.1" 200 - 22 0.006 0.015
+2026-12-02 05:59:04,929 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:04] "GET /web/bundle/web.chartjs_lib?lang=en_US&website_id=1 HTTP/1.1" 200 - 1 0.000 0.002
+2026-12-02 05:59:09,791 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/bin/wkhtmltopdf 
+2026-12-02 05:59:09,814 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/bin/wkhtmltoimage 
+2026-12-02 05:59:10,081 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1/5c32fe4/web.report_assets_pdf.autoprefixed.min.css (id:544) 
+2026-12-02 05:59:10,122 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/assets/1/5c32fe4/web.report_assets_pdf.autoprefixed.min.css HTTP/1.1" 200 - 14 0.012 0.052
+2026-12-02 05:59:10,627 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1/eaab66c/web.report_assets_common.autoprefixed.min.css (id:545) 
+2026-12-02 05:59:10,648 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/assets/1/eaab66c/web.report_assets_common.autoprefixed.min.css HTTP/1.1" 200 - 11 0.016 0.575
+2026-12-02 05:59:10,681 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/static/fonts/lato/Lato-Bol-webfont.woff HTTP/1.1" 200 - 0 0.000 0.003
+2026-12-02 05:59:10,682 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/static/fonts/lato/Lato-Hai-webfont.woff HTTP/1.1" 200 - 0 0.000 0.005
+2026-12-02 05:59:10,682 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/static/fonts/lato/Lato-Reg-webfont.woff HTTP/1.1" 200 - 0 0.000 0.005
+2026-12-02 05:59:10,683 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/static/fonts/lato/Lato-Bla-webfont.woff HTTP/1.1" 200 - 0 0.000 0.004
+2026-12-02 05:59:10,684 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:10] "GET /web/static/fonts/lato/Lato-Lig-webfont.woff HTTP/1.1" 200 - 0 0.000 0.006
+2026-12-02 05:59:11,946 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_actions_report: The PDF report has been generated for model: erpobe.report.khs, records [1]. 
+2026-12-02 05:59:11,952 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:11] "GET /report/pdf/erpobe.action_report_khs/1 HTTP/1.1" 200 - 99 0.036 2.130
+2026-12-02 05:59:11,986 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:11] "GET /favicon.ico HTTP/1.1" 301 - 2 0.001 0.005
+2026-12-02 05:59:21,728 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/assets/1/5c32fe4/web.report_assets_pdf.autoprefixed.min.css HTTP/1.1" 200 - 4 0.003 0.004
+2026-12-02 05:59:21,728 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/assets/1/eaab66c/web.report_assets_common.autoprefixed.min.css HTTP/1.1" 200 - 4 0.002 0.005
+2026-12-02 05:59:21,759 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/static/fonts/lato/Lato-Reg-webfont.woff HTTP/1.1" 200 - 0 0.000 0.002
+2026-12-02 05:59:21,760 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/static/fonts/lato/Lato-Hai-webfont.woff HTTP/1.1" 200 - 0 0.000 0.002
+2026-12-02 05:59:21,762 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/static/fonts/lato/Lato-Lig-webfont.woff HTTP/1.1" 200 - 0 0.000 0.004
+2026-12-02 05:59:21,762 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/static/fonts/lato/Lato-Bol-webfont.woff HTTP/1.1" 200 - 0 0.000 0.003
+2026-12-02 05:59:21,762 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:21] "GET /web/static/fonts/lato/Lato-Bla-webfont.woff HTTP/1.1" 200 - 0 0.000 0.005
+2026-12-02 05:59:23,026 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_actions_report: The PDF report has been generated for model: erpobe.report.khs, records [1]. 
+2026-12-02 05:59:23,029 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:23] "GET /report/pdf/erpobe.action_report_khs/1 HTTP/1.1" 200 - 45 0.012 1.376
+2026-12-02 05:59:44,652 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/assets/1/5c32fe4/web.report_assets_pdf.autoprefixed.min.css HTTP/1.1" 200 - 4 0.002 0.004
+2026-12-02 05:59:44,652 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/assets/1/eaab66c/web.report_assets_common.autoprefixed.min.css HTTP/1.1" 200 - 4 0.003 0.004
+2026-12-02 05:59:44,681 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/static/fonts/lato/Lato-Bol-webfont.woff HTTP/1.1" 200 - 0 0.000 0.003
+2026-12-02 05:59:44,681 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/static/fonts/lato/Lato-Reg-webfont.woff HTTP/1.1" 200 - 0 0.000 0.004
+2026-12-02 05:59:44,683 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/static/fonts/lato/Lato-Lig-webfont.woff HTTP/1.1" 200 - 0 0.000 0.004
+2026-12-02 05:59:44,684 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/static/fonts/lato/Lato-Hai-webfont.woff HTTP/1.1" 200 - 0 0.000 0.003
+2026-12-02 05:59:44,685 8551 INFO ? werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:44] "GET /web/static/fonts/lato/Lato-Bla-webfont.woff HTTP/1.1" 200 - 0 0.000 0.002
+2026-12-02 05:59:45,938 8551 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_actions_report: The PDF report has been generated for model: erpobe.report.khs, records [1]. 
+2026-12-02 05:59:45,941 8551 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:59:45] "GET /report/pdf/erpobe.action_report_khs/1 HTTP/1.1" 200 - 45 0.017 1.364
+2026-12-02 05:59:59,077 8551 INFO erpobe_test_blackbox_20261202 odoo.service.server: Initiating shutdown 
+2026-12-02 05:59:59,078 8551 INFO erpobe_test_blackbox_20261202 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 05:59:59,205 8551 INFO erpobe_test_blackbox_20261202 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 3 connections  

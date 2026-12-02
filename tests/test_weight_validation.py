@@ -95,6 +95,42 @@ class TestErpObeWeightValidation(TransactionCase):
         self.assertEqual(_weight_status(99.99)[0], "complete")
         self.assertEqual(_weight_status(100.011)[0], "over")
 
+    def test_rps_finalization_observes_decimal_tolerance(self):
+        for index, total in enumerate((99.99, 100.01, 100.011), start=1):
+            with self.subTest(total=total):
+                course = self._create_course_with_cpmks(1, f"TOL{index}")
+                components = self.Component.create(
+                    [
+                        {
+                            "name": f"Komponen Toleransi {index}-{part}",
+                            "tipe": "assignment",
+                        }
+                        for part in range(1, 3)
+                    ]
+                )
+                rps = self._create_rps(components=components, course=course)
+                snapshots = rps.rps_komponen_ids.sorted("id")
+                for snapshot, weight in zip(snapshots, (50.0, total - 50.0)):
+                    snapshot.write({"bobot": weight})
+                    snapshot.allocation_ids.write(
+                        {"bobot_komponen_cpmk": 100.0}
+                    )
+                rps.action_mark_for_review()
+
+                if total == 100.011:
+                    with self.assertRaises(UserError):
+                        rps.action_finalize()
+                    component_total = next(
+                        group
+                        for group in self.Validator.get_rps_summary(rps)
+                        if group["relation"] == "rps_component_total"
+                    )
+                    self.assertEqual(component_total["status"], "over")
+                    self.assertAlmostEqual(component_total["total"], total)
+                else:
+                    rps.action_finalize()
+                    self.assertEqual(rps.status, "final")
+
     def test_percent_distribution_handles_one_two_and_three_cpmks(self):
         self.assertEqual(_distribute_percent(100, 1), [100.0])
         self.assertEqual(_distribute_percent(100, 2), [50.0, 50.0])
@@ -202,8 +238,12 @@ class TestErpObeWeightValidation(TransactionCase):
         rps = self._create_rps()
         summary = self.Validator.get_rps_summary(rps)
         self.assertEqual(
-            {group["status"] for group in summary},
-            {"under"},
+            {group["relation"]: group["status"] for group in summary},
+            {
+                "cpmk_mk": "complete",
+                "rps_component_total": "under",
+                "rps_component_cpmk": "under",
+            },
         )
         self.assertEqual(rps.weight_status, "incomplete")
         rps.rps_komponen_ids.write({"bobot": 100.0})

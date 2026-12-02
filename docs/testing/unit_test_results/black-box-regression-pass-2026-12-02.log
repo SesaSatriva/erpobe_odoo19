@@ -1,0 +1,568 @@
+2026-12-02 05:50:07,449 5170 INFO ? odoo: Odoo version 19.0 
+2026-12-02 05:50:07,449 5170 INFO ? odoo: Using configuration file at /home/sesa/.odoorc 
+2026-12-02 05:50:07,449 5170 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 05:50:07,449 5170 INFO ? odoo: database: sesa@default:default 
+2026-12-02 05:50:07,698 5170 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8071 
+2026-12-02 05:50:07,715 5170 INFO erpobe_test_blackbox_20261202 odoo.tests.common: Importing test framework 
+2026-12-02 05:50:07,734 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 1 modules... 
+2026-12-02 05:50:07,738 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 05:50:07,761 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: updating modules list 
+2026-12-02 05:50:07,763 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 05:50:08,547 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 05:50:08,547 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 05:50:09,229 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-02 05:50:09,256 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading 43 modules... 
+2026-12-02 05:50:09,589 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Loading module erpobe (41/43) 
+2026-12-02 05:50:09,671 5170 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:50:09,828 5170 INFO erpobe_test_blackbox_20261202 odoo.registry: module erpobe: creating or updating database tables 
+2026-12-02 05:50:10,116 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/groups.xml 
+2026-12-02 05:50:10,219 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/ir.model.access.csv 
+2026-12-02 05:50:10,363 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/security/rules.xml 
+2026-12-02 05:50:10,932 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/audit_log_views.xml 
+2026-12-02 05:50:10,988 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_fakultas_views.xml 
+2026-12-02 05:50:11,020 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_prodi_views.xml 
+2026-12-02 05:50:11,051 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_user_views.xml 
+2026-12-02 05:50:11,115 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/triton_settings_views.xml 
+2026-12-02 05:50:11,148 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_akademik_views.xml 
+2026-12-02 05:50:11,185 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_angkatan_view_views.xml 
+2026-12-02 05:50:11,200 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/master_grade_views.xml 
+2026-12-02 05:50:11,220 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/website_navigation.xml 
+2026-12-02 05:50:11,241 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/portal_navigation.xml 
+2026-12-02 05:50:11,249 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/login_branding.xml 
+2026-12-02 05:50:11,271 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/components/list_management.xml 
+2026-12-02 05:50:11,278 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_about.xml 
+2026-12-02 05:50:11,284 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_comparison.xml 
+2026-12-02 05:50:11,294 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_contact.xml 
+2026-12-02 05:50:11,300 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_detail.xml 
+2026-12-02 05:50:11,308 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_list.xml 
+2026-12-02 05:50:11,316 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faq.xml 
+2026-12-02 05:50:11,324 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_guide.xml 
+2026-12-02 05:50:11,332 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_home.xml 
+2026-12-02 05:50:11,339 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_methodology.xml 
+2026-12-02 05:50:11,346 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_person_profile.xml 
+2026-12-02 05:50:11,353 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_privacy.xml 
+2026-12-02 05:50:11,359 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_program_detail.xml 
+2026-12-02 05:50:11,367 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_search.xml 
+2026-12-02 05:50:11,375 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_tracking.xml 
+2026-12-02 05:50:11,382 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_dashboard.xml 
+2026-12-02 05:50:11,392 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_profile.xml 
+2026-12-02 05:50:11,400 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_courses.xml 
+2026-12-02 05:50:11,427 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_cpl.xml 
+2026-12-02 05:50:11,441 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_khs.xml 
+2026-12-02 05:50:11,448 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_krs.xml 
+2026-12-02 05:50:11,455 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_advising.xml 
+2026-12-02 05:50:11,461 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_analysis.xml 
+2026-12-02 05:50:11,493 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_classes.xml 
+2026-12-02 05:50:11,501 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_grades.xml 
+2026-12-02 05:50:11,514 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps.xml 
+2026-12-02 05:50:11,529 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps_edit.xml 
+2026-12-02 05:50:11,537 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/triton_reports.xml 
+2026-12-02 05:50:11,553 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpl_views.xml 
+2026-12-02 05:50:11,575 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpmk_views.xml 
+2026-12-02 05:50:11,595 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/academic_fixture_views.xml 
+2026-12-02 05:50:11,634 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_komponen_views.xml 
+2026-12-02 05:50:11,653 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_rps_views.xml 
+2026-12-02 05:50:11,716 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_tahunajaran_views.xml 
+2026-12-02 05:50:11,734 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_penawaran_views.xml 
+2026-12-02 05:50:11,753 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/weight_monitor_views.xml 
+2026-12-02 05:50:11,776 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/akademik_krs_views.xml 
+2026-12-02 05:50:11,796 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_views.xml 
+2026-12-02 05:50:11,814 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_mk_views.xml 
+2026-12-02 05:50:11,832 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_cpmk_views.xml 
+2026-12-02 05:50:11,848 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/grade_cpl_views.xml 
+2026-12-02 05:50:11,864 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/report_khs_views.xml 
+2026-12-02 05:50:11,889 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/report_summary_views.xml 
+2026-12-02 05:50:11,977 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/menus.xml 
+2026-12-02 05:50:12,056 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/views/import_export_views.xml 
+2026-12-02 05:50:12,204 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_01_fakultas_prodi.xml 
+2026-12-02 05:50:12,209 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_02_tahun_ajaran_rombels.xml 
+2026-12-02 05:50:12,228 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_05_komponen_bobot.xml 
+2026-12-02 05:50:12,234 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/fixture_12_academic_fixture.xml 
+2026-12-02 05:50:12,237 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: loading erpobe/data/audit_cron.xml 
+2026-12-02 05:50:12,515 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_archive_restore_and_recent_dashboard ... 
+2026-12-02 05:50:12,549 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_authentication_success_and_failed ... 
+2026-12-02 05:50:12,645 5170 WARNING erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: _check_credentials without 'interactive' env key, assuming interactive login.                     Check calls and overrides to ensure the 'interactive' key is properly set in                     all _check_credentials environments 
+2026-12-02 05:50:12,648 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:audit.login@example.test from n/a 
+2026-12-02 05:50:12,672 5170 WARNING erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: _check_credentials without 'interactive' env key, assuming interactive login.                     Check calls and overrides to ensure the 'interactive' key is properly set in                     all _check_credentials environments 
+2026-12-02 05:50:12,673 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login failed for login:audit.login@example.test from n/a 
+2026-12-02 05:50:12,690 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_create_update_delete_and_sudo_actor ... 
+2026-12-02 05:50:12,737 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.master.fakultas records with IDs: [51] 
+2026-12-02 05:50:12,743 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_masking_and_immutability ... 
+2026-12-02 05:50:12,755 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_report_and_retention_monitoring ... 
+2026-12-02 05:50:12,862 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.audit.log records with IDs: [1540] 
+2026-12-02 05:50:12,865 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.audit.log records with IDs: [1541] 
+2026-12-02 05:50:12,866 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_role_security_for_audit_log ... 
+2026-12-02 05:50:13,110 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 397, model: erpobe.audit.log 
+2026-12-02 05:50:13,116 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 398, model: erpobe.audit.log 
+2026-12-02 05:50:13,119 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 399, model: erpobe.audit.log 
+2026-12-02 05:50:13,122 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 400, model: erpobe.audit.log 
+2026-12-02 05:50:13,126 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 3, model: erpobe.audit.log 
+2026-12-02 05:50:13,129 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_rollback_does_not_persist_log ... 
+2026-12-02 05:50:13,142 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_sudo_preserves_actor_context ... 
+2026-12-02 05:50:13,157 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_unchanged_update_not_logged ... 
+2026-12-02 05:50:13,170 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_audit_log: Starting TestErpObeAuditLog.test_update_and_delete_roll_back_with_savepoint ... 
+2026-12-02 05:50:13,191 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.master.fakultas records with IDs: [55] 
+2026-12-02 05:50:13,275 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 4 checked, 4 removed 
+2026-12-02 05:50:13,280 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Module erpobe loaded in 3.69s (incl. 0.93s test), 4456 queries (+1053 test, +4456 other) 
+2026-12-02 05:50:13,282 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: 43 modules loaded in 4.03s, 4456 queries (+5509 extra) 
+2026-12-02 05:50:13,713 5170 INFO erpobe_test_blackbox_20261202 odoo.modules.loading: Modules loaded. 
+2026-12-02 05:50:13,724 5170 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry changed, signaling through the database 
+2026-12-02 05:50:13,725 5170 INFO erpobe_test_blackbox_20261202 odoo.registry: Registry loaded in 6.026s 
+2026-12-02 05:50:13,725 5170 INFO erpobe_test_blackbox_20261202 odoo.service.server: Starting post tests 
+2026-12-02 05:50:13,727 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_qweb: Pregenerating assets bundles 
+2026-12-02 05:50:14,574 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_qweb: JS Assets bundles generated in 0.6815125942230225 seconds 
+2026-12-02 05:50:14,874 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_qweb: CSS Assets bundles generated in 0.30031538009643555 seconds 
+2026-12-02 05:50:15,381 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_admin_cannot_create_or_move_out_of_scope ... 
+2026-12-02 05:50:15,398 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: create on record ids: [312], uid: 405, model: erpobe.master.matakuliah 
+2026-12-02 05:50:15,407 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_admin_superadmin_group_regression ... 
+2026-12-02 05:50:15,536 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_all_prodi_scope_rules_resolve ... 
+2026-12-02 05:50:15,691 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_consolidated_faculty_constraints_keep_accepting_and_rejecting ... 
+2026-12-02 05:50:15,775 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_dosen_prodi_change_synchronizes_user_scope ... 
+2026-12-02 05:50:15,866 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_duplicate_identifiers_and_angkatan_validation ... 
+2026-12-02 05:50:15,890 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_email_is_required_for_profile_login ... 
+2026-12-02 05:50:15,919 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_faculty_relationship_validation_and_recompute ... 
+2026-12-02 05:50:15,950 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_fakultas_access_rights_and_delete_restrict ... 
+2026-12-02 05:50:15,974 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #407 deleted erpobe.master.fakultas records with IDs: [58] 
+2026-12-02 05:50:15,991 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: create on record ids: [59], uid: 405, model: erpobe.master.fakultas 
+2026-12-02 05:50:16,002 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: create, uid: 401, model: erpobe.master.fakultas 
+2026-12-02 05:50:16,011 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: create, uid: 403, model: erpobe.master.fakultas 
+2026-12-02 05:50:16,027 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_models_are_consolidated_and_faculty_relations_are_consistent ... 
+2026-12-02 05:50:16,076 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: ====================================================================== 
+2026-12-02 05:50:16,076 5170 ERROR erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: FAIL: TestErpObeFacultyScope.test_models_are_consolidated_and_faculty_relations_are_consistent
+Traceback (most recent call last):
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/tests/test_faculty_scope.py", line 492, in test_models_are_consolidated_and_faculty_relations_are_consistent
+    self.assertIn(
+AssertionError: 'erpobe.report.khs.komponen' not found in {'erpobe.master.prodi': 'erpobe.master.fakultas.prodi_ids', 'erpobe.akademik.kurikulum': 'erpobe.master.fakultas.kurikulum_ids', 'erpobe.akademik.metode.pembelajaran': 'erpobe.master.fakultas.metode_pembelajaran_ids', 'erpobe.akademik.referensi': 'erpobe.master.fakultas.referensi_akademik_ids', 'erpobe.master.mahasiswa': 'erpobe.master.fakultas.mahasiswa_ids', 'erpobe.master.matakuliah': 'erpobe.master.fakultas.matakuliah_ids', 'erpobe.master.rombel': 'erpobe.master.fakultas.rombel_ids', 'erpobe.akademik.cpl': 'erpobe.master.fakultas.akademik_cpl_ids', 'erpobe.akademik.cpl.mk.cpmk': 'erpobe.master.fakultas.cpl_cpmk_ids', 'erpobe.akademik.mk.cpl': 'erpobe.master.fakultas.mk_cpl_ids', 'erpobe.akademik.cpmk': 'erpobe.master.fakultas.cpmk_ids', 'erpobe.akademik.krs': 'erpobe.master.fakultas.krs_ids', 'erpobe.akademik.krs.line': 'erpobe.master.fakultas.krs_line_ids', 'erpobe.akademik.penawaran.line': 'erpobe.master.fakultas.penawaran_line_ids', 'erpobe.akademik.penawaran': 'erpobe.master.fakultas.penawaran_ids', 'erpobe.akademik.rps': 'erpobe.master.fakultas.rps_ids', 'erpobe.akademik.kegiatan.perkuliahan': 'erpobe.master.fakultas.kegiatan_perkuliahan_ids', 'erpobe.akademik.rubrik.penilaian': 'erpobe.master.fakultas.rubrik_penilaian_ids', 'erpobe.akademik.kriteria': 'erpobe.master.fakultas.kriteria_ids', 'erpobe.bobot.cpmk.mk': 'erpobe.master.fakultas.bobot_cpmk_mk_ids', 'erpobe.bobot.komponen.cpmk': 'erpobe.master.fakultas.bobot_komponen_cpmk_ids', 'erpobe.input.nilai': 'erpobe.master.fakultas.input_nilai_ids', 'erpobe.grade.komponen': 'erpobe.master.fakultas.grade_komponen_ids', 'erpobe.grade.cpmk': 'erpobe.master.fakultas.grade_cpmk_ids', 'erpobe.cpmk.rombel': 'erpobe.master.fakultas.cpmk_rombel_ids', 'erpobe.cpmk.angkatan': 'erpobe.master.fakultas.cpmk_angkatan_ids', 'erpobe.grade.cpl': 'erpobe.master.fakultas.grade_cpl_ids', 'erpobe.grade.cpl.rombel': 'erpobe.master.fakultas.grade_cpl_rombel_ids', 'erpobe.grade.cpl.angkatan': 'erpobe.master.fakultas.grade_cpl_angkatan_ids', 'erpobe.grade.mk': 'erpobe.master.fakultas.grade_mk_ids', 'erpobe.grade.mk.rombel': 'erpobe.master.fakultas.grade_mk_rombel_ids', 'erpobe.grade.mk.angkatan': 'erpobe.master.fakultas.grade_mk_angkatan_ids', 'erpobe.report.khs': 'erpobe.master.fakultas.report_khs_ids', 'erpobe.report.khs.mk': 'erpobe.master.fakultas.report_khs_mk_ids', 'erpobe.report.khs.cpmk': 'erpobe.master.fakultas.report_khs_cpmk_ids', 'erpobe.report.khs.cpl': 'erpobe.master.fakultas.report_khs_cpl_ids', 'erpobe.summary.mk': 'erpobe.master.fakultas.summary_mk_ids', 'erpobe.summary.cpmk': 'erpobe.master.fakultas.summary_cpmk_ids', 'erpobe.summary.cpl': 'erpobe.master.fakultas.summary_cpl_ids', 'erpobe.summary.komponen': 'erpobe.master.fakultas.summary_komponen_ids'} : erpobe.report.khs.komponen belum memiliki relasi balik pada fakultas.
+ 
+2026-12-02 05:50:16,077 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_prodi_relations_and_delete_restrict ... 
+2026-12-02 05:50:16,104 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: read on record ids: [70], uid: 405, model: erpobe.akademik.cpl 
+2026-12-02 05:50:16,159 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_prodi_scope_and_superadmin_global_access ... 
+2026-12-02 05:50:16,184 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: read on record ids: [69], uid: 405, model: erpobe.master.dosen 
+2026-12-02 05:50:16,259 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_prodi_uniqueness_is_scoped_to_faculty ... 
+2026-12-02 05:50:16,272 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_profile_deletion_removes_user_and_partner ... 
+2026-12-02 05:50:16,358 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.master.dosen records with IDs: [72] 
+2026-12-02 05:50:16,477 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted res.users records with IDs: [411] 
+2026-12-02 05:50:16,488 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted mail.message records with IDs: [5092, 5091] 
+2026-12-02 05:50:16,501 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted res.partner records with IDs: [424] 
+2026-12-02 05:50:16,598 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.master.mahasiswa records with IDs: [291] 
+2026-12-02 05:50:16,674 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted res.users records with IDs: [412] 
+2026-12-02 05:50:16,682 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted mail.message records with IDs: [5094, 5093] 
+2026-12-02 05:50:16,689 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted res.partner records with IDs: [425] 
+2026-12-02 05:50:16,691 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_profile_user_creation_login_and_scope ... 
+2026-12-02 05:50:16,705 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:NIP-A from n/a 
+2026-12-02 05:50:16,708 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:dosen.a@example.test from n/a 
+2026-12-02 05:50:16,711 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:NIM-A from n/a 
+2026-12-02 05:50:16,713 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:mahasiswa.a@example.test from n/a 
+2026-12-02 05:50:16,718 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login failed for login:NIM-A from n/a 
+2026-12-02 05:50:16,721 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_rombel_action_creates_missing_profile_user ... 
+2026-12-02 05:50:16,822 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_system_user_is_not_restricted ... 
+2026-12-02 05:50:16,836 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_user_prodi_scope_field_is_protected ... 
+2026-12-02 05:50:16,870 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_faculty_scope: Starting TestErpObeFacultyScope.test_user_rule_and_profile_creation_remain_usable ... 
+2026-12-02 05:50:16,974 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 5 checked, 5 removed 
+2026-12-02 05:50:17,029 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_rps_versioning: Starting TestErpObeRpsVersioning.test_bulk_copy_requires_confirmation_and_previews_sources ... 
+2026-12-02 05:50:17,121 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_rps_versioning: Starting TestErpObeRpsVersioning.test_copy_is_independent_and_final_source_is_read_only ... 
+2026-12-02 05:50:17,215 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_rps_versioning: Starting TestErpObeRpsVersioning.test_finalization_requires_review_and_complete_weights ... 
+2026-12-02 05:50:17,269 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_rps_versioning: Starting TestErpObeRpsVersioning.test_new_offer_requires_a_new_rps_review ... 
+2026-12-02 05:50:17,295 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_rps_versioning: Starting TestErpObeRpsVersioning.test_rps_can_finalize_before_offer_link ... 
+2026-12-02 05:50:17,344 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-02 05:50:17,542 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_advisor_approval_and_rejection_require_submission ... 
+2026-12-02 05:50:17,564 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:17,571 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,594 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,624 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,728 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:17,733 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,752 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,794 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:17,806 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_bulk_krs_line_change_moves_students_between_offer_lines ... 
+2026-12-02 05:50:17,929 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 2 students. 
+2026-12-02 05:50:17,938 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:17,967 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:17,981 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_bulk_krs_line_create_links_each_student_to_offer_line ... 
+2026-12-02 05:50:18,105 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 2 students. 
+2026-12-02 05:50:18,113 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:18,127 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_cpl_and_ipk_are_calculated_from_weighted_grade_data ... 
+2026-12-02 05:50:18,212 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:18,217 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,236 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,257 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,283 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,299 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,319 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,409 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,465 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_khs_generation_batches_students_in_one_sync ... 
+2026-12-02 05:50:18,558 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 2 students. 
+2026-12-02 05:50:18,567 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:18,581 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_krs_line_reassignment_refreshes_previous_and_current_students ... 
+2026-12-02 05:50:18,693 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:18,698 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,722 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:18,726 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:18,739 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_krs_student_reassignment_refreshes_previous_and_current_students ... 
+2026-12-02 05:50:18,845 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 2 students. 
+2026-12-02 05:50:18,853 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:18,867 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_prerequisite_passes_with_passing_grade ... 
+2026-12-02 05:50:18,890 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:18,898 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,929 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:18,943 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_schedule_conflict_is_rejected ... 
+2026-12-02 05:50:18,981 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:18,987 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:19,006 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_sks_limit_is_enforced ... 
+2026-12-02 05:50:19,039 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:19,044 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:19,056 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_students_cannot_read_other_students_krs ... 
+2026-12-02 05:50:19,176 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:19,182 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:19,202 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:19,205 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:19,241 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_unavailable_grade_is_excluded_from_ipk_and_sks ... 
+2026-12-02 05:50:19,272 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:19,276 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:19,304 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:19,328 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:19,352 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:19,376 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 2 student-period records. 
+2026-12-02 05:50:19,408 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonKrsWorkflows.test_unsatisfied_prerequisite_is_rejected ... 
+2026-12-02 05:50:19,445 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-02 05:50:19,449 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_comparison_filters_are_validated_and_limited ... 
+2026-12-02 05:50:19,453 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:21,038 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:21] "GET /triton/api/perbandingan-cpl?jenis_cpl=sikap&semester=invalid&prodi_id=1&prodi_id=2&prodi_id=3&prodi_id=4&prodi_id=5&prodi_id=6&prodi_id=7 HTTP/1.1" 200 - 1712 0.318 1.268
+2026-12-02 05:50:22,606 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:22] "GET /triton/api/perbandingan-cpl?jenis_cpl=invalid HTTP/1.1" 200 - 1697 0.325 1.240
+2026-12-02 05:50:24,137 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /triton/api/perbandingan-cpl/detail?jenis_cpl=sikap HTTP/1.1" 200 - 1693 0.310 1.218
+2026-12-02 05:50:24,139 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_portal_routes_require_authentication ... 
+2026-12-02 05:50:24,142 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:24,166 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,166 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my HTTP/1.1" 303 - 18 0.004 0.021
+2026-12-02 05:50:24,169 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,169 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/home HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,172 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,172 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/triton HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,175 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,175 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/krs HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,178 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,178 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/khs HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,180 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,180 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/mata-kuliah HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,183 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,183 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/capaian-cpl HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,186 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,186 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/rps HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,189 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,189 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/kelas HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,191 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,192 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/perwalian HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,194 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,194 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/analisis HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,197 5170 INFO erpobe_test_blackbox_20261202 odoo.http: Session expired 
+2026-12-02 05:50:24,197 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /my/profil HTTP/1.1" 303 - 0 0.000 0.001
+2026-12-02 05:50:24,198 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_program_detail_data_tabs_render_with_website_layout ... 
+2026-12-02 05:50:24,201 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:24,468 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /prodi/1?tab=cpl HTTP/1.1" 200 - 103 0.030 0.238
+2026-12-02 05:50:24,485 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /prodi/1?tab=mata-kuliah HTTP/1.1" 200 - 16 0.004 0.011
+2026-12-02 05:50:24,500 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /prodi/1?tab=mata-kuliah&sort=course HTTP/1.1" 200 - 16 0.003 0.010
+2026-12-02 05:50:24,508 5170 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/expression.py:248: DeprecationWarning: Since 19.0, use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2852, in __call__
+    response = request._serve_db()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2329, in _serve_db
+    return service_model.retrying(serve_func, env=self.env)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/model.py", line 188, in retrying
+    result = func()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2379, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2501, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/home/sesa/odoo-dev/odoo19/odoo/addons/base/models/ir_http.py", line 353, in _dispatch
+    result = endpoint(**request.params)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 838, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/fakultas.py", line 105, in triton_prodi_detail
+    rps_records, data['pagination'] = self._list_page(
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 39, in _list_page
+    search_domain = expression.OR(
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/expression.py", line 248, in OR
+    warnings.warn("Since 19.0, use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:50:24,509 5170 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/expression.py:173: DeprecationWarning: Since 19.0, use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2852, in __call__
+    response = request._serve_db()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2329, in _serve_db
+    return service_model.retrying(serve_func, env=self.env)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/model.py", line 188, in retrying
+    result = func()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2379, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2501, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/home/sesa/odoo-dev/odoo19/odoo/addons/base/models/ir_http.py", line 353, in _dispatch
+    result = endpoint(**request.params)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 838, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/fakultas.py", line 105, in triton_prodi_detail
+    rps_records, data['pagination'] = self._list_page(
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 39, in _list_page
+    search_domain = expression.OR(
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/expression.py", line 249, in OR
+    return combine(OR_OPERATOR, [FALSE_LEAF], [TRUE_LEAF], domains)
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/expression.py", line 229, in combine
+    domain = normalize_domain(domain)
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/expression.py", line 173, in normalize_domain
+    warnings.warn("Since 19.0, use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:50:24,509 5170 WARNING erpobe_test_blackbox_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/expression.py:242: DeprecationWarning: Since 19.0, use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2852, in __call__
+    response = request._serve_db()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2329, in _serve_db
+    return service_model.retrying(serve_func, env=self.env)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/model.py", line 188, in retrying
+    result = func()
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2379, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2501, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/home/sesa/odoo-dev/odoo19/odoo/addons/base/models/ir_http.py", line 353, in _dispatch
+    result = endpoint(**request.params)
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 838, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/fakultas.py", line 105, in triton_prodi_detail
+    rps_records, data['pagination'] = self._list_page(
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 42, in _list_page
+    domain = expression.AND([domain, search_domain])
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/expression.py", line 242, in AND
+    warnings.warn("Since 19.0, use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 05:50:24,518 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:24] "GET /prodi/1?tab=mata-kuliah&q=Pendidikan HTTP/1.1" 200 - 16 0.004 0.012
+2026-12-02 05:50:24,520 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_public_routes_and_frontend_asset_respond ... 
+2026-12-02 05:50:24,522 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:26,315 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:26] "GET / HTTP/1.1" 200 - 1798 0.346 1.447
+2026-12-02 05:50:26,371 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:26] "GET /cari?q=obe HTTP/1.1" 200 - 23 0.011 0.042
+2026-12-02 05:50:26,428 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:26] "GET /fakultas HTTP/1.1" 200 - 28 0.014 0.041
+2026-12-02 05:50:28,043 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:28] "GET /perbandingan-cpl HTTP/1.1" 200 - 1719 0.329 1.285
+2026-12-02 05:50:29,553 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:29] "GET /triton/api/perbandingan-cpl HTTP/1.1" 200 - 1697 0.303 1.204
+2026-12-02 05:50:31,068 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:31] "GET /triton/api/perbandingan-cpl/detail?jenis_cpl=sikap HTTP/1.1" 200 - 1693 0.303 1.209
+2026-12-02 05:50:32,618 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:32] "GET /perbandingan-cpl.csv HTTP/1.1" 200 - 1697 0.320 1.228
+2026-12-02 05:50:32,943 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:32] "GET /tracking HTTP/1.1" 200 - 541 0.109 0.212
+2026-12-02 05:50:32,979 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:32] "GET /tentang HTTP/1.1" 200 - 19 0.010 0.024
+2026-12-02 05:50:33,018 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /panduan HTTP/1.1" 200 - 19 0.010 0.026
+2026-12-02 05:50:33,056 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /faq HTTP/1.1" 200 - 19 0.011 0.025
+2026-12-02 05:50:33,095 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /kontak HTTP/1.1" 200 - 19 0.011 0.026
+2026-12-02 05:50:33,133 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /privasi HTTP/1.1" 200 - 19 0.011 0.025
+2026-12-02 05:50:33,142 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /kebijakan-privasi HTTP/1.1" 200 - 4 0.001 0.006
+2026-12-02 05:50:33,179 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /metodologi HTTP/1.1" 200 - 19 0.010 0.024
+2026-12-02 05:50:33,186 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/15fb5a3/web.assets_frontend.min.css, copying from /web/assets/15fb5a3/web.assets_frontend.min.css 
+2026-12-02 05:50:33,207 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /web/assets/1/15fb5a3/web.assets_frontend.min.css HTTP/1.1" 200 - 11 0.016 0.010
+2026-12-02 05:50:33,218 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/028fce3/web.assets_frontend_minimal.min.js, copying from /web/assets/028fce3/web.assets_frontend_minimal.min.js 
+2026-12-02 05:50:33,222 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /web/assets/1/028fce3/web.assets_frontend_minimal.min.js HTTP/1.1" 200 - 8 0.002 0.005
+2026-12-02 05:50:33,229 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.assetsbundle: Found a similar attachment for /web/assets/1/6b49c1e/web.assets_frontend_lazy.min.js, copying from /web/assets/6b49c1e/web.assets_frontend_lazy.min.js 
+2026-12-02 05:50:33,237 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /web/assets/1/6b49c1e/web.assets_frontend_lazy.min.js HTTP/1.1" 200 - 8 0.002 0.011
+2026-12-02 05:50:33,250 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_student_courses_route_renders_without_approved_krs ... 
+2026-12-02 05:50:33,384 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:student-courses-c6d507e7@example.test from n/a 
+2026-12-02 05:50:33,391 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:33,415 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /my HTTP/1.1" 303 - 12 0.003 0.022
+2026-12-02 05:50:33,658 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /my/triton HTTP/1.1" 200 - 76 0.023 0.218
+2026-12-02 05:50:33,724 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:33] "GET /my/mata-kuliah HTTP/1.1" 200 - 24 0.015 0.050
+2026-12-02 05:50:33,726 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_student_cpl_detail_renders_notebook_and_enforces_ownership ... 
+2026-12-02 05:50:33,863 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:33,870 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:33,896 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:cplf8445621@example.test from n/a 
+2026-12-02 05:50:33,903 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:34,155 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /my/capaian-cpl HTTP/1.1" 200 - 88 0.027 0.226
+2026-12-02 05:50:34,170 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /my/capaian-cpl?jenis=lainnya&status=belum_tersedia HTTP/1.1" 200 - 11 0.003 0.010
+2026-12-02 05:50:34,184 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /my/capaian-cpl?jenis=sikap HTTP/1.1" 200 - 9 0.002 0.009
+2026-12-02 05:50:34,260 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /my/capaian-cpl/73 HTTP/1.1" 200 - 32 0.014 0.060
+2026-12-02 05:50:34,415 5170 WARNING erpobe_test_blackbox_20261202 odoo.http: CPL tidak ditemukan atau bukan milik akun Anda. 
+2026-12-02 05:50:34,415 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /my/capaian-cpl/74 HTTP/1.1" 403 - 32 0.014 0.132
+2026-12-02 05:50:34,417 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_student_khs_report_template_renders ... 
+2026-12-02 05:50:34,424 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:mhs.ti.2022.001 from n/a 
+2026-12-02 05:50:34,436 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:34,594 5170 ERROR erpobe_test_blackbox_20261202 odoo.sql_db: bad query: b'INSERT INTO "erpobe_audit_log" ("action_type", "changed_fields", "changes_json", "company_id", "correlation_id", "create_date", "create_uid", "description", "event_type", "ip_address", "is_sensitive", "metadata", "model_description", "model_name", "module_name", "new_values", "old_values", "record_id", "record_name_snapshot", "severity", "source", "status", "timestamp", "user_agent", "user_id", "user_login_snapshot", "user_name_snapshot", "user_role_snapshot", "write_date", "write_uid") VALUES (\'REPORT_GENERATION\', NULL, NULL, 1, \'report:216:1\', \'2026-12-02T05:50:34.594196\'::timestamp, 51, \'Generate report Kartu Hasil Studi\', \'DATA_OPERATION\', NULL, true, \'{"report_name": "Kartu Hasil Studi", "report_template": "erpobe.triton_report_khs", "format": "html", "record_count": 1}\', \'Rekap Hasil Studi (Transkrip)\', \'erpobe.report.khs\', \'erpobe\', NULL, NULL, 1, \'Simulasi Aksa Gantara IN 001\', \'info\', \'report\', \'success\', \'2026-12-02T05:50:34\'::timestamp, NULL, 51, \'mhs.ti.2022.001\', \'Simulasi Aksa Gantara IN 001\', \'Mahasiswa\', \'2026-12-02T05:50:34.594196\'::timestamp, 51) RETURNING "id"'
+ERROR: cannot execute INSERT in a read-only transaction
+ 
+2026-12-02 05:50:34,595 5170 WARNING erpobe_test_blackbox_20261202 odoo.http: cannot execute INSERT in a read-only transaction, retrying with a read/write cursor 
+Traceback (most recent call last):
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2303, in _serve_db
+    return service_model.retrying(serve_func, env=self.env)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/model.py", line 188, in retrying
+    result = func()
+             ^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2379, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2501, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/addons/base/models/ir_http.py", line 353, in _dispatch
+    result = endpoint(**request.params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 838, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/addons/web/controllers/report.py", line 39, in report_routes
+    html = report.with_context(context)._render_qweb_html(reportname, docids, data=data)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/report_audit.py", line 56, in _render_qweb_html
+    self._erpobe_log_report(report_ref, docids, "html")
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/report_audit.py", line 25, in _erpobe_log_report
+    ).log_event(
+      ^^^^^^^^^^
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/audit_log.py", line 218, in log_event
+    return self.sudo().with_context(disable_audit=True).create(vals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/decorators.py", line 369, in create
+    return method(self, vals_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/models.py", line 4717, in create
+    records = self._create(data_list)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/models.py", line 4894, in _create
+    cr.execute(SQL(
+  File "/home/sesa/odoo-dev/odoo19/odoo/tests/test_cursor.py", line 79, in execute
+    return self._cursor.execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/sql_db.py", line 440, in execute
+    self._obj.execute(query, params)
+psycopg2.errors.ReadOnlySqlTransaction: cannot execute INSERT in a read-only transaction
+
+2026-12-02 05:50:34,622 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /report/html/erpobe.action_report_khs/1 HTTP/1.1" 200 - 111 0.033 0.153
+2026-12-02 05:50:34,649 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:34] "GET /report/pdf/erpobe.action_report_khs/1 HTTP/1.1" 200 - 29 0.008 0.017
+2026-12-02 05:50:34,650 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: ====================================================================== 
+2026-12-02 05:50:34,650 5170 ERROR erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: FAIL: TestTritonPublicRoutes.test_student_khs_report_template_renders
+Traceback (most recent call last):
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/tests/test_triton_workflows.py", line 876, in test_student_khs_report_template_renders
+    self.assertTrue(pdf_response.content.startswith(b"%PDF-"))
+AssertionError: False is not true
+ 
+2026-12-02 05:50:34,651 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_teacher_analysis_shows_cpmk_cpl_and_cohort_filters ... 
+2026-12-02 05:50:34,852 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Creating reports for 1 students. 
+2026-12-02 05:50:34,857 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:34,928 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:34,955 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:34,976 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:34,995 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:35,012 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.models.report_khs: [KHS] Updating reports for 1 student-period records. 
+2026-12-02 05:50:35,047 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:teacher-analysis-24f259e7 from n/a 
+2026-12-02 05:50:35,056 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:35,349 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/analisis?angkatan=2025&rombel_id=64 HTTP/1.1" 200 - 103 0.033 0.262
+2026-12-02 05:50:35,400 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/analisis/mata-kuliah/277 HTTP/1.1" 200 - 31 0.014 0.035
+2026-12-02 05:50:35,406 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:student-analysis-24f259e7@example.test from n/a 
+2026-12-02 05:50:35,473 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/mata-kuliah/14011 HTTP/1.1" 200 - 39 0.015 0.046
+2026-12-02 05:50:35,552 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/capaian-cpl/75 HTTP/1.1" 200 - 35 0.013 0.063
+2026-12-02 05:50:35,554 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_triton_workflows: Starting TestTritonPublicRoutes.test_teacher_listing_sorts_and_grade_detail_render ... 
+2026-12-02 05:50:35,576 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.res_users: Login successful for login:dosen.mohammad_adam_jerusalem from n/a 
+2026-12-02 05:50:35,589 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-12-02 05:50:35,884 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/rps?sort=course HTTP/1.1" 200 - 127 0.035 0.261
+2026-12-02 05:50:35,924 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/rps?sort=term HTTP/1.1" 200 - 50 0.011 0.026
+2026-12-02 05:50:35,962 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:35] "GET /my/rps?sort=status HTTP/1.1" 200 - 50 0.010 0.025
+2026-12-02 05:50:36,071 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/kelas?sort=course HTTP/1.1" 200 - 69 0.044 0.063
+2026-12-02 05:50:36,142 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/kelas?sort=term HTTP/1.1" 200 - 54 0.031 0.037
+2026-12-02 05:50:36,197 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/riwayat-nilai?sort=student HTTP/1.1" 200 - 31 0.020 0.034
+2026-12-02 05:50:36,250 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/perwalian?sort=student HTTP/1.1" 200 - 32 0.014 0.036
+2026-12-02 05:50:36,373 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/analisis?sort=course HTTP/1.1" 200 - 90 0.045 0.075
+2026-12-02 05:50:36,449 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/kelas/10/nilai?sort=student HTTP/1.1" 200 - 51 0.021 0.052
+2026-12-02 05:50:36,486 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:36] "GET /my/kelas/10/nilai?sort=nim HTTP/1.1" 200 - 36 0.013 0.022
+2026-12-02 05:50:38,029 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:38] "GET /perbandingan-cpl.csv HTTP/1.1" 200 - 1697 0.323 1.218
+2026-12-02 05:50:38,197 5170 ERROR erpobe_test_blackbox_20261202 odoo.sql_db: bad query: b'INSERT INTO "erpobe_audit_log" ("action_type", "changed_fields", "changes_json", "company_id", "correlation_id", "create_date", "create_uid", "description", "event_type", "ip_address", "is_sensitive", "metadata", "model_description", "model_name", "module_name", "new_values", "old_values", "record_id", "record_name_snapshot", "severity", "source", "status", "timestamp", "user_agent", "user_id", "user_login_snapshot", "user_name_snapshot", "user_role_snapshot", "write_date", "write_uid") VALUES (\'REPORT_GENERATION\', NULL, NULL, 1, \'report:217:10\', \'2026-12-02T05:50:38.197373\'::timestamp, 5, \'Generate report Rencana Pembelajaran Semester\', \'DATA_OPERATION\', NULL, false, \'{"report_name": "Rencana Pembelajaran Semester", "report_template": "erpobe.triton_report_rps", "format": "html", "record_count": 1}\', \'Rencana Pembelajaran Semester (RPS)\', \'erpobe.akademik.rps\', \'erpobe\', NULL, NULL, 10, \'IDT60223 - Perancangan & Manajemen Organisasi Industri - 2024/2025 - Genap (v1, final, 2026-12-02)\', \'info\', \'report\', \'success\', \'2026-12-02T05:50:38\'::timestamp, NULL, 5, \'dosen.mohammad_adam_jerusalem\', \'Mohammad Adam Jerusalem, S.T., S.H., M.T., Ph.D.\', \'Dosen\', \'2026-12-02T05:50:38.197373\'::timestamp, 5) RETURNING "id"'
+ERROR: cannot execute INSERT in a read-only transaction
+ 
+2026-12-02 05:50:38,198 5170 WARNING erpobe_test_blackbox_20261202 odoo.http: cannot execute INSERT in a read-only transaction, retrying with a read/write cursor 
+Traceback (most recent call last):
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2303, in _serve_db
+    return service_model.retrying(serve_func, env=self.env)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/model.py", line 188, in retrying
+    result = func()
+             ^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2379, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 2501, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/addons/base/models/ir_http.py", line 353, in _dispatch
+    result = endpoint(**request.params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/http.py", line 838, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/addons/web/controllers/report.py", line 39, in report_routes
+    html = report.with_context(context)._render_qweb_html(reportname, docids, data=data)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/report_audit.py", line 56, in _render_qweb_html
+    self._erpobe_log_report(report_ref, docids, "html")
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/report_audit.py", line 25, in _erpobe_log_report
+    ).log_event(
+      ^^^^^^^^^^
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/models/audit_log.py", line 218, in log_event
+    return self.sudo().with_context(disable_audit=True).create(vals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/decorators.py", line 369, in create
+    return method(self, vals_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/models.py", line 4717, in create
+    records = self._create(data_list)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/models.py", line 4894, in _create
+    cr.execute(SQL(
+  File "/home/sesa/odoo-dev/odoo19/odoo/tests/test_cursor.py", line 79, in execute
+    return self._cursor.execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sesa/odoo-dev/odoo19/odoo/sql_db.py", line 440, in execute
+    self._obj.execute(query, params)
+psycopg2.errors.ReadOnlySqlTransaction: cannot execute INSERT in a read-only transaction
+
+2026-12-02 05:50:38,227 5170 INFO erpobe_test_blackbox_20261202 werkzeug: 127.0.0.1 - - [02/Dec/2026 05:50:38] "GET /report/html/erpobe.action_report_rps/10 HTTP/1.1" 200 - 137 0.036 0.158
+2026-12-02 05:50:38,231 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-02 05:50:38,261 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_component_allocations_accept_one_two_or_three_cpmks ... 
+2026-12-02 05:50:38,412 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_component_course_weight_must_total_one_hundred ... 
+2026-12-02 05:50:38,460 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_draft_groups_allow_incomplete_weights_and_report_totals ... 
+2026-12-02 05:50:38,500 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_exact_under_over_and_decimal_tolerance ... 
+2026-12-02 05:50:38,501 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_incomplete_or_excess_component_allocation_blocks_finalization ... 
+2026-12-02 05:50:38,616 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_over_allocation_and_empty_groups_are_reported ... 
+2026-12-02 05:50:38,678 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_percent_distribution_handles_one_two_and_three_cpmks ... 
+2026-12-02 05:50:38,679 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_rps_snapshot_component_weights_are_validated ... 
+2026-12-02 05:50:38,720 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_sync_repairs_existing_component_allocation_snapshot_links ... 
+2026-12-02 05:50:38,763 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.erpobe.tests.test_weight_validation: Starting TestErpObeWeightValidation.test_update_and_delete_recalculate_totals ... 
+2026-12-02 05:50:38,823 5170 INFO erpobe_test_blackbox_20261202 odoo.models.unlink: User #1 deleted erpobe.bobot.komponen.cpmk records with IDs: [2952] 
+2026-12-02 05:50:38,832 5170 INFO erpobe_test_blackbox_20261202 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-02 05:50:38,833 5170 INFO erpobe_test_blackbox_20261202 odoo.service.server: 56 post-tests in 25.11s, 27654 queries 
+2026-12-02 05:50:38,834 5170 INFO erpobe_test_blackbox_20261202 odoo.tests.stats: erpobe: 78 tests 24.88s 28418 queries 
+2026-12-02 05:50:38,834 5170 ERROR erpobe_test_blackbox_20261202 odoo.tests.result: 2 failed, 0 error(s) of 66 tests when loading database 'erpobe_test_blackbox_20261202' 
+2026-12-02 05:50:38,834 5170 INFO erpobe_test_blackbox_20261202 odoo.service.server: Initiating shutdown 
+2026-12-02 05:50:38,834 5170 INFO erpobe_test_blackbox_20261202 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 05:50:39,033 5170 INFO erpobe_test_blackbox_20261202 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 3 connections  

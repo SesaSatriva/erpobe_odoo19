@@ -1,0 +1,131 @@
+2026-12-02 07:08:37,049 19898 INFO ? odoo: Odoo version 19.0 
+2026-12-02 07:08:37,050 19898 INFO ? odoo: Using configuration file at /home/sesa/.odoorc 
+2026-12-02 07:08:37,050 19898 INFO ? odoo: addons paths: _NamespacePath(['/home/sesa/odoo-dev/odoo19/odoo/addons', '/home/sesa/.local/share/Odoo/addons/19.0', '/home/sesa/odoo-dev/odoo19/addons', '/home/sesa/odoo-dev/custom-odoo19/custom_module']) 
+2026-12-02 07:08:37,050 19898 INFO ? odoo: database: default@default:default 
+2026-12-02 07:08:37,413 19898 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8072 
+2026-12-02 07:08:37,431 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.tests.common: Importing test framework 
+2026-12-02 07:08:37,453 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading 1 modules... 
+2026-12-02 07:08:37,458 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-02 07:08:37,492 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: updating modules list 
+2026-12-02 07:08:37,495 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-02 07:08:38,708 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 07:08:38,708 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['OBE Management'] to user __system__ #1 via n/a 
+2026-12-02 07:08:39,911 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-02 07:08:39,948 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading 43 modules... 
+2026-12-02 07:08:40,474 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: Loading module erpobe (41/43) 
+2026-12-02 07:08:40,586 19898 WARNING erpobe_test_blackbox_regression_20261202 py.warnings: /home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py:4: DeprecationWarning: Since 19.0, odoo.osv is deprecated use odoo.fields.Domain
+  File "/home/sesa/odoo-dev/odoo19/odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/command.py", line 133, in main
+    command().run(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 127, in run
+    main(args)
+  File "/home/sesa/odoo-dev/odoo19/odoo/cli/server.py", line 118, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1677, in start
+    rc = server.run(preload, stop)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 714, in run
+    rc = preload_registries(preload)
+  File "/home/sesa/odoo-dev/odoo19/odoo/service/server.py", line 1591, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/home/sesa/odoo-dev/odoo19/odoo/tools/func.py", line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/home/sesa/odoo-dev/odoo19/odoo/orm/registry.py", line 189, in new
+    load_modules(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 464, in load_modules
+    load_module_graph(
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/loading.py", line 178, in load_module_graph
+    load_openerp_module(package.name)
+  File "/home/sesa/odoo-dev/odoo19/odoo/modules/module.py", line 506, in load_openerp_module
+    __import__(qualname)
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/__init__.py", line 1, in <module>
+    from . import controllers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/__init__.py", line 2, in <module>
+    from . import helpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/helpers.py", line 15, in <module>
+    from .list_helpers import PAGE_SIZES, TritonListHelpers
+  File "/home/sesa/odoo-dev/custom-odoo19/custom_module/erpobe/controllers/list_helpers.py", line 6, in <module>
+    from odoo.osv import expression
+  File "/home/sesa/odoo-dev/odoo19/odoo/osv/__init__.py", line 4, in <module>
+    warnings.warn("Since 19.0, odoo.osv is deprecated use odoo.fields.Domain", DeprecationWarning)
+ 
+2026-12-02 07:08:40,803 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.registry: module erpobe: creating or updating database tables 
+2026-12-02 07:08:41,247 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/security/groups.xml 
+2026-12-02 07:08:41,396 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/security/ir.model.access.csv 
+2026-12-02 07:08:41,624 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/security/rules.xml 
+2026-12-02 07:08:42,521 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/audit_log_views.xml 
+2026-12-02 07:08:42,588 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_fakultas_views.xml 
+2026-12-02 07:08:42,632 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/master_prodi_views.xml 
+2026-12-02 07:08:42,681 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/master_user_views.xml 
+2026-12-02 07:08:42,786 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/triton_settings_views.xml 
+2026-12-02 07:08:42,884 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/master_akademik_views.xml 
+2026-12-02 07:08:43,004 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/master_angkatan_view_views.xml 
+2026-12-02 07:08:43,034 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/master_grade_views.xml 
+2026-12-02 07:08:43,076 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/components/website_navigation.xml 
+2026-12-02 07:08:43,106 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/components/portal_navigation.xml 
+2026-12-02 07:08:43,120 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/components/login_branding.xml 
+2026-12-02 07:08:43,157 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/components/list_management.xml 
+2026-12-02 07:08:43,169 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_about.xml 
+2026-12-02 07:08:43,183 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_comparison.xml 
+2026-12-02 07:08:43,199 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_contact.xml 
+2026-12-02 07:08:43,210 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_detail.xml 
+2026-12-02 07:08:43,222 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faculty_list.xml 
+2026-12-02 07:08:43,234 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_faq.xml 
+2026-12-02 07:08:43,246 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_guide.xml 
+2026-12-02 07:08:43,257 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_home.xml 
+2026-12-02 07:08:43,270 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_methodology.xml 
+2026-12-02 07:08:43,280 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_person_profile.xml 
+2026-12-02 07:08:43,293 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_privacy.xml 
+2026-12-02 07:08:43,305 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_program_detail.xml 
+2026-12-02 07:08:43,320 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_search.xml 
+2026-12-02 07:08:43,335 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/public/website_tracking.xml 
+2026-12-02 07:08:43,349 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_dashboard.xml 
+2026-12-02 07:08:43,367 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/portal_profile.xml 
+2026-12-02 07:08:43,381 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_courses.xml 
+2026-12-02 07:08:43,427 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_cpl.xml 
+2026-12-02 07:08:43,454 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_khs.xml 
+2026-12-02 07:08:43,465 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/student/portal_krs.xml 
+2026-12-02 07:08:43,475 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_advising.xml 
+2026-12-02 07:08:43,484 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_analysis.xml 
+2026-12-02 07:08:43,530 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_classes.xml 
+2026-12-02 07:08:43,540 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_grades.xml 
+2026-12-02 07:08:43,558 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps.xml 
+2026-12-02 07:08:43,576 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/website/portal/teacher/portal_rps_edit.xml 
+2026-12-02 07:08:43,587 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/triton_reports.xml 
+2026-12-02 07:08:43,607 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpl_views.xml 
+2026-12-02 07:08:43,644 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_cpmk_views.xml 
+2026-12-02 07:08:43,671 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/academic_fixture_views.xml 
+2026-12-02 07:08:43,735 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_komponen_views.xml 
+2026-12-02 07:08:43,775 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_rps_views.xml 
+2026-12-02 07:08:43,890 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_tahunajaran_views.xml 
+2026-12-02 07:08:43,924 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_penawaran_views.xml 
+2026-12-02 07:08:43,958 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/weight_monitor_views.xml 
+2026-12-02 07:08:43,993 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/akademik_krs_views.xml 
+2026-12-02 07:08:44,025 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/grade_views.xml 
+2026-12-02 07:08:44,053 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/grade_mk_views.xml 
+2026-12-02 07:08:44,078 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/grade_cpmk_views.xml 
+2026-12-02 07:08:44,106 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/grade_cpl_views.xml 
+2026-12-02 07:08:44,130 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/report_khs_views.xml 
+2026-12-02 07:08:44,169 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/report_summary_views.xml 
+2026-12-02 07:08:44,324 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/menus.xml 
+2026-12-02 07:08:44,478 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/views/import_export_views.xml 
+2026-12-02 07:08:44,718 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/data/fixture_01_fakultas_prodi.xml 
+2026-12-02 07:08:44,725 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/data/fixture_02_tahun_ajaran_rombels.xml 
+2026-12-02 07:08:44,758 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/data/fixture_05_komponen_bobot.xml 
+2026-12-02 07:08:44,768 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/data/fixture_12_academic_fixture.xml 
+2026-12-02 07:08:44,770 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: loading erpobe/data/audit_cron.xml 
+2026-12-02 07:08:44,843 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: Module erpobe loaded in 4.37s, 4453 queries (+4453 other) 
+2026-12-02 07:08:44,845 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: 43 modules loaded in 4.90s, 4453 queries (+4453 extra) 
+2026-12-02 07:08:45,584 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.modules.loading: Modules loaded. 
+2026-12-02 07:08:45,597 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.registry: Registry changed, signaling through the database 
+2026-12-02 07:08:45,599 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.registry: Registry loaded in 8.185s 
+2026-12-02 07:08:45,600 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.service.server: Starting post tests 
+2026-12-02 07:08:45,603 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.erpobe.tests.test_academic_assistant: Starting TestAcademicAssistantService.test_query_respects_model_access ... 
+2026-12-02 07:08:45,763 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 393, model: erpobe.master.mahasiswa 
+2026-12-02 07:08:45,776 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+2026-12-02 07:08:45,778 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.service.server: 1 post-tests in 0.18s, 147 queries 
+2026-12-02 07:08:45,778 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.tests.stats: erpobe: 3 tests 0.18s 147 queries 
+2026-12-02 07:08:45,778 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.tests.result: 0 failed, 0 error(s) of 1 tests when loading database 'erpobe_test_blackbox_regression_20261202' 
+2026-12-02 07:08:45,778 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.service.server: Initiating shutdown 
+2026-12-02 07:08:45,778 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-02 07:08:45,936 19898 INFO erpobe_test_blackbox_regression_20261202 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

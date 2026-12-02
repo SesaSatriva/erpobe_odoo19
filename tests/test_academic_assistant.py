@@ -156,7 +156,7 @@ class TestAcademicAssistantService(TransactionCase):
         user = self.env["res.users"].create({
             "name": "Assistant Restricted Test",
             "login": f"academic-assistant-{id(self)}",
-            "groups_id": [Command.set([self.env.ref("base.group_user").id])],
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
         })
         service = AcademicAssistantService(self.env(user=user))
         with self.assertRaises(AccessError):

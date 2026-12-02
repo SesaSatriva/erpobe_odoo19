@@ -91,6 +91,12 @@ class ErpObeAkademikMkCpl(models.Model):
         readonly=True,
         index=True,
     )
+    fakultas_id = fields.Many2one(
+        related="prodi_id.fakultas_id",
+        store=True,
+        readonly=True,
+        index=True,
+    )
 
     _uniq_mk_cpl_constraint = models.Constraint(
         "UNIQUE(mk_id, cpl_id)",

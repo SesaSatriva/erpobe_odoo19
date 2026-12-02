@@ -237,7 +237,7 @@ class ErpObeGradeMkAngkatan(models.Model):
 
     prodi_id = fields.Many2one("erpobe.master.prodi", readonly=True, index=True)
     fakultas_id = fields.Many2one(
-        "erpobe.master.fakultas", readonly=True, index=True
+        related="prodi_id.fakultas_id", readonly=True, index=True
     )
 
     def init(self):

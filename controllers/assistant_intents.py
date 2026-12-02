@@ -408,14 +408,18 @@ def detect_intent(question, context=None, page_context=None):
     else:
         previous = context if isinstance(context, dict) else {}
         previous_intent = previous.get("intent_id")
+        if not isinstance(previous_intent, str):
+            previous_intent = ""
         if not previous_intent:
-            previous_intent = {
-                "course": "course_search",
-                "cpl": "cpl_achievement",
-                "cpmk": "cpmk_achievement",
-                "grade": "student_academic_performance",
-                "statistics": "academic_summary",
-            }.get(previous.get("intent"))
+            previous_kind = previous.get("intent")
+            if isinstance(previous_kind, str):
+                previous_intent = {
+                    "course": "course_search",
+                    "cpl": "cpl_achievement",
+                    "cpmk": "cpmk_achievement",
+                    "grade": "student_academic_performance",
+                    "statistics": "academic_summary",
+                }.get(previous_kind, "")
         compatible = {
             "course": "course_search",
             "cpl": "cpl_achievement",

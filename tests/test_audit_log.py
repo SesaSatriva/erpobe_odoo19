@@ -1,4 +1,6 @@
-from odoo import Command, fields
+import json
+
+from odoo import Command, SUPERUSER_ID, api, fields
 from odoo.modules.registry import Registry
 from odoo.exceptions import AccessDenied, AccessError
 from odoo.tests import TransactionCase, tagged
@@ -272,6 +274,40 @@ class TestErpObeAuditLog(TransactionCase):
                 {"type": "password", "login": user.login, "password": "wrong-pass"},
                 {"REMOTE_ADDR": "127.0.0.1", "HTTP_USER_AGENT": "AuditTest"},
             )
+        success_payload = json.dumps(
+            {
+                "description": success.description,
+                "old_values": success.old_values,
+                "new_values": success.new_values,
+                "changes_json": success.changes_json,
+                "metadata": success.metadata,
+            },
+            default=str,
+        )
+        with Registry(self.env.registry.db_name).cursor() as cr:
+            failed = api.Environment(cr, SUPERUSER_ID, {})[
+                "erpobe.audit.log"
+            ].search(
+                [
+                    ("action_type", "=", "LOGIN_FAILED"),
+                    ("user_login_snapshot", "=", user.login),
+                ],
+                limit=1,
+            )
+            self.assertTrue(failed)
+            failed_payload = json.dumps(
+                {
+                    "description": failed.description,
+                    "old_values": failed.old_values,
+                    "new_values": failed.new_values,
+                    "changes_json": failed.changes_json,
+                    "metadata": failed.metadata,
+                },
+                default=str,
+            )
+        for payload in (success_payload, failed_payload):
+            self.assertNotIn("audit-pass", payload)
+            self.assertNotIn("wrong-pass", payload)
         failed_count = 0
         with Registry(self.env.registry.db_name).cursor() as cr:
             cr.execute(

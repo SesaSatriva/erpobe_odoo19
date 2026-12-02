@@ -46,6 +46,9 @@ class ErpObeMasterFakultas(models.Model):
     cpl_cpmk_ids = fields.One2many(
         "erpobe.akademik.cpl.mk.cpmk", "fakultas_id", string="Pemetaan CPL-CPMK"
     )
+    mk_cpl_ids = fields.One2many(
+        "erpobe.akademik.mk.cpl", "fakultas_id", string="Pemetaan Mata Kuliah-CPL"
+    )
     cpmk_ids = fields.One2many(
         "erpobe.akademik.cpmk", "fakultas_id", string="CPMK"
     )
@@ -136,6 +139,11 @@ class ErpObeMasterFakultas(models.Model):
     )
     report_khs_cpl_ids = fields.One2many(
         "erpobe.report.khs.cpl", "fakultas_id", string="KHS CPL"
+    )
+    report_khs_komponen_ids = fields.One2many(
+        "erpobe.report.khs.komponen",
+        "fakultas_id",
+        string="KHS Komponen",
     )
     summary_mk_ids = fields.One2many(
         "erpobe.summary.mk", "fakultas_id", string="Analisis Mata Kuliah"

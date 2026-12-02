@@ -1,8 +1,11 @@
+import csv
+import io
 import re
 import uuid
 from unittest.mock import patch
 
 from lxml import html
+from psycopg2.errors import CheckViolation
 from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
@@ -122,6 +125,15 @@ class TestTritonKrsWorkflows(TransactionCase):
             }
         )
 
+    def test_krs_accepts_valid_course_and_updates_sks(self):
+        krs = self._new_krs()
+        line = self.KrsLine.create(
+            {"krs_id": krs.id, "penawaran_line_id": self.offer_line.id}
+        )
+
+        self.assertTrue(line)
+        self.assertEqual(krs.total_sks, self.course.sks)
+
     def test_sks_limit_is_enforced(self):
         course = self._create_course("Mata Kuliah SKS", f"MS{self.suffix}", 25)
         offer_line = self._create_offer_line(course)
@@ -129,6 +141,48 @@ class TestTritonKrsWorkflows(TransactionCase):
         with self.assertRaises(ValidationError):
             self.KrsLine.create(
                 {"krs_id": krs.id, "penawaran_line_id": offer_line.id}
+            )
+
+    def test_component_grade_accepts_bounds_and_rejects_out_of_range(self):
+        krs = self._new_krs()
+        krs_line = self.KrsLine.create(
+            {"krs_id": krs.id, "penawaran_line_id": self.offer_line.id}
+        )
+        Grade = self.env["erpobe.grade.komponen"]
+        Component = self.env["erpobe.akademik.komponen"]
+
+        for index, value in enumerate((0.0, 100.0), start=1):
+            component = Component.create(
+                {"name": f"Batas Nilai {index} {self.suffix}", "tipe": "assignment"}
+            )
+            grade = Grade.create(
+                {
+                    "krs_line_id": krs_line.id,
+                    "komponen_id": component.id,
+                    "nilai": value,
+                }
+            )
+            self.assertEqual(grade.nilai, value)
+
+        for index, value in enumerate((-1.0, 101.0), start=1):
+            component = Component.create(
+                {
+                    "name": f"Nilai Di Luar Batas {index} {self.suffix}",
+                    "tipe": "assignment",
+                }
+            )
+            with self.assertRaises(CheckViolation) as error:
+                with self.env.cr.savepoint():
+                    Grade.create(
+                        {
+                            "krs_line_id": krs_line.id,
+                            "komponen_id": component.id,
+                            "nilai": value,
+                        }
+                    )
+            self.assertEqual(
+                error.exception.diag.constraint_name,
+                "erpobe_grade_komponen_nilai_range_constraint",
             )
 
     def test_bulk_krs_line_create_links_each_student_to_offer_line(self):
@@ -833,6 +887,16 @@ class TestTritonPublicRoutes(HttpCase):
                 response = self.url_open(route)
                 self.assertEqual(response.status_code, 200, route)
 
+        csv_response = self.url_open("/perbandingan-cpl.csv")
+        self.assertEqual(csv_response.status_code, 200)
+        self.assertIn(
+            'attachment; filename="perbandingan-cpl.csv"',
+            csv_response.headers.get("Content-Disposition", ""),
+        )
+        rows = list(csv.reader(io.StringIO(csv_response.text)))
+        self.assertGreaterEqual(len(rows), 2)
+        self.assertEqual(rows[0][0], "Program Studi")
+
         report_response = self.url_open(
             f"/report/html/erpobe.action_report_rps/"
             f"{graded_line.latest_rps_id.id}"
@@ -853,6 +917,19 @@ class TestTritonPublicRoutes(HttpCase):
             f"/report/html/erpobe.action_report_khs/{khs.id}"
         )
         self.assertEqual(response.status_code, 200)
+        pdf_response = self.url_open(
+            f"/report/pdf/erpobe.action_report_khs/{khs.id}",
+            params={"context": '{"force_report_rendering": true}'},
+        )
+        self.assertEqual(pdf_response.status_code, 200)
+        self.assertIn(
+            "application/pdf",
+            pdf_response.headers.get("Content-Type", ""),
+        )
+        self.assertTrue(
+            pdf_response.content.startswith(b"%PDF-"),
+            repr(pdf_response.content[:160]),
+        )
 
     def test_public_routes_and_frontend_asset_respond(self):
         home_response = self.url_open("/")
@@ -1007,6 +1084,7 @@ class TestTritonPublicRoutes(HttpCase):
                 "rombel_id": rombel.id,
             }
         )
+        student.write({"dosen_wali_id": teacher.id})
         krs = self.env["erpobe.akademik.krs"].create(
             {"mahasiswa_id": student.id, "penawaran_id": offer.id}
         )
@@ -1031,6 +1109,9 @@ class TestTritonPublicRoutes(HttpCase):
         self.env["erpobe.akademik.cpl.mk.cpmk"].create(
             {"cpl_id": cpl.id, "cpmk_id": cpmk.id}
         )
+        self.env["erpobe.akademik.mk.cpl"].create(
+            {"mk_id": course.id, "cpl_id": cpl.id}
+        )
         component = self.env["erpobe.akademik.komponen"].create(
             {"name": f"Assignment Analysis {suffix}", "tipe": "assignment"}
         )
@@ -1047,6 +1128,10 @@ class TestTritonPublicRoutes(HttpCase):
         snapshot.write({"bobot": 100.0})
         rps.bobot_cpmk_mk_ids.write({"bobot_cpmk_mk": 100.0})
         rps.bobot_komponen_cpmk_ids.write({"bobot_komponen_cpmk": 100.0})
+        rps.action_mark_for_review()
+        rps.action_finalize()
+        krs.with_user(student.user_id).action_submit()
+        krs.with_user(teacher.user_id).action_approve()
         self.env["erpobe.grade.komponen"].create(
             {
                 "krs_line_id": krs_line.id,
@@ -1080,11 +1165,34 @@ class TestTritonPublicRoutes(HttpCase):
             rf"{re.escape(f'CPL-A{suffix}')}</strong>\s*:\s*"
             rf"{re.escape(f'Bertakwa Analysis {suffix}')}",
         )
-        self.assertRegex(
+        self.assertIn(
+            "Rata-rata capaian CPMK: <strong>86.0</strong>%",
             response.text,
-            rf"{re.escape(f'CPMK-A{suffix}')}</strong>\s*:\s*"
-            rf"{re.escape(f'CPMK Analysis {suffix}')}",
         )
+        self.assertIn("<td>86.0%</td>", response.text)
+        course_detail = self.url_open(
+            f"/my/analisis/mata-kuliah/{offer_line.id}"
+        )
+        self.assertEqual(course_detail.status_code, 200)
+        self.assertIn(
+            f"{cpmk.kode_cpmk} — {cpmk.name}",
+            course_detail.text,
+        )
+        self.assertIn("<strong>86.0</strong>%", course_detail.text)
+        self.authenticate(student.user_id.login, student.nim)
+        student_dashboard = self.url_open("/my/triton")
+        self.assertEqual(student_dashboard.status_code, 200)
+        self.assertIn("Capaian CPL", student_dashboard.text)
+        self.assertIn('data-chart-values="[86.0]"', student_dashboard.text)
+        student_course_detail = self.url_open(
+            f"/my/mata-kuliah/{krs_line.id}"
+        )
+        self.assertEqual(student_course_detail.status_code, 200)
+        self.assertIn(f"{cpmk.kode_cpmk}", student_course_detail.text)
+        self.assertIn("86.0%", student_course_detail.text)
+        student_cpl_detail = self.url_open(f"/my/capaian-cpl/{cpl.id}")
+        self.assertEqual(student_cpl_detail.status_code, 200)
+        self.assertIn("86.00%", student_cpl_detail.text)
         self.assertIn('name="angkatan"', response.text)
         self.assertIn('name="rombel_id"', response.text)
 

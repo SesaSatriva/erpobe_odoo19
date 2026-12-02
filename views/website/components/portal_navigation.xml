@@ -42,7 +42,7 @@
                         <span class="o_triton_portal-menu-divider" aria-hidden="true"/>
                         <a href="/my/profil">Profil dan pengaturan</a>
                         <a href="/">Situs publik</a>
-                        <a href="/web/session/logout?redirect=/">Keluar</a>
+                        <a href="/web/session/logout?redirect=/web/login">Keluar</a>
                     </div>
                 </details>
                 <div class="o_triton_portal-nav-actions">
@@ -57,7 +57,7 @@
                         </summary>
                         <div class="o_triton_user-menu-panel">
                             <a href="/my/profil">Profil dan pengaturan</a>
-                            <a href="/web/session/logout?redirect=/">Keluar</a>
+                            <a href="/web/session/logout?redirect=/web/login">Keluar</a>
                         </div>
                     </details>
                 </div>

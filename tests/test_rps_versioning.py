@@ -143,6 +143,8 @@ class TestErpObeRpsVersioning(TransactionCase):
                 "komponen_ids": [Command.set([self.component.id])],
             }
         )
+        rps._sync_bobot_tables()
+        rps.bobot_cpmk_mk_ids.write({"bobot_cpmk_mk": 100.0})
         rps.rps_komponen_ids.write({"bobot": 100.0})
         rps.rps_komponen_ids.mapped("allocation_ids").write(
             {"bobot_komponen_cpmk": 100.0}
